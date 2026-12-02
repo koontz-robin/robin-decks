@@ -66,7 +66,7 @@ Repo: `git@github.com:koontz-robin/robin-decks.git`
 
 | Name | File | URL | Notes |
 |---|---|---|---|
-| AEM Slides — New ICP Progress | aem-slides.html | https://koontz-robin.github.io/robin-decks/aem-slides.html | Four-slide Salesforce deck covering H1 vs. H2 ICP opportunity creation, New Rev.io average deal-size trends, and MSP share of closed opportunities since September 2026 |
+| AEM Slides — New ICP Progress | aem-slides.html | https://koontz-robin.github.io/robin-decks/aem-slides.html | Five-slide Salesforce deck covering H1 vs. H2 ICP opportunity creation, New Rev.io average deal-size trends, MSP share of closed opportunities, and forward ICP execution priorities |
 | November 2026 Board Update Deck | november-2026-board-update-deck.html | https://koontz-robin.github.io/robin-decks/november-2026-board-update-deck.html | Four-slide commercial update: October bookings and November pacing, ICP creation/source trends, competitor contract-date coverage, and New Rev.io war-room loss/penetration trends |
 | Q4 2026 Board Meeting Deck | q4-2026-board-meeting-deck.html | https://koontz-robin.github.io/robin-decks/q4-2026-board-meeting-deck.html | In progress; board deck shell with dedicated New Rev.io Stage 3+ closed-lost analysis slide |
 | Results Technology Evaluation Readout | results-technology-evaluation-readout.html | https://koontz-robin.github.io/robin-decks/results-technology-evaluation-readout.html | Buyer-facing Execute readout for Results Technology: Autotask replacement, quoting, agreements, Pax8, multi-ticket time, billing, QuickBooks Online, profitability, AI, migration, and decision plan. |
