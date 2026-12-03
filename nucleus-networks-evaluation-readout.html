@@ -527,714 +527,835 @@
           display: none;
         }
       }
+
+      .deck-tabs {
+        position: fixed;
+        z-index: 9999;
+        top: 14px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 4px;
+        padding: 5px;
+        background: rgba(7, 26, 45, 0.92);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 999px;
+        box-shadow: 0 8px 26px rgba(0, 0, 0, 0.22);
+        backdrop-filter: blur(12px);
+      }
+      .deck-tab {
+        border: 0;
+        border-radius: 999px;
+        padding: 9px 16px;
+        background: transparent;
+        color: #d7e3ec;
+        font:
+          700 12px/1 Arial,
+          sans-serif;
+        letter-spacing: 0.04em;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .deck-tab.active {
+        background: #fff;
+        color: #0b2740;
+      }
+      .blank-view {
+        min-height: 100vh;
+        background: linear-gradient(145deg, #071a2d, #123b5a);
+        color: #fff;
+        padding: 110px 28px 40px;
+      }
+      .blank-inner {
+        width: min(1080px, 100%);
+        margin: auto;
+      }
+      .blank-view h1 {
+        margin: 12px 0 18px;
+        font-size: clamp(38px, 5vw, 68px);
+      }
+      .blank-view p {
+        max-width: 700px;
+        color: #c8d9e5;
+        font-size: 18px;
+      }
+      .blank-state {
+        margin-top: 42px;
+        min-height: 360px;
+        border: 1px dashed rgba(255, 255, 255, 0.28);
+        border-radius: 20px;
+        display: grid;
+        place-items: center;
+        color: #9fb5c5;
+        background: rgba(255, 255, 255, 0.035);
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      @media (max-width: 760px) {
+        .deck-tabs {
+          top: 8px;
+          width: calc(100% - 16px);
+          overflow-x: auto;
+          justify-content: flex-start;
+        }
+        .deck-tab {
+          padding: 8px 11px;
+        }
+        .blank-view {
+          padding: 92px 18px 30px;
+        }
+      }
     </style>
   </head>
   <body>
-    <section class="slide dark">
-      <div class="brand">
-        <span class="nucleus"><i>●</i> NUCLEUS NETWORKS</span
-        ><span class="revio">REV.IO</span>
-      </div>
-      <div class="kicker">Execute evaluation readout · 9 Nov 2026</div>
-      <h1>
-        Modernize the operating core—without breaking the financial spine.
-      </h1>
-      <p class="lead">
-        A proof-led path from a ConnectWise-centered, tool-extended environment
-        to a cleaner service platform, while preserving Lyra’s Business Central
-        controls, Canadian requirements, and the specialist systems that still
-        earn their place.
-      </p>
-      <div class="metricrow">
-        <div class="metric">
-          <strong>~8,000</strong><span>NinjaOne-managed endpoints</span>
+    <nav class="deck-tabs" aria-label="Deck views">
+      <button class="deck-tab active" data-view="evaluation">
+        Nucleus Evaluation</button
+      ><button class="deck-tab" data-view="onsite">Onsite Summary</button
+      ><button class="deck-tab" data-view="file">Evaluation File Access</button>
+    </nav>
+    <div id="evaluation-summary">
+      <section class="slide dark">
+        <div class="brand">
+          <span class="nucleus"><i>●</i> NUCLEUS NETWORKS</span
+          ><span class="revio">REV.IO</span>
         </div>
-        <div class="metric">
-          <strong>8 → 2 hrs</strong><span>weekly reporting target per PM</span>
-        </div>
-        <div class="metric">
-          <strong>Jul 2027</strong><span>working migration horizon</span>
-        </div>
-      </div>
-      <div class="footer">
-        <span>Nucleus Networks × Rev.io</span
-        ><span>Customer-facing working readout</span>
-      </div>
-    </section>
-    <section class="slide">
-      <div class="brand">
-        <span class="nucleus"><i>●</i> NUCLEUS NETWORKS</span
-        ><span class="revio">REV.IO</span>
-      </div>
-      <div class="kicker">1 · Executive summary</div>
-      <h2>
-        The case for change is operational; the decision is architectural.
-      </h2>
-      <div class="grid3">
-        <div class="card green">
-          <h3>Why change now</h3>
-          <p>
-            ConnectWise Sell ends in December 2026, PSA evaluation and migration
-            run August 2026–July 2027, and Proposify is committed through
-            September 10, 2027. Those clocks create a controlled opening to
-            simplify quoting first and gate the PSA decision next.
-          </p>
-        </div>
-        <div class="card blue">
-          <h3>Where value concentrates</h3>
-          <p>
-            Reduce PM report preparation, ticket triage and duplicate cleanup;
-            create a cleaner quote-to-work thread; rationalize portal/reporting
-            overlap; and improve usable data access for Nucleus automation.
-          </p>
-        </div>
-        <div class="card red">
-          <h3>Why proof matters</h3>
-          <p>
-            ConnectWise PSA is today’s system of record and integration hub.
-            Business Central is Lyra’s mandated accounting truth. Canadian
-            residency, tax, PAD, co-managed IT, reporting history, and
-            integration behavior are decision gates—not implementation details.
-          </p>
-        </div>
-      </div>
-      <div class="timeline">
-        <div class="milestone">
-          <strong>Dec 2026</strong>ConnectWise Sell contract ends<br /><span
-            class="tag sourced"
-            >Sourced</span
-          >
-        </div>
-        <div class="milestone">
-          <strong>Aug 2026–Jul 2027</strong>PSA evaluation + migration window<br /><span
-            class="tag sourced"
-            >Sourced</span
-          >
-        </div>
-        <div class="milestone">
-          <strong>Sep 10, 2027</strong>Proposify renewal ends<br /><span
-            class="tag sourced"
-            >Sourced</span
-          >
-        </div>
-      </div>
-      <div class="boundary">
-        <b>Recommendation:</b> advance through gated validation. Do not treat
-        every connected tool as replaceable, or credit roadmap capability before
-        Nucleus acceptance testing.
-      </div>
-    </section>
-    <section class="slide dark">
-      <div class="brand">
-        <span class="nucleus"><i>●</i> NUCLEUS NETWORKS</span
-        ><span class="revio">REV.IO</span>
-      </div>
-      <div class="kicker">2 · Current-state friction</div>
-      <h2>One system of record; many compensating layers.</h2>
-      <div class="grid3">
-        <div class="card red">
-          <h3>Projects + client reporting</h3>
-          <p>
-            Work and time live in ConnectWise, while a Lovable app produces
-            client-facing milestone, Gantt, budget and timeline views. Two PMs
-            each spend about eight hours weekly preparing reports; the target
-            discussed is about two.
-          </p>
-        </div>
-        <div class="card gold">
-          <h3>Ticket intelligence</h3>
-          <p>
-            Rewst, ZofiQ and custom workflows handle classification, Meraki
-            consolidation, matching, recommendations, scripting and triage
-            outside the PSA. Current cleanup is material but not yet
-            time-baselined.
-          </p>
-        </div>
-        <div class="card blue">
-          <h3>Quoting + procurement</h3>
-          <p>
-            Sell and Proposify overlap. D&amp;H Canada pricing/catalog, Pax8
-            services, clean product descriptions, Lenovo deal registration, MSRP
-            and quote-to-PO exceptions create workflow-specific requirements.
-          </p>
-        </div>
-        <div class="card">
-          <h3>Portal + reporting</h3>
-          <p>
-            BrightGauge joins roughly seven feeds for monthly reports and
-            historical snapshots; CloudRadial is the portal; Power BI and Lyra
-            reporting serve different audiences; Lovable handles project
-            visibility.
-          </p>
-        </div>
-        <div class="card">
-          <h3>RMM + assets</h3>
-          <p>
-            NinjaOne now manages ~8,000 endpoints and is the primary asset
-            source. The requirement is deeper operational automation—not merely
-            a basic synchronization checkbox.
-          </p>
-        </div>
-        <div class="card">
-          <h3>Finance boundary</h3>
-          <p>
-            ConnectWise creates invoices; Business Central records accounting,
-            tax and Lyra reporting; PAD handles most collections. Ownership
-            spans Nucleus and Lyra, with middleware/configuration details still
-            to reconcile.
-          </p>
-        </div>
-      </div>
-      <p class="fine">
-        Architecture basis: Nucleus systems diagram dated Oct. 1, 2026 and
-        evaluation notes. Named tools indicate current context, not blanket
-        replacement claims.
-      </p>
-    </section>
-    <section class="slide">
-      <div class="brand">
-        <span class="nucleus"><i>●</i> NUCLEUS NETWORKS</span
-        ><span class="revio">REV.IO</span>
-      </div>
-      <div class="kicker">3 · Honest consolidation map</div>
-      <h2>
-        Replace selectively. Integrate deliberately. Retain what remains
-        differentiated.
-      </h2>
-      <div class="grid4">
-        <div class="card green">
-          <h3>Early replacement candidates</h3>
-          <ul>
-            <li>ConnectWise Sell / CPQ</li>
-            <li>BrightGauge, only after report parity</li>
-            <li>TimeZest, if scheduling passes</li>
-            <li>CloudRadial, only after portal proof</li>
-          </ul>
-          <span class="tag sourced">Validate then retire</span>
-        </div>
-        <div class="card gold">
-          <h3>Timed candidate</h3>
-          <ul>
-            <li>Proposify after Sep. 10, 2027 or commercial exit</li>
-            <li>Lovable project reporting after customer experience parity</li>
-            <li>Selected Power BI use cases—not all Lyra reporting</li>
-          </ul>
-          <span class="tag assume">Timing constrained</span>
-        </div>
-        <div class="card blue">
-          <h3>Integrate / preserve</h3>
-          <ul>
-            <li>Business Central + Lyra reporting</li>
-            <li>NinjaOne (~8,000 endpoints)</li>
-            <li>D&amp;H Canada, Pax8 and needed catalogs</li>
-            <li>HubSpot and specialist security tools</li>
-            <li>PAD collection process</li>
-          </ul>
-          <span class="tag sourced">Boundary</span>
-        </div>
-        <div class="card red">
-          <h3>Open disposition</h3>
-          <ul>
-            <li>Rewst and ZofiQ use cases</li>
-            <li>Documentation stack</li>
-            <li>MSP Process / Traceless</li>
-            <li>Co-managed IT layer</li>
-            <li>Lovable and custom API workflows</li>
-          </ul>
-          <span class="tag needed">Workflow proof needed</span>
-        </div>
-      </div>
-      <div class="boundary">
-        Consolidation opportunity is not a claim that Rev.io replaces every
-        named tool. Retirement requires functional parity, data/history
-        handling, renewal economics, owner approval and a tested fallback.
-      </div>
-    </section>
-    <section class="slide">
-      <div class="brand">
-        <span class="nucleus"><i>●</i> NUCLEUS NETWORKS</span
-        ><span class="revio">REV.IO</span>
-      </div>
-      <div class="kicker">4 · Interactive ROI</div>
-      <h2>Use Nucleus data; keep value pools separate.</h2>
-      <div class="grid2 calc">
-        <div>
-          <div class="inputs">
-            <div class="field">
-              <label
-                >Project managers
-                <span class="tag sourced">Sourced</span></label
-              ><input id="pms" type="number" min="0" value="2" /><small
-                >PM reporting category only.</small
-              >
-            </div>
-            <div class="field">
-              <label
-                >Hours saved / PM / week
-                <span class="tag sourced">Sourced</span></label
-              ><input id="pmHours" type="number" min="0" value="6" /><small
-                >8 current less 2 target.</small
-              >
-            </div>
-            <div class="field">
-              <label
-                >Loaded PM cost, CAD/hr
-                <span class="tag assume">Assumption</span></label
-              ><input id="rate" type="number" min="0" value="65" /><small
-                >Replace with Finance-approved loaded cost.</small
-              >
-            </div>
-            <div class="field">
-              <label
-                >PSA-gap automation hrs/week
-                <span class="tag needed">Data needed</span></label
-              ><input id="automation" type="number" min="0" value="0" /><small
-                >Exclude PM reporting and triage.</small
-              >
-            </div>
-            <div class="field">
-              <label
-                >Duplicate/triage hrs/week
-                <span class="tag needed">Data needed</span></label
-              ><input id="triage" type="number" min="0" value="0" /><small
-                >Current baseline only; former SOC hour/day is not used.</small
-              >
-            </div>
-            <div class="field">
-              <label
-                >Ops loaded cost, CAD/hr
-                <span class="tag assume">Assumption</span></label
-              ><input id="opsRate" type="number" min="0" value="55" />
-            </div>
-            <div class="field">
-              <label
-                >Quoting/proposal savings / year
-                <span class="tag needed">Data needed</span></label
-              ><input id="quote" type="number" min="0" value="0" /><small
-                >Contracts or measured labor; do not count both for same
-                work.</small
-              >
-            </div>
-            <div class="field">
-              <label
-                >Portal/reporting savings / year
-                <span class="tag needed">Data needed</span></label
-              ><input id="portal" type="number" min="0" value="0" /><small
-                >Only contracts actually retired.</small
-              >
-            </div>
-            <div class="field">
-              <label
-                >Other PSA-gap tools / year
-                <span class="tag needed">Data needed</span></label
-              ><input id="tools" type="number" min="0" value="0" /><small
-                >Exclude quoting and portal/reporting values above.</small
-              >
-            </div>
-            <div class="field">
-              <label
-                >Annual platform/integration cost
-                <span class="tag needed">Data needed</span></label
-              ><input id="annualCost" type="number" min="0" value="0" />
-            </div>
-            <div class="field">
-              <label
-                >Migration + implementation
-                <span class="tag needed">Data needed</span></label
-              ><input id="migration" type="number" min="0" value="0" />
-            </div>
-            <div class="field">
-              <label
-                >Realization rate %
-                <span class="tag assume">Assumption</span></label
-              ><input id="realize" type="number" min="0" max="100" value="70" />
-            </div>
+        <div class="kicker">Execute evaluation readout · 9 Nov 2026</div>
+        <h1>
+          Modernize the operating core—without breaking the financial spine.
+        </h1>
+        <p class="lead">
+          A proof-led path from a ConnectWise-centered, tool-extended
+          environment to a cleaner service platform, while preserving Lyra’s
+          Business Central controls, Canadian requirements, and the specialist
+          systems that still earn their place.
+        </p>
+        <div class="metricrow">
+          <div class="metric">
+            <strong>~8,000</strong><span>NinjaOne-managed endpoints</span>
           </div>
-          <div class="formula">
-            <b>Visible formulas (CAD)</b><br />PM reporting = PMs × hours saved
-            × loaded PM cost × 52<br />PSA-gap automation = hours/week × ops
-            cost × 52<br />Triage cleanup = hours/week × ops cost × 52<br />Gross
-            benefit = labor categories + non-overlapping annual savings<br />Realized
-            benefit = gross benefit × realization %<br />Year-one net = realized
-            benefit − annual cost − migration<br />Ongoing net = realized
-            benefit − annual cost<br />Capacity hours = (PM hours + automation +
-            triage) × 52<br />ROI = year-one net ÷ year-one investment. Payback
-            = investment ÷ monthly realized benefit.
+          <div class="metric">
+            <strong>8 → 2 hrs</strong
+            ><span>weekly reporting target per PM</span>
+          </div>
+          <div class="metric">
+            <strong>Jul 2027</strong><span>working migration horizon</span>
           </div>
         </div>
-        <div class="results" aria-live="polite">
-          <h3>Annual gross benefit</h3>
-          <div class="row">
-            <span>PM reporting labor</span><strong id="rPm">$0</strong>
+        <div class="footer">
+          <span>Nucleus Networks × Rev.io</span
+          ><span>Customer-facing working readout</span>
+        </div>
+      </section>
+      <section class="slide">
+        <div class="brand">
+          <span class="nucleus"><i>●</i> NUCLEUS NETWORKS</span
+          ><span class="revio">REV.IO</span>
+        </div>
+        <div class="kicker">1 · Executive summary</div>
+        <h2>
+          The case for change is operational; the decision is architectural.
+        </h2>
+        <div class="grid3">
+          <div class="card green">
+            <h3>Why change now</h3>
+            <p>
+              ConnectWise Sell ends in December 2026, PSA evaluation and
+              migration run August 2026–July 2027, and Proposify is committed
+              through September 10, 2027. Those clocks create a controlled
+              opening to simplify quoting first and gate the PSA decision next.
+            </p>
           </div>
-          <div class="row">
-            <span>PSA-gap automation</span><strong id="rAuto">$0</strong>
+          <div class="card blue">
+            <h3>Where value concentrates</h3>
+            <p>
+              Reduce PM report preparation, ticket triage and duplicate cleanup;
+              create a cleaner quote-to-work thread; rationalize
+              portal/reporting overlap; and improve usable data access for
+              Nucleus automation.
+            </p>
           </div>
-          <div class="row">
-            <span>Duplicate / triage cleanup</span
-            ><strong id="rTriage">$0</strong>
+          <div class="card red">
+            <h3>Why proof matters</h3>
+            <p>
+              ConnectWise PSA is today’s system of record and integration hub.
+              Business Central is Lyra’s mandated accounting truth. Canadian
+              residency, tax, PAD, co-managed IT, reporting history, and
+              integration behavior are decision gates—not implementation
+              details.
+            </p>
           </div>
-          <div class="row">
-            <span>Quoting / proposal overlap</span
-            ><strong id="rQuote">$0</strong>
-          </div>
-          <div class="row">
-            <span>Portal / reporting overlap</span
-            ><strong id="rPortal">$0</strong>
-          </div>
-          <div class="row">
-            <span>Other tool consolidation</span><strong id="rTools">$0</strong>
-          </div>
-          <div class="heroresult">
-            <span>Gross / realized annual benefit</span
-            ><strong
-              ><span id="rGross">$0</span> /
-              <span id="rRealized">$0</span></strong
+        </div>
+        <div class="timeline">
+          <div class="milestone">
+            <strong>Dec 2026</strong>ConnectWise Sell contract ends<br /><span
+              class="tag sourced"
+              >Sourced</span
             >
           </div>
-          <div class="resultgrid">
-            <div class="resultbox">
-              <span>Year-one net</span><strong id="rY1">$0</strong>
+          <div class="milestone">
+            <strong>Aug 2026–Jul 2027</strong>PSA evaluation + migration
+            window<br /><span class="tag sourced">Sourced</span>
+          </div>
+          <div class="milestone">
+            <strong>Sep 10, 2027</strong>Proposify renewal ends<br /><span
+              class="tag sourced"
+              >Sourced</span
+            >
+          </div>
+        </div>
+        <div class="boundary">
+          <b>Recommendation:</b> advance through gated validation. Do not treat
+          every connected tool as replaceable, or credit roadmap capability
+          before Nucleus acceptance testing.
+        </div>
+      </section>
+      <section class="slide dark">
+        <div class="brand">
+          <span class="nucleus"><i>●</i> NUCLEUS NETWORKS</span
+          ><span class="revio">REV.IO</span>
+        </div>
+        <div class="kicker">2 · Current-state friction</div>
+        <h2>One system of record; many compensating layers.</h2>
+        <div class="grid3">
+          <div class="card red">
+            <h3>Projects + client reporting</h3>
+            <p>
+              Work and time live in ConnectWise, while a Lovable app produces
+              client-facing milestone, Gantt, budget and timeline views. Two PMs
+              each spend about eight hours weekly preparing reports; the target
+              discussed is about two.
+            </p>
+          </div>
+          <div class="card gold">
+            <h3>Ticket intelligence</h3>
+            <p>
+              Rewst, ZofiQ and custom workflows handle classification, Meraki
+              consolidation, matching, recommendations, scripting and triage
+              outside the PSA. Current cleanup is material but not yet
+              time-baselined.
+            </p>
+          </div>
+          <div class="card blue">
+            <h3>Quoting + procurement</h3>
+            <p>
+              Sell and Proposify overlap. D&amp;H Canada pricing/catalog, Pax8
+              services, clean product descriptions, Lenovo deal registration,
+              MSRP and quote-to-PO exceptions create workflow-specific
+              requirements.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Portal + reporting</h3>
+            <p>
+              BrightGauge joins roughly seven feeds for monthly reports and
+              historical snapshots; CloudRadial is the portal; Power BI and Lyra
+              reporting serve different audiences; Lovable handles project
+              visibility.
+            </p>
+          </div>
+          <div class="card">
+            <h3>RMM + assets</h3>
+            <p>
+              NinjaOne now manages ~8,000 endpoints and is the primary asset
+              source. The requirement is deeper operational automation—not
+              merely a basic synchronization checkbox.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Finance boundary</h3>
+            <p>
+              ConnectWise creates invoices; Business Central records accounting,
+              tax and Lyra reporting; PAD handles most collections. Ownership
+              spans Nucleus and Lyra, with middleware/configuration details
+              still to reconcile.
+            </p>
+          </div>
+        </div>
+        <p class="fine">
+          Architecture basis: Nucleus systems diagram dated Oct. 1, 2026 and
+          evaluation notes. Named tools indicate current context, not blanket
+          replacement claims.
+        </p>
+      </section>
+      <section class="slide">
+        <div class="brand">
+          <span class="nucleus"><i>●</i> NUCLEUS NETWORKS</span
+          ><span class="revio">REV.IO</span>
+        </div>
+        <div class="kicker">3 · Honest consolidation map</div>
+        <h2>
+          Replace selectively. Integrate deliberately. Retain what remains
+          differentiated.
+        </h2>
+        <div class="grid4">
+          <div class="card green">
+            <h3>Early replacement candidates</h3>
+            <ul>
+              <li>ConnectWise Sell / CPQ</li>
+              <li>BrightGauge, only after report parity</li>
+              <li>TimeZest, if scheduling passes</li>
+              <li>CloudRadial, only after portal proof</li>
+            </ul>
+            <span class="tag sourced">Validate then retire</span>
+          </div>
+          <div class="card gold">
+            <h3>Timed candidate</h3>
+            <ul>
+              <li>Proposify after Sep. 10, 2027 or commercial exit</li>
+              <li>
+                Lovable project reporting after customer experience parity
+              </li>
+              <li>Selected Power BI use cases—not all Lyra reporting</li>
+            </ul>
+            <span class="tag assume">Timing constrained</span>
+          </div>
+          <div class="card blue">
+            <h3>Integrate / preserve</h3>
+            <ul>
+              <li>Business Central + Lyra reporting</li>
+              <li>NinjaOne (~8,000 endpoints)</li>
+              <li>D&amp;H Canada, Pax8 and needed catalogs</li>
+              <li>HubSpot and specialist security tools</li>
+              <li>PAD collection process</li>
+            </ul>
+            <span class="tag sourced">Boundary</span>
+          </div>
+          <div class="card red">
+            <h3>Open disposition</h3>
+            <ul>
+              <li>Rewst and ZofiQ use cases</li>
+              <li>Documentation stack</li>
+              <li>MSP Process / Traceless</li>
+              <li>Co-managed IT layer</li>
+              <li>Lovable and custom API workflows</li>
+            </ul>
+            <span class="tag needed">Workflow proof needed</span>
+          </div>
+        </div>
+        <div class="boundary">
+          Consolidation opportunity is not a claim that Rev.io replaces every
+          named tool. Retirement requires functional parity, data/history
+          handling, renewal economics, owner approval and a tested fallback.
+        </div>
+      </section>
+      <section class="slide">
+        <div class="brand">
+          <span class="nucleus"><i>●</i> NUCLEUS NETWORKS</span
+          ><span class="revio">REV.IO</span>
+        </div>
+        <div class="kicker">4 · Interactive ROI</div>
+        <h2>Use Nucleus data; keep value pools separate.</h2>
+        <div class="grid2 calc">
+          <div>
+            <div class="inputs">
+              <div class="field">
+                <label
+                  >Project managers
+                  <span class="tag sourced">Sourced</span></label
+                ><input id="pms" type="number" min="0" value="2" /><small
+                  >PM reporting category only.</small
+                >
+              </div>
+              <div class="field">
+                <label
+                  >Hours saved / PM / week
+                  <span class="tag sourced">Sourced</span></label
+                ><input id="pmHours" type="number" min="0" value="6" /><small
+                  >8 current less 2 target.</small
+                >
+              </div>
+              <div class="field">
+                <label
+                  >Loaded PM cost, CAD/hr
+                  <span class="tag assume">Assumption</span></label
+                ><input id="rate" type="number" min="0" value="65" /><small
+                  >Replace with Finance-approved loaded cost.</small
+                >
+              </div>
+              <div class="field">
+                <label
+                  >PSA-gap automation hrs/week
+                  <span class="tag needed">Data needed</span></label
+                ><input id="automation" type="number" min="0" value="0" /><small
+                  >Exclude PM reporting and triage.</small
+                >
+              </div>
+              <div class="field">
+                <label
+                  >Duplicate/triage hrs/week
+                  <span class="tag needed">Data needed</span></label
+                ><input id="triage" type="number" min="0" value="0" /><small
+                  >Current baseline only; former SOC hour/day is not
+                  used.</small
+                >
+              </div>
+              <div class="field">
+                <label
+                  >Ops loaded cost, CAD/hr
+                  <span class="tag assume">Assumption</span></label
+                ><input id="opsRate" type="number" min="0" value="55" />
+              </div>
+              <div class="field">
+                <label
+                  >Quoting/proposal savings / year
+                  <span class="tag needed">Data needed</span></label
+                ><input id="quote" type="number" min="0" value="0" /><small
+                  >Contracts or measured labor; do not count both for same
+                  work.</small
+                >
+              </div>
+              <div class="field">
+                <label
+                  >Portal/reporting savings / year
+                  <span class="tag needed">Data needed</span></label
+                ><input id="portal" type="number" min="0" value="0" /><small
+                  >Only contracts actually retired.</small
+                >
+              </div>
+              <div class="field">
+                <label
+                  >Other PSA-gap tools / year
+                  <span class="tag needed">Data needed</span></label
+                ><input id="tools" type="number" min="0" value="0" /><small
+                  >Exclude quoting and portal/reporting values above.</small
+                >
+              </div>
+              <div class="field">
+                <label
+                  >Annual platform/integration cost
+                  <span class="tag needed">Data needed</span></label
+                ><input id="annualCost" type="number" min="0" value="0" />
+              </div>
+              <div class="field">
+                <label
+                  >Migration + implementation
+                  <span class="tag needed">Data needed</span></label
+                ><input id="migration" type="number" min="0" value="0" />
+              </div>
+              <div class="field">
+                <label
+                  >Realization rate %
+                  <span class="tag assume">Assumption</span></label
+                ><input
+                  id="realize"
+                  type="number"
+                  min="0"
+                  max="100"
+                  value="70"
+                />
+              </div>
             </div>
-            <div class="resultbox">
-              <span>Ongoing net</span><strong id="rOngoing">$0</strong>
-            </div>
-            <div class="resultbox">
-              <span>Payback</span><strong id="rPayback">—</strong>
-            </div>
-            <div class="resultbox">
-              <span>Year-one ROI</span><strong id="rRoi">—</strong>
-            </div>
-            <div class="resultbox">
-              <span>Capacity hours / year</span
-              ><strong id="rCapacity">0</strong>
+            <div class="formula">
+              <b>Visible formulas (CAD)</b><br />PM reporting = PMs × hours
+              saved × loaded PM cost × 52<br />PSA-gap automation = hours/week ×
+              ops cost × 52<br />Triage cleanup = hours/week × ops cost × 52<br />Gross
+              benefit = labor categories + non-overlapping annual savings<br />Realized
+              benefit = gross benefit × realization %<br />Year-one net =
+              realized benefit − annual cost − migration<br />Ongoing net =
+              realized benefit − annual cost<br />Capacity hours = (PM hours +
+              automation + triage) × 52<br />ROI = year-one net ÷ year-one
+              investment. Payback = investment ÷ monthly realized benefit.
             </div>
           </div>
-          <p class="fine" id="calcNote">Scenario—not a forecast.</p>
-          <button class="reset" id="reset" type="button">Reset inputs</button>
+          <div class="results" aria-live="polite">
+            <h3>Annual gross benefit</h3>
+            <div class="row">
+              <span>PM reporting labor</span><strong id="rPm">$0</strong>
+            </div>
+            <div class="row">
+              <span>PSA-gap automation</span><strong id="rAuto">$0</strong>
+            </div>
+            <div class="row">
+              <span>Duplicate / triage cleanup</span
+              ><strong id="rTriage">$0</strong>
+            </div>
+            <div class="row">
+              <span>Quoting / proposal overlap</span
+              ><strong id="rQuote">$0</strong>
+            </div>
+            <div class="row">
+              <span>Portal / reporting overlap</span
+              ><strong id="rPortal">$0</strong>
+            </div>
+            <div class="row">
+              <span>Other tool consolidation</span
+              ><strong id="rTools">$0</strong>
+            </div>
+            <div class="heroresult">
+              <span>Gross / realized annual benefit</span
+              ><strong
+                ><span id="rGross">$0</span> /
+                <span id="rRealized">$0</span></strong
+              >
+            </div>
+            <div class="resultgrid">
+              <div class="resultbox">
+                <span>Year-one net</span><strong id="rY1">$0</strong>
+              </div>
+              <div class="resultbox">
+                <span>Ongoing net</span><strong id="rOngoing">$0</strong>
+              </div>
+              <div class="resultbox">
+                <span>Payback</span><strong id="rPayback">—</strong>
+              </div>
+              <div class="resultbox">
+                <span>Year-one ROI</span><strong id="rRoi">—</strong>
+              </div>
+              <div class="resultbox">
+                <span>Capacity hours / year</span
+                ><strong id="rCapacity">0</strong>
+              </div>
+            </div>
+            <p class="fine" id="calcNote">Scenario—not a forecast.</p>
+            <button class="reset" id="reset" type="button">Reset inputs</button>
+          </div>
         </div>
+      </section>
+      <section class="slide dark">
+        <div class="brand">
+          <span class="nucleus"><i>●</i> NUCLEUS NETWORKS</span
+          ><span class="revio">REV.IO</span>
+        </div>
+        <div class="kicker">5 · Requirements + system boundaries</div>
+        <h2>Pass the seams before moving the core.</h2>
+        <div class="grid3">
+          <div class="card green">
+            <h3>Service + project</h3>
+            <ul>
+              <li>Projects, phases, Gantt, labor budgets and client updates</li>
+              <li>10-board/pod routing and user groups</li>
+              <li>Co-managed restricted access</li>
+              <li>NinjaOne asset/alert/action workflows</li>
+            </ul>
+          </div>
+          <div class="card blue">
+            <h3>Quote + procure</h3>
+            <ul>
+              <li>D&amp;H Canada and Pax8 catalog/pricing</li>
+              <li>Clean descriptions, list/MSRP and margins</li>
+              <li>Lenovo bids/deal registration</li>
+              <li>Quote exceptions: fees, warranty, services, shipping</li>
+              <li>PO, provisioning and shipment status</li>
+            </ul>
+          </div>
+          <div class="card gold">
+            <h3>Finance + control</h3>
+            <ul>
+              <li>ConnectWise PSA remains SoR until cutover acceptance</li>
+              <li>Business Central remains ledger/accounting truth</li>
+              <li>Lyra GL, dimensions, tax and consolidation</li>
+              <li>PAD fixed and variable collections</li>
+              <li>Invoice/payment status reconciliation</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Data + reporting</h3>
+            <ul>
+              <li>
+                BrightGauge report metrics, mappings, schedules and snapshots
+              </li>
+              <li>Open schema/API and historical access</li>
+              <li>Power BI and Lyra reporting boundaries</li>
+              <li>Lovable client experience parity</li>
+            </ul>
+          </div>
+          <div class="card red">
+            <h3>Security + residency</h3>
+            <ul>
+              <li>Canadian Azure data residency</li>
+              <li>SOC 2 Type 2 evidence before go-live</li>
+              <li>Quebec Law 25 and language/privacy review</li>
+              <li>Role, approval, audit and data-export controls</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Integration contract</h3>
+            <p>
+              For every interface: source/target objects, direction, cadence,
+              ownership, retry/error handling, reconciliation, API limits,
+              monitoring, support and exit/export behavior.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="slide">
+        <div class="brand">
+          <span class="nucleus"><i>●</i> NUCLEUS NETWORKS</span
+          ><span class="revio">REV.IO</span>
+        </div>
+        <div class="kicker">6 · Validation gates + proof plan</div>
+        <h2>Convert claims into signed evidence.</h2>
+        <div class="grid3">
+          <div class="card green">
+            <div class="num">01</div>
+            <h3>Baseline</h3>
+            <p>
+              Time PM reporting, board cleanup, quote assembly, client-report
+              delivery and reconciliation. Export tool costs and contract dates.
+              Finance approves attribution rules.
+            </p>
+          </div>
+          <div class="card blue">
+            <div class="num">02</div>
+            <h3>Workflow lab</h3>
+            <p>
+              Run real D&amp;H/Pax8 quote scenarios through acceptance,
+              PO/provisioning, ticket/project, agreement, invoice and customer
+              visibility—including exception items.
+            </p>
+          </div>
+          <div class="card gold">
+            <div class="num">03</div>
+            <h3>Integration proof</h3>
+            <p>
+              Test NinjaOne, Business Central/Lyra, HubSpot, PAD, reporting
+              sources and retained security tools with object-level mapping and
+              failure recovery.
+            </p>
+          </div>
+          <div class="card red">
+            <div class="num">04</div>
+            <h3>Finance parallel run</h3>
+            <p>
+              Reconcile customer, agreement, tax, GL/dimension, invoice, payment
+              and reporting totals across at least two representative cycles;
+              document tolerances and rollback.
+            </p>
+          </div>
+          <div class="card">
+            <div class="num">05</div>
+            <h3>Security + scale</h3>
+            <p>
+              Validate residency evidence, SOC 2, roles, audit, export, privacy
+              requirements and performance at Nucleus volume. Confirm 8,000
+              endpoints are integration scale—not records assumed migrated
+              blindly.
+            </p>
+          </div>
+          <div class="card">
+            <div class="num">06</div>
+            <h3>Cutover decision</h3>
+            <p>
+              Each must-have is accepted, failed, workaround or future, with
+              owner, evidence and date. Paper critical commitments, support,
+              migration scope, downtime, rollback and commercials.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="slide">
+        <div class="brand">
+          <span class="nucleus"><i>●</i> NUCLEUS NETWORKS</span
+          ><span class="revio">REV.IO</span>
+        </div>
+        <div class="kicker">7 · Risks and unknowns</div>
+        <h2>The biggest risks are knowable—and manageable early.</h2>
+        <div class="grid2">
+          <div class="card red">
+            <h3>Business Central / Lyra is the critical path</h3>
+            <p>
+              Ownership of middleware/configuration, GL mapping, Canadian tax
+              behavior, dimensions and consolidated reporting must be documented
+              with Nucleus Finance and Lyra. “Integration available” is
+              insufficient.
+            </p>
+          </div>
+          <div class="card red">
+            <h3>Roadmap dependency</h3>
+            <p>
+              Co-managed IT, ticket-level labor budgets, portal/project
+              visibility, deeper NinjaOne actions, procurement fulfillment and
+              some AI workflows have open or evolving status. Do not contract
+              value against dates that are not confirmed.
+            </p>
+          </div>
+          <div class="card gold">
+            <h3>Reporting continuity</h3>
+            <p>
+              BrightGauge’s scheduled reports, client mappings, source feeds,
+              clickable detail and historical snapshots may be harder to replace
+              than dashboards. Preserve access and parallel delivery until
+              accepted.
+            </p>
+          </div>
+          <div class="card gold">
+            <h3>Migration + adoption</h3>
+            <p>
+              Approximately 90 users, custom automation, integrations and
+              history require phased migration, training, parallel operation and
+              rollback. The 8,000 NinjaOne endpoints amplify validation scope.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Commercial timing</h3>
+            <p>
+              Sell ends Dec. 2026; Proposify runs to Sep. 10, 2027. Avoid
+              stranded workflow or double-paying without a deliberate
+              coexistence plan and confirmed termination rights.
+            </p>
+          </div>
+          <div class="card">
+            <h3>ROI uncertainty</h3>
+            <p>
+              Only PM reporting has a quantified baseline. Current triage,
+              automation, tool contracts, implementation, internal effort and
+              platform costs remain data needed; defaults must not be treated as
+              approved savings.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="slide dark">
+        <div class="brand">
+          <span class="nucleus"><i>●</i> NUCLEUS NETWORKS</span
+          ><span class="revio">REV.IO</span>
+        </div>
+        <div class="kicker">8 · Action plan</div>
+        <h2>Sequence the decision around evidence and contract clocks.</h2>
+        <div class="flow">
+          <div class="step">
+            <div class="num">01</div>
+            <h3>Now</h3>
+            <p>
+              Name business owners and freeze the integration inventory,
+              system-of-record map and must-have list.
+            </p>
+          </div>
+          <div class="step">
+            <div class="num">02</div>
+            <h3>Baseline</h3>
+            <p>
+              Collect ROI inputs, contract costs, current effort and
+              report/workflow samples.
+            </p>
+          </div>
+          <div class="step">
+            <div class="num">03</div>
+            <h3>Prove</h3>
+            <p>
+              Run quote/procure, project/report, service, portal and integration
+              labs with real data.
+            </p>
+          </div>
+          <div class="step">
+            <div class="num">04</div>
+            <h3>Parallel</h3>
+            <p>
+              Complete migration rehearsal and Finance reconciliation with
+              security acceptance and rollback.
+            </p>
+          </div>
+          <div class="step">
+            <div class="num">05</div>
+            <h3>Decide</h3>
+            <p>
+              Approve phased cutover only when hard gates, economics, ownership
+              and dates are papered.
+            </p>
+          </div>
+        </div>
+        <p class="quote" style="margin-top: 38px">
+          The winning outcome is not “fewer logos.” It is a
+          <b>simpler, auditable operating thread</b> that gives Nucleus capacity
+          back without weakening Lyra’s financial control.
+        </p>
+        <div class="footer">
+          <span
+            >Prepared from Nucleus evaluation notes, public website and systems
+            diagram</span
+          ><span>Confidential working document</span>
+        </div>
+      </section>
+      <section class="slide">
+        <div class="brand">
+          <span class="nucleus"><i>●</i> NUCLEUS NETWORKS</span
+          ><span class="revio">REV.IO</span>
+        </div>
+        <div class="kicker">9 · Highest-value open questions</div>
+        <h2>Inputs needed to turn the working case into a decision case.</h2>
+        <div class="grid2">
+          <div class="card red">
+            <h3>1. Finance architecture</h3>
+            <p>
+              Who owns the Lyra middleware now? Which objects, GL mappings,
+              dimensions, BC tax treatments, PAD postings and portfolio reports
+              must pass—and at what reconciliation tolerance?
+            </p>
+          </div>
+          <div class="card red">
+            <h3>2. Reporting baseline</h3>
+            <p>
+              Which BrightGauge metrics, seven source feeds, mappings,
+              recipients, snapshots and CloudRadial delivery behaviors are
+              mandatory? What does each current platform cost?
+            </p>
+          </div>
+          <div class="card gold">
+            <h3>3. Current labor</h3>
+            <p>
+              Confirm loaded PM/operations rates; observed current triage and
+              duplicate-cleanup hours; quote assembly effort; portal/report
+              administration; and whether released hours become capacity or
+              avoided hires.
+            </p>
+          </div>
+          <div class="card gold">
+            <h3>4. Procurement edge cases</h3>
+            <p>
+              Provide representative D&amp;H Canada, Pax8 and Lenovo scenarios,
+              including MSRP, catalog cleanup, bid/deal registration,
+              EHF/warranty/service/shipping exceptions and shipment updates.
+            </p>
+          </div>
+          <div class="card">
+            <h3>5. Migration inventory</h3>
+            <p>
+              What history, attachments, configs, workflows, reports and custom
+              fields must move? What can archive? What downtime, parallel
+              period, rollback and July 2027 cutover criteria are acceptable?
+            </p>
+          </div>
+          <div class="card">
+            <h3>6. Commercial + decision control</h3>
+            <p>
+              Confirm final Rev.io, implementation, integration, training and
+              internal costs; Sell/Proposify exit rights; decision authority;
+              competitor/status-quo score; and which roadmap items must be
+              contractual.
+            </p>
+          </div>
+        </div>
+        <p class="fine">
+          Evidence labels: “Sourced” reflects Nucleus-provided notes/diagram;
+          “Assumption” is editable and unapproved; “Data needed” defaults to
+          zero until validated.
+        </p>
+      </section>
+    </div>
+    <main id="onsite-summary" class="blank-view" hidden>
+      <div class="blank-inner">
+        <div class="kicker">ONSITE SUMMARY</div>
+        <h1>Nucleus Networks Onsite Summary</h1>
+        <p>
+          This section is reserved for the onsite summary and will be populated
+          when the source data is available.
+        </p>
+        <div class="blank-state">Content pending</div>
       </div>
-    </section>
-    <section class="slide dark">
-      <div class="brand">
-        <span class="nucleus"><i>●</i> NUCLEUS NETWORKS</span
-        ><span class="revio">REV.IO</span>
+    </main>
+    <main id="evaluation-file-access" class="blank-view" hidden>
+      <div class="blank-inner">
+        <div class="kicker">EVALUATION FILE ACCESS</div>
+        <h1>Nucleus Networks Evaluation Files</h1>
+        <p>
+          This section is reserved for evaluation files and access links. Files
+          will be added when provided.
+        </p>
+        <div class="blank-state">Files pending</div>
       </div>
-      <div class="kicker">5 · Requirements + system boundaries</div>
-      <h2>Pass the seams before moving the core.</h2>
-      <div class="grid3">
-        <div class="card green">
-          <h3>Service + project</h3>
-          <ul>
-            <li>Projects, phases, Gantt, labor budgets and client updates</li>
-            <li>10-board/pod routing and user groups</li>
-            <li>Co-managed restricted access</li>
-            <li>NinjaOne asset/alert/action workflows</li>
-          </ul>
-        </div>
-        <div class="card blue">
-          <h3>Quote + procure</h3>
-          <ul>
-            <li>D&amp;H Canada and Pax8 catalog/pricing</li>
-            <li>Clean descriptions, list/MSRP and margins</li>
-            <li>Lenovo bids/deal registration</li>
-            <li>Quote exceptions: fees, warranty, services, shipping</li>
-            <li>PO, provisioning and shipment status</li>
-          </ul>
-        </div>
-        <div class="card gold">
-          <h3>Finance + control</h3>
-          <ul>
-            <li>ConnectWise PSA remains SoR until cutover acceptance</li>
-            <li>Business Central remains ledger/accounting truth</li>
-            <li>Lyra GL, dimensions, tax and consolidation</li>
-            <li>PAD fixed and variable collections</li>
-            <li>Invoice/payment status reconciliation</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h3>Data + reporting</h3>
-          <ul>
-            <li>
-              BrightGauge report metrics, mappings, schedules and snapshots
-            </li>
-            <li>Open schema/API and historical access</li>
-            <li>Power BI and Lyra reporting boundaries</li>
-            <li>Lovable client experience parity</li>
-          </ul>
-        </div>
-        <div class="card red">
-          <h3>Security + residency</h3>
-          <ul>
-            <li>Canadian Azure data residency</li>
-            <li>SOC 2 Type 2 evidence before go-live</li>
-            <li>Quebec Law 25 and language/privacy review</li>
-            <li>Role, approval, audit and data-export controls</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h3>Integration contract</h3>
-          <p>
-            For every interface: source/target objects, direction, cadence,
-            ownership, retry/error handling, reconciliation, API limits,
-            monitoring, support and exit/export behavior.
-          </p>
-        </div>
-      </div>
-    </section>
-    <section class="slide">
-      <div class="brand">
-        <span class="nucleus"><i>●</i> NUCLEUS NETWORKS</span
-        ><span class="revio">REV.IO</span>
-      </div>
-      <div class="kicker">6 · Validation gates + proof plan</div>
-      <h2>Convert claims into signed evidence.</h2>
-      <div class="grid3">
-        <div class="card green">
-          <div class="num">01</div>
-          <h3>Baseline</h3>
-          <p>
-            Time PM reporting, board cleanup, quote assembly, client-report
-            delivery and reconciliation. Export tool costs and contract dates.
-            Finance approves attribution rules.
-          </p>
-        </div>
-        <div class="card blue">
-          <div class="num">02</div>
-          <h3>Workflow lab</h3>
-          <p>
-            Run real D&amp;H/Pax8 quote scenarios through acceptance,
-            PO/provisioning, ticket/project, agreement, invoice and customer
-            visibility—including exception items.
-          </p>
-        </div>
-        <div class="card gold">
-          <div class="num">03</div>
-          <h3>Integration proof</h3>
-          <p>
-            Test NinjaOne, Business Central/Lyra, HubSpot, PAD, reporting
-            sources and retained security tools with object-level mapping and
-            failure recovery.
-          </p>
-        </div>
-        <div class="card red">
-          <div class="num">04</div>
-          <h3>Finance parallel run</h3>
-          <p>
-            Reconcile customer, agreement, tax, GL/dimension, invoice, payment
-            and reporting totals across at least two representative cycles;
-            document tolerances and rollback.
-          </p>
-        </div>
-        <div class="card">
-          <div class="num">05</div>
-          <h3>Security + scale</h3>
-          <p>
-            Validate residency evidence, SOC 2, roles, audit, export, privacy
-            requirements and performance at Nucleus volume. Confirm 8,000
-            endpoints are integration scale—not records assumed migrated
-            blindly.
-          </p>
-        </div>
-        <div class="card">
-          <div class="num">06</div>
-          <h3>Cutover decision</h3>
-          <p>
-            Each must-have is accepted, failed, workaround or future, with
-            owner, evidence and date. Paper critical commitments, support,
-            migration scope, downtime, rollback and commercials.
-          </p>
-        </div>
-      </div>
-    </section>
-    <section class="slide">
-      <div class="brand">
-        <span class="nucleus"><i>●</i> NUCLEUS NETWORKS</span
-        ><span class="revio">REV.IO</span>
-      </div>
-      <div class="kicker">7 · Risks and unknowns</div>
-      <h2>The biggest risks are knowable—and manageable early.</h2>
-      <div class="grid2">
-        <div class="card red">
-          <h3>Business Central / Lyra is the critical path</h3>
-          <p>
-            Ownership of middleware/configuration, GL mapping, Canadian tax
-            behavior, dimensions and consolidated reporting must be documented
-            with Nucleus Finance and Lyra. “Integration available” is
-            insufficient.
-          </p>
-        </div>
-        <div class="card red">
-          <h3>Roadmap dependency</h3>
-          <p>
-            Co-managed IT, ticket-level labor budgets, portal/project
-            visibility, deeper NinjaOne actions, procurement fulfillment and
-            some AI workflows have open or evolving status. Do not contract
-            value against dates that are not confirmed.
-          </p>
-        </div>
-        <div class="card gold">
-          <h3>Reporting continuity</h3>
-          <p>
-            BrightGauge’s scheduled reports, client mappings, source feeds,
-            clickable detail and historical snapshots may be harder to replace
-            than dashboards. Preserve access and parallel delivery until
-            accepted.
-          </p>
-        </div>
-        <div class="card gold">
-          <h3>Migration + adoption</h3>
-          <p>
-            Approximately 90 users, custom automation, integrations and history
-            require phased migration, training, parallel operation and rollback.
-            The 8,000 NinjaOne endpoints amplify validation scope.
-          </p>
-        </div>
-        <div class="card">
-          <h3>Commercial timing</h3>
-          <p>
-            Sell ends Dec. 2026; Proposify runs to Sep. 10, 2027. Avoid stranded
-            workflow or double-paying without a deliberate coexistence plan and
-            confirmed termination rights.
-          </p>
-        </div>
-        <div class="card">
-          <h3>ROI uncertainty</h3>
-          <p>
-            Only PM reporting has a quantified baseline. Current triage,
-            automation, tool contracts, implementation, internal effort and
-            platform costs remain data needed; defaults must not be treated as
-            approved savings.
-          </p>
-        </div>
-      </div>
-    </section>
-    <section class="slide dark">
-      <div class="brand">
-        <span class="nucleus"><i>●</i> NUCLEUS NETWORKS</span
-        ><span class="revio">REV.IO</span>
-      </div>
-      <div class="kicker">8 · Action plan</div>
-      <h2>Sequence the decision around evidence and contract clocks.</h2>
-      <div class="flow">
-        <div class="step">
-          <div class="num">01</div>
-          <h3>Now</h3>
-          <p>
-            Name business owners and freeze the integration inventory,
-            system-of-record map and must-have list.
-          </p>
-        </div>
-        <div class="step">
-          <div class="num">02</div>
-          <h3>Baseline</h3>
-          <p>
-            Collect ROI inputs, contract costs, current effort and
-            report/workflow samples.
-          </p>
-        </div>
-        <div class="step">
-          <div class="num">03</div>
-          <h3>Prove</h3>
-          <p>
-            Run quote/procure, project/report, service, portal and integration
-            labs with real data.
-          </p>
-        </div>
-        <div class="step">
-          <div class="num">04</div>
-          <h3>Parallel</h3>
-          <p>
-            Complete migration rehearsal and Finance reconciliation with
-            security acceptance and rollback.
-          </p>
-        </div>
-        <div class="step">
-          <div class="num">05</div>
-          <h3>Decide</h3>
-          <p>
-            Approve phased cutover only when hard gates, economics, ownership
-            and dates are papered.
-          </p>
-        </div>
-      </div>
-      <p class="quote" style="margin-top: 38px">
-        The winning outcome is not “fewer logos.” It is a
-        <b>simpler, auditable operating thread</b> that gives Nucleus capacity
-        back without weakening Lyra’s financial control.
-      </p>
-      <div class="footer">
-        <span
-          >Prepared from Nucleus evaluation notes, public website and systems
-          diagram</span
-        ><span>Confidential working document</span>
-      </div>
-    </section>
-    <section class="slide">
-      <div class="brand">
-        <span class="nucleus"><i>●</i> NUCLEUS NETWORKS</span
-        ><span class="revio">REV.IO</span>
-      </div>
-      <div class="kicker">9 · Highest-value open questions</div>
-      <h2>Inputs needed to turn the working case into a decision case.</h2>
-      <div class="grid2">
-        <div class="card red">
-          <h3>1. Finance architecture</h3>
-          <p>
-            Who owns the Lyra middleware now? Which objects, GL mappings,
-            dimensions, BC tax treatments, PAD postings and portfolio reports
-            must pass—and at what reconciliation tolerance?
-          </p>
-        </div>
-        <div class="card red">
-          <h3>2. Reporting baseline</h3>
-          <p>
-            Which BrightGauge metrics, seven source feeds, mappings, recipients,
-            snapshots and CloudRadial delivery behaviors are mandatory? What
-            does each current platform cost?
-          </p>
-        </div>
-        <div class="card gold">
-          <h3>3. Current labor</h3>
-          <p>
-            Confirm loaded PM/operations rates; observed current triage and
-            duplicate-cleanup hours; quote assembly effort; portal/report
-            administration; and whether released hours become capacity or
-            avoided hires.
-          </p>
-        </div>
-        <div class="card gold">
-          <h3>4. Procurement edge cases</h3>
-          <p>
-            Provide representative D&amp;H Canada, Pax8 and Lenovo scenarios,
-            including MSRP, catalog cleanup, bid/deal registration,
-            EHF/warranty/service/shipping exceptions and shipment updates.
-          </p>
-        </div>
-        <div class="card">
-          <h3>5. Migration inventory</h3>
-          <p>
-            What history, attachments, configs, workflows, reports and custom
-            fields must move? What can archive? What downtime, parallel period,
-            rollback and July 2027 cutover criteria are acceptable?
-          </p>
-        </div>
-        <div class="card">
-          <h3>6. Commercial + decision control</h3>
-          <p>
-            Confirm final Rev.io, implementation, integration, training and
-            internal costs; Sell/Proposify exit rights; decision authority;
-            competitor/status-quo score; and which roadmap items must be
-            contractual.
-          </p>
-        </div>
-      </div>
-      <p class="fine">
-        Evidence labels: “Sourced” reflects Nucleus-provided notes/diagram;
-        “Assumption” is editable and unapproved; “Data needed” defaults to zero
-        until validated.
-      </p>
-    </section>
+    </main>
     <script>
       (() => {
         const ids = [
@@ -1333,6 +1454,38 @@
           calc();
         });
         calc();
+      })();
+    </script>
+    <script>
+      (() => {
+        const tabs = [...document.querySelectorAll(".deck-tab")],
+          views = {
+            evaluation: document.getElementById("evaluation-summary"),
+            onsite: document.getElementById("onsite-summary"),
+            file: document.getElementById("evaluation-file-access"),
+          };
+        function show(v) {
+          if (!views[v]) v = "evaluation";
+          Object.entries(views).forEach(([k, el]) => (el.hidden = k !== v));
+          tabs.forEach((t) =>
+            t.classList.toggle("active", t.dataset.view === v),
+          );
+          history.replaceState(
+            null,
+            "",
+            v === "onsite"
+              ? "#onsite-summary"
+              : v === "file"
+                ? "#evaluation-file-access"
+                : "#evaluation-summary",
+          );
+          scrollTo(0, 0);
+        }
+        tabs.forEach((t) =>
+          t.addEventListener("click", () => show(t.dataset.view)),
+        );
+        if (location.hash === "#onsite-summary") show("onsite");
+        else if (location.hash === "#evaluation-file-access") show("file");
       })();
     </script>
   </body>
