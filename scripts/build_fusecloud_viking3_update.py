@@ -14,7 +14,7 @@ patch={
 26:(None,None,None,"Managed template library did not ship and is not yet scheduled."),
 28:("Hudu is a prebuilt documentation integration; matching logic and asset-password enhancements shipped in Viking 3.",None,None,"Hudu improvements delivered."),
 31:("Analytics supports custom reporting; renewal reporting and alerts for upcoming renewals, notice deadlines and expired agreements were delivered.","Packaged 30/60/90-day availability for every client is not yet confirmed.",None,"Renewal reporting and alerts delivered in Viking 3."),
-32:("Recurring services can be edited or disconnected; quote approvals and activity history are live. Service change orders are in final development.",None,None,"Service change orders are in final development; project change requests are planned for Viking 4."),
+32:("Change Order Tracking is fully covered through Change Requests for change orders, including scope adjustments, approvals and activity history.","Nothing. Met today through Change Requests.","Covered: Fully covered","Change Requests provide the live change-order workflow."),
 42:(None,None,None,"Further Slack phase did not ship and is not yet scheduled."),
 45:(None,None,None,"MCP Phase 2 is in development; delivery date not confirmed."),
 51:("CSV product/payment/rate-deck tools and broad exports are live. Bulk address import for multi-site quoting and account creation shipped in Viking 3.",None,None,"Bulk address import delivered."),
