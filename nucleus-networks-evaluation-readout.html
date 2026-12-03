@@ -873,6 +873,62 @@
           gap: 6px;
         }
       }
+      .file-view {
+        min-height: 100vh;
+        background: linear-gradient(145deg, #071a2d, #123b5a);
+        padding: 92px 28px 34px;
+        color: #fff;
+      }
+      .file-inner {
+        width: min(1320px, 100%);
+        margin: auto;
+      }
+      .file-head {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 24px;
+        margin-bottom: 20px;
+      }
+      .file-head h1 {
+        font-size: clamp(30px, 4vw, 54px);
+        margin: 0 0 8px;
+      }
+      .file-head p {
+        color: rgba(255, 255, 255, 0.72);
+        margin: 0;
+        max-width: 760px;
+      }
+      .file-actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .file-action {
+        display: inline-block;
+        padding: 11px 16px;
+        border-radius: 999px;
+        background: #fff;
+        color: #0b2f4a;
+        text-decoration: none;
+        font:
+          800 13px Arial,
+          sans-serif;
+      }
+      .file-action.secondary {
+        background: transparent;
+        color: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.4);
+      }
+      .ppt-frame {
+        width: 100%;
+        height: calc(100vh - 205px);
+        min-height: 620px;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        border-radius: 16px;
+        background: #fff;
+        box-shadow: 0 20px 55px rgba(0, 0, 0, 0.35);
+      }
       .blank-view {
         min-height: 100vh;
         background: linear-gradient(145deg, #071a2d, #123b5a);
@@ -917,6 +973,17 @@
         }
         .blank-view {
           padding: 92px 18px 30px;
+        }
+        .file-view {
+          padding: 86px 14px 20px;
+        }
+        .file-head {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+        .ppt-frame {
+          height: 70vh;
+          min-height: 480px;
         }
       }
     </style>
@@ -3091,15 +3158,40 @@
         </div>
       </section>
     </main>
-    <main id="evaluation-file-access" class="blank-view" hidden>
-      <div class="blank-inner">
-        <div class="kicker">EVALUATION FILE ACCESS</div>
-        <h1>Nucleus Networks Evaluation Files</h1>
-        <p>
-          This section is reserved for evaluation files and access links. Files
-          will be added when provided.
-        </p>
-        <div class="blank-state">Files pending</div>
+    <main id="evaluation-file-access" class="file-view" hidden>
+      <div class="file-inner">
+        <div class="file-head">
+          <div>
+            <div class="kicker">EVALUATION FILE ACCESS</div>
+            <h1>Nucleus Partnership Evaluation</h1>
+            <p>
+              Review the presentation below, open it in Microsoft’s full-screen
+              viewer, or download the original PowerPoint.
+            </p>
+          </div>
+          <div class="file-actions">
+            <a
+              class="file-action"
+              href="Nucleus_Partnership_Evaluation.pptx"
+              download
+              >Download PowerPoint</a
+            >
+            <a
+              class="file-action secondary"
+              href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fkoontz-robin.github.io%2Frobin-decks%2FNucleus_Partnership_Evaluation.pptx"
+              target="_blank"
+              rel="noopener"
+              >Open full screen</a
+            >
+          </div>
+        </div>
+        <iframe
+          class="ppt-frame"
+          title="Nucleus Partnership Evaluation PowerPoint"
+          src="https://view.officeapps.live.com/op/embed.aspx?src=https%3A%2F%2Fkoontz-robin.github.io%2Frobin-decks%2FNucleus_Partnership_Evaluation.pptx"
+          loading="lazy"
+          allowfullscreen
+        ></iframe>
       </div>
     </main>
     <script>
