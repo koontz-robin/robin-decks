@@ -41,18 +41,13 @@ integrations=[r for r in data if r['number'] in integration_numbers]
 counts=lambda rows:{k:sum(r['tone']==k for r in rows) for k in ['full','majority','partial','none']}
 mc,nc,ic=counts(must),counts(nice),counts(integrations)
 release=[
-('Delivered','Agreement reconciliations','Ingram CSP and TD Synnex Stellr reconciliation are live.','green'),
-('Delivered','NinjaOne ticket controls','Choose the board and ticket type used for NinjaOne alert tickets.','green'),
-('Delivered','Hudu improvements','Matching logic and asset-password enhancements shipped.','green'),
-('Delivered','Renewal reporting','Renewal reports and alerts shipped; universal availability is being confirmed.','green'),
-('Delivered','Multi-site bulk import','Bulk address import now supports quoting and account creation.','green'),
-('Delivered','Service-desk workflow polish','Re-dispatch controls and activity-template notes shipped.','green'),
-('Final development','Customer portal','Logo and primary-color branding, services, invoices and payments; blocked on per-account permissions.','blue'),
-('Final development','Parent / child hierarchy','Hierarchy build, view and API are staged; portal and invoice details move to Viking 4.','blue'),
-('Final development','Change orders','Service change orders are nearing release; project change requests move to Viking 4.','blue'),
-('In development','Contract profitability','Agreement-level profitability work has started.','amber'),
-('In development','Recurring ticket triage','Ticket Solver Phase 2 is underway.','amber'),
-('In development','MCP Phase 2','Broader Revii MCP scope is underway.','amber'),
+('Delivered in V3','Order management','Orders Core, Change Orders, Cancel Orders and Summary Orders remove the need for Walter’s spreadsheet. Create Order From Quote is available manually; automation is not yet available. Order Management is live in the sales environment.','green'),
+('Delivered in V3','Supplier billing reconciliation','Ingram and TD Synnex reconciliation are live.','green'),
+('Delivered in V3','Quoting and renewals','Quote Approval Routing and renewal workflows delivered.','green'),
+('Delivered in V3','Integrations','NinjaOne configurable boards and Hudu hardening delivered.','green'),
+('Delivered in V3','Service operations','Service Ops webhooks, activity templates in the editor, and dashboard hyperlinks delivered.','green'),
+('Staged for release','Customer portal','Finished but not live yet: Foundation & Branding, Support Tickets, Invoices & Payments, Services (read-only), and the Customer Portal role.','blue'),
+('Staged for release','Hierarchy','Finished but not live yet: hierarchy build, view, portal access, portal view, data and API.','blue'),
 ]
 def cards(rows):
     out=[]
