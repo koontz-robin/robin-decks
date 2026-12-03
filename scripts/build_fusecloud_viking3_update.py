@@ -39,6 +39,9 @@ integration_numbers={15,16,17,18,28,42,43,44,45,46,47,48,55,56,60}
 must=[r for r in data if r['priority']=='Must Have' and r['number'] not in integration_numbers]
 nice=[r for r in data if r['priority']=='Nice to Have']
 integrations=[r for r in data if r['number'] in integration_numbers]
+coverage_order={'full':0,'majority':1,'partial':2,'none':3}
+must.sort(key=lambda r:(coverage_order[r['tone']],r['number']))
+nice.sort(key=lambda r:(coverage_order[r['tone']],r['number']))
 counts=lambda rows:{k:sum(r['tone']==k for r in rows) for k in ['full','majority','partial','none']}
 mc,nc,ic=counts(must),counts(nice),counts(integrations)
 release=[
