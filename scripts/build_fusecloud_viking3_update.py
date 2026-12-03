@@ -42,6 +42,7 @@ integrations=[r for r in data if r['number'] in integration_numbers]
 coverage_order={'full':0,'majority':1,'partial':2,'none':3}
 must.sort(key=lambda r:(coverage_order[r['tone']],r['number']))
 nice.sort(key=lambda r:(coverage_order[r['tone']],r['number']))
+integrations.sort(key=lambda r:(coverage_order[r['tone']],r['number']))
 counts=lambda rows:{k:sum(r['tone']==k for r in rows) for k in ['full','majority','partial','none']}
 mc,nc,ic=counts(must),counts(nice),counts(integrations)
 release=[
