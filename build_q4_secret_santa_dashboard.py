@@ -35,6 +35,9 @@ MANUAL_STANDARD_USER_TOTALS = {
     "Justin Lee": 5,
     "Katerra Stephenson Greenwood": 22,
 }
+# Contest-approved channel-sourced bookings total. Salesforce's Channel
+# Coverage field currently captures only part of Jake's eligible bookings.
+MANUAL_CHANNEL_MRR = 2250.0
 
 
 def iso_utc(d: date) -> str:
@@ -189,6 +192,8 @@ def build_payload():
     for name, standard_users in MANUAL_STANDARD_USER_TOTALS.items():
         if name in people:
             people[name]["standard_seats"] = standard_users
+
+    people["Jake Mitchell"]["channel_mrr"] = MANUAL_CHANNEL_MRR
 
     for p in people.values():
         if p["role"] == "SDR":
