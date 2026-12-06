@@ -140,11 +140,11 @@ def split_funnel_panel(title, subtitle, payload, color):
     return f'''<div class="card funnel-panel split" style="--accent:{color}"><div class="funnel-panel-head"><div><div class="mini-eyebrow">{subtitle}</div><h3>{title}</h3></div><div class="funnel-total"><b>{new_deal['opportunities']:,}</b><span>new deals</span></div></div><div class="split-head"><span>Stage progression</span><b>Sequential conversion<br><em>to next stage</em></b><b class="win-col">Win rate<br><em>from stage</em></b></div><div class="conversion-list">{''.join(rows)}</div><div class="split-decision"><span>Decision win rate</span><b>{new_deal['decision_win_rate_pct']:.1f}%<em>{new_deal['closed_won']}W / {new_deal['closed_lost']}L</em></b></div><div class="war-room-rate"><span><b>WAR ROOM</b> Stage 3+ decision win rate</span><strong>{new_deal['war_room_decision_win_rate_pct']:.1f}%<em>{new_deal['war_room_closed_won']}W / {new_deal['war_room_closed_lost']}L</em></strong></div></div>'''
 question_slides[0] = slide(3, '1 · Funnel Performance · Conversion', questions[0], f'''
 <div class="funnel-compare">
-{split_funnel_panel('All New Rev.io','Product Type = PSA 2.0',funnel['all_new_revio_by_type'],'#00d4f0')}
-{split_funnel_panel('ICP New Rev.io','10+ employees and $1,000+ opportunity',funnel['icp_by_type'],'#3ddc97')}
+{split_funnel_panel('All New Rev.io','Created Jan 1–Current · Product Type = PSA 2.0',funnel['all_new_revio_by_type'],'#00d4f0')}
+{split_funnel_panel('ICP New Rev.io','Created Jul 1–Current · 10+ employees and $1,000+ opportunity',funnel['icp_by_type'],'#3ddc97')}
 </div>
-<div class="definition-strip"><b>Conversion definition:</b> next stage ÷ prior stage using highest stage reached in OpportunityFieldHistory. New Deal = Salesforce Type “New Opportunity”; expansion opportunities are excluded. Created Date cohort: July 1–November 30, 2026. One Renewal opportunity is excluded from the type split.</div>
-''', note='Salesforce stage history · July–November 2026')
+<div class="definition-strip"><b>Conversion definition:</b> next stage ÷ prior stage using highest stage reached in OpportunityFieldHistory. New Deal = Salesforce Type “New Opportunity”; expansion opportunities are excluded. Cohorts: All New Rev.io = January 1–current; ICP New Rev.io = July 1–current.</div>
+''', note=f"Salesforce stage history · refreshed through {funnel['window']['as_of']}")
 
 # Question 2 is the 2027 capacity model from the Pipeline Source Performance dashboard.
 plan_months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']

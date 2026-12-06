@@ -1,333 +1,442 @@
 {
   "window": {
-    "start": "2026-07-01",
-    "end_exclusive": "2026-12-01",
-    "label": "July\u2013November 2026"
+    "all_new_revio_start": "2026-01-01",
+    "icp_start": "2026-07-01",
+    "end_exclusive": "2026-12-07",
+    "as_of": "2026-12-06",
+    "label": "All New Rev.io: full year; ICP: July\u2013current"
   },
   "definition": {
     "all_new_revio": "Product_Type__c = 'PSA 2.0'",
     "icp": "NumberOfEmployees >= 10 and Amount >= $1,000",
     "new_deal": "Type = 'New Opportunity'",
     "expansion": "Type = 'Add-On / Expansion'",
+    "excluded_owners": [
+      "Ingrid Beard",
+      "Jakob Champion",
+      "Justin Lee",
+      "Katerra Stephenson-Greenwood"
+    ],
+    "excluded_opportunities": 75,
+    "excluded_by_close_actor": 62,
     "conversion": "Opportunities reaching next stage divided by opportunities reaching prior stage; highest stage reached uses OpportunityFieldHistory."
   },
   "opportunity_type_counts": {
-    "Add-On / Expansion": 80,
-    "New Opportunity": 366,
-    "Renewal": 1
+    "New Opportunity": 1220,
+    "Add-On / Expansion": 87
   },
   "all_new_revio": {
-    "opportunities": 447,
+    "opportunities": 1307,
     "reached_counts": [
-      447,
-      278,
-      161,
-      83,
-      58,
-      55,
-      47
+      1307,
+      709,
+      416,
+      194,
+      148,
+      143,
+      127
     ],
     "transitions": [
       {
         "from": "Stage 1 \u00b7 Discovery Scheduled",
         "to": "Stage 2 \u00b7 Discovery Completed",
-        "from_count": 447,
-        "to_count": 278,
-        "conversion_pct": 62.2
+        "from_count": 1307,
+        "to_count": 709,
+        "conversion_pct": 54.2,
+        "closed_lost_at_stage": 587,
+        "closed_lost_at_stage_pct": 51.7
       },
       {
         "from": "Stage 2 \u00b7 Discovery Completed",
         "to": "Stage 3 \u00b7 Initial Product Demo",
-        "from_count": 278,
-        "to_count": 161,
-        "conversion_pct": 57.9
+        "from_count": 709,
+        "to_count": 416,
+        "conversion_pct": 58.7,
+        "closed_lost_at_stage": 284,
+        "closed_lost_at_stage_pct": 25.0
       },
       {
         "from": "Stage 3 \u00b7 Initial Product Demo",
         "to": "Stage 4 \u00b7 Proposal Sent",
-        "from_count": 161,
-        "to_count": 83,
-        "conversion_pct": 51.6
+        "from_count": 416,
+        "to_count": 194,
+        "conversion_pct": 46.6,
+        "closed_lost_at_stage": 205,
+        "closed_lost_at_stage_pct": 18.1
       },
       {
         "from": "Stage 4 \u00b7 Proposal Sent",
         "to": "Stage 5 \u00b7 Product / Contract Validated",
-        "from_count": 83,
-        "to_count": 58,
-        "conversion_pct": 69.9
+        "from_count": 194,
+        "to_count": 148,
+        "conversion_pct": 76.3,
+        "closed_lost_at_stage": 41,
+        "closed_lost_at_stage_pct": 3.6
       },
       {
         "from": "Stage 5 \u00b7 Product / Contract Validated",
         "to": "Stage 6 \u00b7 Verbal Commit",
-        "from_count": 58,
-        "to_count": 55,
-        "conversion_pct": 94.8
+        "from_count": 148,
+        "to_count": 143,
+        "conversion_pct": 96.6,
+        "closed_lost_at_stage": 4,
+        "closed_lost_at_stage_pct": 0.4
       },
       {
         "from": "Stage 6 \u00b7 Verbal Commit",
         "to": "Closed Won",
-        "from_count": 55,
-        "to_count": 47,
-        "conversion_pct": 85.5
+        "from_count": 143,
+        "to_count": 127,
+        "conversion_pct": 88.8,
+        "closed_lost_at_stage": 14,
+        "closed_lost_at_stage_pct": 1.2
       }
     ],
-    "closed_won": 47,
-    "closed_lost": 333,
-    "decision_win_rate_pct": 12.4,
-    "war_room_closed_won": 47,
-    "war_room_closed_lost": 88,
-    "war_room_decision_win_rate_pct": 34.8
+    "closed_won": 127,
+    "closed_lost": 1135,
+    "closed_lost_by_stage": [
+      587,
+      284,
+      205,
+      41,
+      4,
+      14
+    ],
+    "decision_win_rate_pct": 10.1,
+    "war_room_closed_won": 127,
+    "war_room_closed_lost": 264,
+    "war_room_decision_win_rate_pct": 32.5
   },
   "icp": {
-    "opportunities": 204,
+    "opportunities": 214,
     "reached_counts": [
-      204,
-      121,
-      67,
-      23,
-      18,
-      18,
-      15
+      214,
+      128,
+      72,
+      26,
+      20,
+      19,
+      17
     ],
     "transitions": [
       {
         "from": "Stage 1 \u00b7 Discovery Scheduled",
         "to": "Stage 2 \u00b7 Discovery Completed",
-        "from_count": 204,
-        "to_count": 121,
-        "conversion_pct": 59.3
+        "from_count": 214,
+        "to_count": 128,
+        "conversion_pct": 59.8,
+        "closed_lost_at_stage": 77,
+        "closed_lost_at_stage_pct": 46.4
       },
       {
         "from": "Stage 2 \u00b7 Discovery Completed",
         "to": "Stage 3 \u00b7 Initial Product Demo",
-        "from_count": 121,
-        "to_count": 67,
-        "conversion_pct": 55.4
+        "from_count": 128,
+        "to_count": 72,
+        "conversion_pct": 56.2,
+        "closed_lost_at_stage": 47,
+        "closed_lost_at_stage_pct": 28.3
       },
       {
         "from": "Stage 3 \u00b7 Initial Product Demo",
         "to": "Stage 4 \u00b7 Proposal Sent",
-        "from_count": 67,
-        "to_count": 23,
-        "conversion_pct": 34.3
+        "from_count": 72,
+        "to_count": 26,
+        "conversion_pct": 36.1,
+        "closed_lost_at_stage": 36,
+        "closed_lost_at_stage_pct": 21.7
       },
       {
         "from": "Stage 4 \u00b7 Proposal Sent",
         "to": "Stage 5 \u00b7 Product / Contract Validated",
-        "from_count": 23,
-        "to_count": 18,
-        "conversion_pct": 78.3
+        "from_count": 26,
+        "to_count": 20,
+        "conversion_pct": 76.9,
+        "closed_lost_at_stage": 4,
+        "closed_lost_at_stage_pct": 2.4
       },
       {
         "from": "Stage 5 \u00b7 Product / Contract Validated",
         "to": "Stage 6 \u00b7 Verbal Commit",
-        "from_count": 18,
-        "to_count": 18,
-        "conversion_pct": 100.0
+        "from_count": 20,
+        "to_count": 19,
+        "conversion_pct": 95.0,
+        "closed_lost_at_stage": 0,
+        "closed_lost_at_stage_pct": 0.0
       },
       {
         "from": "Stage 6 \u00b7 Verbal Commit",
         "to": "Closed Won",
-        "from_count": 18,
-        "to_count": 15,
-        "conversion_pct": 83.3
+        "from_count": 19,
+        "to_count": 17,
+        "conversion_pct": 89.5,
+        "closed_lost_at_stage": 2,
+        "closed_lost_at_stage_pct": 1.2
       }
     ],
-    "closed_won": 15,
-    "closed_lost": 148,
-    "decision_win_rate_pct": 9.2,
-    "war_room_closed_won": 15,
-    "war_room_closed_lost": 38,
-    "war_room_decision_win_rate_pct": 28.3
+    "closed_won": 17,
+    "closed_lost": 166,
+    "closed_lost_by_stage": [
+      77,
+      47,
+      36,
+      4,
+      0,
+      2
+    ],
+    "decision_win_rate_pct": 9.3,
+    "war_room_closed_won": 17,
+    "war_room_closed_lost": 42,
+    "war_room_decision_win_rate_pct": 28.8
   },
   "all_new_revio_by_type": {
     "new_deal": {
-      "opportunities": 366,
+      "opportunities": 1220,
       "reached_counts": [
-        366,
-        204,
-        106,
-        38,
-        29,
-        29,
-        25
+        1220,
+        641,
+        362,
+        160,
+        123,
+        118,
+        105
       ],
       "transitions": [
         {
           "from": "Stage 1 \u00b7 Discovery Scheduled",
           "to": "Stage 2 \u00b7 Discovery Completed",
-          "from_count": 366,
-          "to_count": 204,
-          "conversion_pct": 55.7
+          "from_count": 1220,
+          "to_count": 641,
+          "conversion_pct": 52.5,
+          "closed_lost_at_stage": 569,
+          "closed_lost_at_stage_pct": 52.6
         },
         {
           "from": "Stage 2 \u00b7 Discovery Completed",
           "to": "Stage 3 \u00b7 Initial Product Demo",
-          "from_count": 204,
-          "to_count": 106,
-          "conversion_pct": 52.0
+          "from_count": 641,
+          "to_count": 362,
+          "conversion_pct": 56.5,
+          "closed_lost_at_stage": 270,
+          "closed_lost_at_stage_pct": 25.0
         },
         {
           "from": "Stage 3 \u00b7 Initial Product Demo",
           "to": "Stage 4 \u00b7 Proposal Sent",
-          "from_count": 106,
-          "to_count": 38,
-          "conversion_pct": 35.8
+          "from_count": 362,
+          "to_count": 160,
+          "conversion_pct": 44.2,
+          "closed_lost_at_stage": 190,
+          "closed_lost_at_stage_pct": 17.6
         },
         {
           "from": "Stage 4 \u00b7 Proposal Sent",
           "to": "Stage 5 \u00b7 Product / Contract Validated",
-          "from_count": 38,
-          "to_count": 29,
-          "conversion_pct": 76.3
+          "from_count": 160,
+          "to_count": 123,
+          "conversion_pct": 76.9,
+          "closed_lost_at_stage": 35,
+          "closed_lost_at_stage_pct": 3.2
         },
         {
           "from": "Stage 5 \u00b7 Product / Contract Validated",
           "to": "Stage 6 \u00b7 Verbal Commit",
-          "from_count": 29,
-          "to_count": 29,
-          "conversion_pct": 100.0
+          "from_count": 123,
+          "to_count": 118,
+          "conversion_pct": 95.9,
+          "closed_lost_at_stage": 4,
+          "closed_lost_at_stage_pct": 0.4
         },
         {
           "from": "Stage 6 \u00b7 Verbal Commit",
           "to": "Closed Won",
-          "from_count": 29,
-          "to_count": 25,
-          "conversion_pct": 86.2
+          "from_count": 118,
+          "to_count": 105,
+          "conversion_pct": 89.0,
+          "closed_lost_at_stage": 13,
+          "closed_lost_at_stage_pct": 1.2
         }
       ],
-      "closed_won": 25,
-      "closed_lost": 295,
-      "decision_win_rate_pct": 7.8,
-      "war_room_closed_won": 25,
-      "war_room_closed_lost": 68,
-      "war_room_decision_win_rate_pct": 26.9
+      "closed_won": 105,
+      "closed_lost": 1081,
+      "closed_lost_by_stage": [
+        569,
+        270,
+        190,
+        35,
+        4,
+        13
+      ],
+      "decision_win_rate_pct": 8.9,
+      "war_room_closed_won": 105,
+      "war_room_closed_lost": 242,
+      "war_room_decision_win_rate_pct": 30.3
     },
     "expansion": {
-      "opportunities": 80,
+      "opportunities": 87,
       "reached_counts": [
-        80,
-        73,
+        87,
+        68,
         54,
-        44,
-        28,
+        34,
         25,
-        21
+        25,
+        22
       ],
       "transitions": [
         {
           "from": "Stage 1 \u00b7 Discovery Scheduled",
           "to": "Stage 2 \u00b7 Discovery Completed",
-          "from_count": 80,
-          "to_count": 73,
-          "conversion_pct": 91.2
+          "from_count": 87,
+          "to_count": 68,
+          "conversion_pct": 78.2,
+          "closed_lost_at_stage": 18,
+          "closed_lost_at_stage_pct": 33.3
         },
         {
           "from": "Stage 2 \u00b7 Discovery Completed",
           "to": "Stage 3 \u00b7 Initial Product Demo",
-          "from_count": 73,
+          "from_count": 68,
           "to_count": 54,
-          "conversion_pct": 74.0
+          "conversion_pct": 79.4,
+          "closed_lost_at_stage": 14,
+          "closed_lost_at_stage_pct": 25.9
         },
         {
           "from": "Stage 3 \u00b7 Initial Product Demo",
           "to": "Stage 4 \u00b7 Proposal Sent",
           "from_count": 54,
-          "to_count": 44,
-          "conversion_pct": 81.5
+          "to_count": 34,
+          "conversion_pct": 63.0,
+          "closed_lost_at_stage": 15,
+          "closed_lost_at_stage_pct": 27.8
         },
         {
           "from": "Stage 4 \u00b7 Proposal Sent",
           "to": "Stage 5 \u00b7 Product / Contract Validated",
-          "from_count": 44,
-          "to_count": 28,
-          "conversion_pct": 63.6
+          "from_count": 34,
+          "to_count": 25,
+          "conversion_pct": 73.5,
+          "closed_lost_at_stage": 6,
+          "closed_lost_at_stage_pct": 11.1
         },
         {
           "from": "Stage 5 \u00b7 Product / Contract Validated",
           "to": "Stage 6 \u00b7 Verbal Commit",
-          "from_count": 28,
+          "from_count": 25,
           "to_count": 25,
-          "conversion_pct": 89.3
+          "conversion_pct": 100.0,
+          "closed_lost_at_stage": 0,
+          "closed_lost_at_stage_pct": 0.0
         },
         {
           "from": "Stage 6 \u00b7 Verbal Commit",
           "to": "Closed Won",
           "from_count": 25,
-          "to_count": 21,
-          "conversion_pct": 84.0
+          "to_count": 22,
+          "conversion_pct": 88.0,
+          "closed_lost_at_stage": 1,
+          "closed_lost_at_stage_pct": 1.9
         }
       ],
-      "closed_won": 21,
-      "closed_lost": 38,
-      "decision_win_rate_pct": 35.6,
-      "war_room_closed_won": 21,
-      "war_room_closed_lost": 20,
-      "war_room_decision_win_rate_pct": 51.2
+      "closed_won": 22,
+      "closed_lost": 54,
+      "closed_lost_by_stage": [
+        18,
+        14,
+        15,
+        6,
+        0,
+        1
+      ],
+      "decision_win_rate_pct": 28.9,
+      "war_room_closed_won": 22,
+      "war_room_closed_lost": 22,
+      "war_room_decision_win_rate_pct": 50.0
     }
   },
   "icp_by_type": {
     "new_deal": {
-      "opportunities": 192,
+      "opportunities": 202,
       "reached_counts": [
-        192,
-        112,
-        60,
-        19,
-        15,
-        15,
-        12
+        202,
+        119,
+        65,
+        23,
+        18,
+        17,
+        15
       ],
       "transitions": [
         {
           "from": "Stage 1 \u00b7 Discovery Scheduled",
           "to": "Stage 2 \u00b7 Discovery Completed",
-          "from_count": 192,
-          "to_count": 112,
-          "conversion_pct": 58.3
+          "from_count": 202,
+          "to_count": 119,
+          "conversion_pct": 58.9,
+          "closed_lost_at_stage": 75,
+          "closed_lost_at_stage_pct": 46.6
         },
         {
           "from": "Stage 2 \u00b7 Discovery Completed",
           "to": "Stage 3 \u00b7 Initial Product Demo",
-          "from_count": 112,
-          "to_count": 60,
-          "conversion_pct": 53.6
+          "from_count": 119,
+          "to_count": 65,
+          "conversion_pct": 54.6,
+          "closed_lost_at_stage": 45,
+          "closed_lost_at_stage_pct": 28.0
         },
         {
           "from": "Stage 3 \u00b7 Initial Product Demo",
           "to": "Stage 4 \u00b7 Proposal Sent",
-          "from_count": 60,
-          "to_count": 19,
-          "conversion_pct": 31.7
+          "from_count": 65,
+          "to_count": 23,
+          "conversion_pct": 35.4,
+          "closed_lost_at_stage": 35,
+          "closed_lost_at_stage_pct": 21.7
         },
         {
           "from": "Stage 4 \u00b7 Proposal Sent",
           "to": "Stage 5 \u00b7 Product / Contract Validated",
-          "from_count": 19,
-          "to_count": 15,
-          "conversion_pct": 78.9
+          "from_count": 23,
+          "to_count": 18,
+          "conversion_pct": 78.3,
+          "closed_lost_at_stage": 4,
+          "closed_lost_at_stage_pct": 2.5
         },
         {
           "from": "Stage 5 \u00b7 Product / Contract Validated",
           "to": "Stage 6 \u00b7 Verbal Commit",
-          "from_count": 15,
-          "to_count": 15,
-          "conversion_pct": 100.0
+          "from_count": 18,
+          "to_count": 17,
+          "conversion_pct": 94.4,
+          "closed_lost_at_stage": 0,
+          "closed_lost_at_stage_pct": 0.0
         },
         {
           "from": "Stage 6 \u00b7 Verbal Commit",
           "to": "Closed Won",
-          "from_count": 15,
-          "to_count": 12,
-          "conversion_pct": 80.0
+          "from_count": 17,
+          "to_count": 15,
+          "conversion_pct": 88.2,
+          "closed_lost_at_stage": 2,
+          "closed_lost_at_stage_pct": 1.2
         }
       ],
-      "closed_won": 12,
-      "closed_lost": 144,
-      "decision_win_rate_pct": 7.7,
-      "war_room_closed_won": 12,
-      "war_room_closed_lost": 37,
-      "war_room_decision_win_rate_pct": 24.5
+      "closed_won": 15,
+      "closed_lost": 161,
+      "closed_lost_by_stage": [
+        75,
+        45,
+        35,
+        4,
+        0,
+        2
+      ],
+      "decision_win_rate_pct": 8.5,
+      "war_room_closed_won": 15,
+      "war_room_closed_lost": 41,
+      "war_room_decision_win_rate_pct": 26.8
     },
     "expansion": {
       "opportunities": 12,
@@ -335,10 +444,10 @@
         12,
         9,
         7,
-        4,
         3,
-        3,
-        3
+        2,
+        2,
+        2
       ],
       "transitions": [
         {
@@ -346,50 +455,70 @@
           "to": "Stage 2 \u00b7 Discovery Completed",
           "from_count": 12,
           "to_count": 9,
-          "conversion_pct": 75.0
+          "conversion_pct": 75.0,
+          "closed_lost_at_stage": 2,
+          "closed_lost_at_stage_pct": 40.0
         },
         {
           "from": "Stage 2 \u00b7 Discovery Completed",
           "to": "Stage 3 \u00b7 Initial Product Demo",
           "from_count": 9,
           "to_count": 7,
-          "conversion_pct": 77.8
+          "conversion_pct": 77.8,
+          "closed_lost_at_stage": 2,
+          "closed_lost_at_stage_pct": 40.0
         },
         {
           "from": "Stage 3 \u00b7 Initial Product Demo",
           "to": "Stage 4 \u00b7 Proposal Sent",
           "from_count": 7,
-          "to_count": 4,
-          "conversion_pct": 57.1
+          "to_count": 3,
+          "conversion_pct": 42.9,
+          "closed_lost_at_stage": 1,
+          "closed_lost_at_stage_pct": 20.0
         },
         {
           "from": "Stage 4 \u00b7 Proposal Sent",
           "to": "Stage 5 \u00b7 Product / Contract Validated",
-          "from_count": 4,
-          "to_count": 3,
-          "conversion_pct": 75.0
+          "from_count": 3,
+          "to_count": 2,
+          "conversion_pct": 66.7,
+          "closed_lost_at_stage": 0,
+          "closed_lost_at_stage_pct": 0.0
         },
         {
           "from": "Stage 5 \u00b7 Product / Contract Validated",
           "to": "Stage 6 \u00b7 Verbal Commit",
-          "from_count": 3,
-          "to_count": 3,
-          "conversion_pct": 100.0
+          "from_count": 2,
+          "to_count": 2,
+          "conversion_pct": 100.0,
+          "closed_lost_at_stage": 0,
+          "closed_lost_at_stage_pct": 0.0
         },
         {
           "from": "Stage 6 \u00b7 Verbal Commit",
           "to": "Closed Won",
-          "from_count": 3,
-          "to_count": 3,
-          "conversion_pct": 100.0
+          "from_count": 2,
+          "to_count": 2,
+          "conversion_pct": 100.0,
+          "closed_lost_at_stage": 0,
+          "closed_lost_at_stage_pct": 0.0
         }
       ],
-      "closed_won": 3,
-      "closed_lost": 4,
-      "decision_win_rate_pct": 42.9,
-      "war_room_closed_won": 3,
+      "closed_won": 2,
+      "closed_lost": 5,
+      "closed_lost_by_stage": [
+        2,
+        2,
+        1,
+        0,
+        0,
+        0
+      ],
+      "decision_win_rate_pct": 28.6,
+      "war_room_closed_won": 2,
       "war_room_closed_lost": 1,
-      "war_room_decision_win_rate_pct": 75.0
+      "war_room_decision_win_rate_pct": 66.7
     }
   }
 }
