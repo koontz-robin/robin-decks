@@ -37,7 +37,7 @@ MANUAL_STANDARD_USER_TOTALS = {
 }
 # Contest-approved channel-sourced bookings total. Salesforce's Channel
 # Coverage field currently captures only part of Jake's eligible bookings.
-MANUAL_CHANNEL_MRR = 2250.0
+MANUAL_CHANNEL_MRR = 1250.0
 
 
 def iso_utc(d: date) -> str:
