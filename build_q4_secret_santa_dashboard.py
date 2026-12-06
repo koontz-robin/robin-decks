@@ -27,7 +27,7 @@ ET = ZoneInfo("America/New_York")
 CONTEST_START = date(2026, 10, 1)
 CONTEST_END = date(2026, 12, 17)
 SOLUTION_ENGINEERS = {"Tony Mehner", "Michael Young"}
-EXCLUDED_PEOPLE = {"Abbey McIntosh"}
+EXCLUDED_PEOPLE = {"Abbey McIntosh", "Ptah Robinson"}
 # Contest-approved standard-user totals. These override Salesforce quantities
 # because renewals are not consistently represented by the new-deal field.
 MANUAL_STANDARD_USER_TOTALS = {
