@@ -38,6 +38,16 @@ MANUAL_STANDARD_USER_TOTALS = {
 # Contest-approved channel-sourced bookings total. Salesforce's Channel
 # Coverage field currently captures only part of Jake's eligible bookings.
 MANUAL_CHANNEL_MRR = 1250.0
+# Contest-approved Quota Pirates team bonus, authorized Dec. 7, 2026.
+# Persisted here so future Salesforce refreshes retain the award.
+MANUAL_BONUS_POINTS = {
+    "Andy Whisenant": 3,
+    "Joseph Abarno": 3,
+    "Jaylin Bender": 3,
+    "Blake Boatright": 3,
+    "Miguel Ocampo": 3,
+    "Petrit Xhigoli": 3,
+}
 
 
 def iso_utc(d: date) -> str:
@@ -229,7 +239,8 @@ def build_payload():
         p["points_classic_mrr"] = int(p["scoring_mrr"] // mrr_point_rate)
         p["points_referrals"] = p["referrals_received"] if p["role"] == "Channel" else 0
         p["points_contract_updates"] = p["contract_enddate_updates"] // 5
-        p["points"] = p["points_discoveries"] + p["points_demos"] + p["points_classic_mrr"] + p["points_referrals"] + p["points_contract_updates"]
+        p["points_bonus"] = MANUAL_BONUS_POINTS.get(p["name"], 0)
+        p["points"] = p["points_discoveries"] + p["points_demos"] + p["points_classic_mrr"] + p["points_referrals"] + p["points_contract_updates"] + p["points_bonus"]
 
     standings = sorted(people.values(), key=lambda p: (-p["points"], -p["classic_mrr"], -p["standard_seats"], p["name"]))
     last_points = None
@@ -273,6 +284,7 @@ def build_payload():
             {"label": "Jake Mitchell: referral received", "points": "1 pt each"},
             {"label": "Competitor contract-end-date accounts updated in Q4", "points": "1 pt per 5 unique accounts"},
             {"label": "Jake Mitchell: Channel Influence MRR", "points": "1 pt per full $250"},
+            {"label": "Quota Pirates team bonus · awarded Dec. 7", "points": "+3 pts each"},
         ],
     }
 
@@ -292,7 +304,7 @@ def build_html(payload):
         rows.append(f'''<tr>
           <td class="rank">#{p['rank']}</td>
           <td><strong>{escape(p['name'])}</strong><small>{'Solutions Engineer' if p['role'] == 'SE' else escape(p['role'])}</small></td>
-          <td class="points">{p['points']}</td>
+          <td class="points">{p['points']}<small>{f"includes +{p['points_bonus']} bonus" if p['points_bonus'] else ""}</small></td>
           <td>{p['sdr_discoveries'] if p['role'] == 'SDR' else '—'}<small>{p['points_discoveries']} pts</small></td>
           <td>{p['referrals_received'] if p['role'] == 'Channel' else '—'}<small>{p['points_referrals']} pts</small></td>
           <td>{p['contract_enddate_updates']}<small>{p['points_contract_updates']} pts</small></td>
