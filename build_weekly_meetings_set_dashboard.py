@@ -21,7 +21,7 @@ TEAMS={
 }
 ALIASES={
  'Joseph Abarno':'Joe Abarno','Andrew Whisenant':'Andy Whisenant','Harrison Crewnshaw':'Harrison Crenshaw',
- 'Connor Flyn':'Connor Flynn','Harrrison Crenshaw':'Harrison Crenshaw','KT':'Katerra Stephenson Greenwood',
+ 'Connor Flyn':'Connor Flynn','Harrrison Crenshaw':'Harrison Crenshaw','Petrit Xhigoli':'Pete Xhigoli','KT':'Katerra Stephenson Greenwood',
  'Katerra Greenwood':'Katerra Stephenson Greenwood','Jacob Champion':'Jakob Champion',
 }
 TEAM_BY_REP={ALIASES.get(n,n):t for t,ns in TEAMS.items() for n in ns}
