@@ -392,3 +392,9 @@ When Robin creates a new deck or dashboard:
 - **URL:** https://koontz-robin.github.io/robin-decks/true-blue-technology-evaluation-readout.html
 - **Purpose:** Customer-facing evaluation covering ConnectWise replacement, recurring-revenue protection, AppRiver reconciliation, time approvals, invoice and tax workflows, reporting, security validation, quantified capacity assumptions, and an evidence-led decision plan.
 - **Created:** 2026-11-24
+
+### Weekly Meetings Set Dashboard
+- **File:** `weekly-meetings-set-dashboard.html`
+- **URL:** Private/local preview; not published because it contains contact and account details.
+- **Purpose:** Weekly Quota Pirates vs Sales Team Six meeting-set inspection, credited to the actual setter, with ICP evidence, Salesforce account/contact enrichment, Outreach sync indicators, notes, tracked Salesforce updates, and direct account links.
+- **Created:** 2026-12-07
