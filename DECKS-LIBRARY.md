@@ -38,7 +38,7 @@ Repo: `git@github.com:koontz-robin/robin-decks.git`
 | PSA Target Tracker | psa-target-tracker.html | https://koontz-robin.github.io/robin-decks/psa-target-tracker.html | On demand |
 | Rep Coaching Dashboard | rep-coaching-dashboard.html | https://koontz-robin.github.io/robin-decks/rep-coaching-dashboard.html | On demand |
 | SDR Efficiency Dashboard | sdr-efficiency.html | https://koontz-robin.github.io/robin-decks/sdr-efficiency.html | On demand |
-| CBR Dashboard | cbr-dashboard.html | https://koontz-robin.github.io/robin-decks/cbr-dashboard.html | Refreshed 2026-06-18; on demand |
+| CSA Cohort Dashboard | cbr-dashboard.html | https://koontz-robin.github.io/robin-decks/cbr-dashboard.html | Justin, Ingrid, Katerra, and Jakob active-client portfolio; Avg MRR and customer-type filters; refreshed 2026-12-09 |
 | Jake Partner Accounts Dashboard | jake-partner-accounts-dashboard.html | https://koontz-robin.github.io/robin-decks/jake-partner-accounts-dashboard.html | Jake Mitchell accounts where Type includes Partner |
 | Competitor Contract End Date Monitor | competitor-contract-enddate-monitor.html | https://koontz-robin.github.io/robin-decks/competitor-contract-enddate-monitor.html | Sales Meeting Coaching Notion contract-timing review |
 | Expiring Competitor Contracts | expiring-competitor-contracts-dashboard.html | https://koontz-robin.github.io/robin-decks/expiring-competitor-contracts-dashboard.html | Monthly Salesforce report refresh; 6/8-month pursuit windows plus Oct-Dec expirations; excludes accounts with open opportunities and Ardit/Ryan-owned accounts |
