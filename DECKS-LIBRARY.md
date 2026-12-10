@@ -404,3 +404,5 @@ When Robin creates a new deck or dashboard:
 - **SecureConnect Execute Evaluation Readout** — `secureconnect-evaluation-readout.html` — buyer-facing quoting, projects, subcontractors, job costing, billing, RMR, ROI, and proof-plan readout.
 
 - **RenterNET USA Execute Evaluation Readout** — `renternet-evaluation-readout.html` — buyer-facing dispatch, field service, assets, recurring billing, prepaid tax, migration, ROI, and proof-plan readout.
+
+- **All Action Alarm Execute Evaluation Readout** — `all-action-alarm-evaluation-readout.html` — buyer-facing sales, field service, RMR billing, inventory, accounting, migration, value, and proof-plan readout.
