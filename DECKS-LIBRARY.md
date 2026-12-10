@@ -398,3 +398,5 @@ When Robin creates a new deck or dashboard:
 - **URL:** Private/local preview; not published because it contains contact and account details.
 - **Purpose:** Weekly Quota Pirates vs Sales Team Six meeting-set inspection, credited to the actual setter, with ICP evidence, Salesforce account/contact enrichment, Outreach sync indicators, notes, tracked Salesforce updates, and direct account links.
 - **Created:** 2026-12-07
+
+- **KassNet Execute Evaluation Readout** — `kassnet-evaluation-readout.html` — buyer-facing billing, portal, carrier-data, tax, ROI, and proof-plan readout.

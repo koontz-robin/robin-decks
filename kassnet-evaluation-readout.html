@@ -1,0 +1,351 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KassNet × Rev.io Execute Evaluation Readout</title><meta name="description" content="Buyer-facing Rev.io value plan for KassNet."><style>
+    :root {
+      --bsn-red: #20b8c7;
+      --bsn-blue: #243d74;
+      --bsn-dark: #071b2b;
+      --revio: #6cc04a;
+      --ink: #142033;
+      --muted: #607086;
+      --paper: #f5f7fa;
+      --line: #dce4ee;
+      --white: #ffffff;
+      --teal: #1b8a96;
+      --amber: #f2b84b;
+      --steel: #253142;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Aptos, Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      letter-spacing: 0;
+    }
+
+    .deck { min-height: 100vh; }
+    .slide {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(20,32,51,0.08);
+    }
+
+    .slide.dark {
+      color: var(--white);
+      background:
+        linear-gradient(118deg, rgba(16,24,39,0.98), rgba(22,63,127,0.90)),
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.035) 0 1px, transparent 1px 42px),
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 42px),
+        var(--bsn-dark);
+    }
+
+    .slide.light { background: var(--paper); }
+    .wrap {
+      width: min(1180px, calc(100vw - 48px));
+      margin: 0 auto;
+      padding: 78px 0 58px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .topline {
+      position: absolute;
+      top: 28px;
+      left: 32px;
+      right: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+      z-index: 5;
+    }
+
+    .logo-lane {
+      display: flex;
+      align-items: center;
+      min-width: 0;
+      gap: 14px;
+    }
+
+    .bsn-logo {
+      width: 128px;
+      height: 88px;
+      object-fit: contain;
+      background: #0b223b;
+      border-radius: 8px;
+      padding: 10px 16px;
+      border: 1px solid rgba(255,255,255,0.16);
+    }
+
+    .revio-logo {
+      width: 126px;
+      height: 38px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .light .revio-logo {
+      background: var(--steel);
+      border-radius: 7px;
+      padding: 8px 10px;
+    }
+
+    .kicker {
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: #62d6df;
+      letter-spacing: 1.8px;
+      margin-bottom: 18px;
+    }
+
+    .light .kicker { color: var(--bsn-red); }
+    h1, h2, h3, p { margin: 0; }
+    h1 {
+      font-size: clamp(44px, 6.5vw, 84px);
+      line-height: 0.98;
+      max-width: 960px;
+      letter-spacing: 0;
+    }
+
+    h2 {
+      font-size: clamp(34px, 4.4vw, 58px);
+      line-height: 1;
+      max-width: 1000px;
+      margin-bottom: 24px;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      font-size: 18px;
+      line-height: 1.16;
+      margin-bottom: 10px;
+      color: inherit;
+    }
+
+    .lead {
+      max-width: 850px;
+      margin-top: 24px;
+      color: rgba(255,255,255,0.76);
+      font-size: clamp(17px, 2vw, 23px);
+      line-height: 1.37;
+    }
+
+    .light .lead { color: var(--muted); }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 340px;
+      gap: 48px;
+      align-items: end;
+    }
+
+    .metric-stack { display: grid; gap: 14px; }
+    .metric {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 8px;
+      padding: 18px;
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 34px;
+      line-height: 1;
+      color: #62d6df;
+    }
+
+    .metric span {
+      display: block;
+      margin-top: 8px;
+      color: rgba(255,255,255,0.73);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      line-height: 1.35;
+    }
+
+    .image-panel {
+      height: 280px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.18);
+      box-shadow: 0 28px 65px rgba(0,0,0,0.22);
+    }
+
+    .image-panel img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 22px;
+      min-height: 158px;
+      box-shadow: 0 18px 45px rgba(20,32,51,0.06);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .dark .card { color: var(--ink); }
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: var(--bsn-red);
+    }
+
+    .card.blue::before { background: var(--bsn-blue); }
+    .card.green::before { background: var(--revio); }
+    .card.amber::before { background: var(--amber); }
+    .card.teal::before { background: var(--teal); }
+    .card p, .card li {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.44;
+    }
+
+    ul { margin: 0; padding-left: 18px; }
+    li + li { margin-top: 8px; }
+
+    .band {
+      background: var(--steel);
+      color: var(--white);
+      padding: 18px 22px;
+      border-radius: 8px;
+      border-left: 6px solid var(--bsn-red);
+      margin-top: 24px;
+      font-size: 18px;
+      line-height: 1.4;
+    }
+
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin: 24px 0;
+    }
+
+    .impact {
+      background: var(--steel);
+      color: var(--white);
+      border-radius: 8px;
+      padding: 18px;
+      border-top: 5px solid var(--bsn-red);
+    }
+
+    .impact strong {
+      display: block;
+      font-size: 31px;
+      line-height: 1;
+      color: #62d6df;
+    }
+
+    .impact span {
+      display: block;
+      margin-top: 9px;
+      font-size: 12px;
+      line-height: 1.3;
+      color: rgba(255,255,255,0.74);
+      text-transform: uppercase;
+      font-weight: 800;
+    }
+
+    .timeline { display: grid; gap: 14px; }
+    .step {
+      display: grid;
+      grid-template-columns: 144px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+    }
+
+    .step .date {
+      color: var(--bsn-red);
+      font-size: 13px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .step p { color: var(--muted); line-height: 1.45; font-size: 15px; }
+    .source {
+      position: absolute;
+      bottom: 20px;
+      left: 32px;
+      right: 32px;
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      color: rgba(20,32,51,0.45);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+    }
+
+    .dark .source { color: rgba(255,255,255,0.42); }
+    .pill-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+    .pill {
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 999px;
+      padding: 8px 12px;
+      color: rgba(255,255,255,0.78);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .light .pill {
+      color: var(--bsn-blue);
+      border-color: rgba(22,63,127,0.18);
+      background: rgba(255,255,255,0.62);
+    }
+
+    @media (max-width: 900px) {
+      .slide { min-height: auto; display: block; }
+      .wrap { width: min(100% - 32px, 720px); padding: 112px 0 64px; }
+      .topline {
+        top: 18px;
+        left: 16px;
+        right: 16px;
+        align-items: flex-start;
+      }
+      .bsn-logo { width: 94px; height: 68px; padding: 8px 12px; }
+      .revio-logo { width: 108px; height: 34px; }
+      .hero-grid, .grid-2, .grid-3, .impact-grid { grid-template-columns: 1fr; }
+      .hero-grid { gap: 24px; }
+      .image-panel { height: 220px; }
+      .step { grid-template-columns: 1fr; gap: 8px; }
+      .source {
+        position: static;
+        width: min(100% - 32px, 720px);
+        margin: -34px auto 24px;
+        flex-direction: column;
+      }
+    }
+  </style></head><body><main class="deck">
+<section class="slide dark"><div class="topline"><div class="logo-lane"><img class="bsn-logo" src="assets/kassnet/logo.png" alt="KassNet logo"></div><img class="revio-logo" src="revio-logo-white.png" alt="Rev.io logo"></div><div class="wrap hero-grid"><div><div class="kicker">Your Rev.io value plan</div><h1>Scale the network without scaling the back office.</h1><p class="lead">KassNet keeps customers connected across borders. Rev.io can help connect the operating work behind that promise—carrier data, usage, tax, invoices, payments, quoting, and customer self-service—without requiring KassNet to keep building and maintaining its own billing platform.</p><div class="pill-row"><span class="pill">Cross-border WAN</span><span class="pill">Voice + data + security</span><span class="pill">Buy vs. build</span></div></div><div class="metric-stack"><div class="metric"><strong>60–70</strong><span>Invoices per month today</span></div><div class="metric"><strong>~40</strong><span>Customers added in the past year</span></div><div class="metric"><strong>1 day</strong><span>Monthly CDR preparation after AI improvements</span></div></div></div><div class="source"><span>Source: KassNet website and Rev.io evaluation notes</span><span>Prepared for KassNet</span></div></section>
+<section class="slide light"><div class="topline light"><div class="logo-lane"><img class="bsn-logo" src="assets/kassnet/logo.png" alt="KassNet logo"></div><img class="revio-logo" src="revio-logo-white.png" alt="Rev.io logo"></div><div class="wrap"><div class="kicker">1. Business context</div><h2>A global connectivity specialist with a highly tailored service model.</h2><div class="grid-3"><div class="card"><h3>Cross-border expertise</h3><p>KassNet has focused on domestic, international, and cross-border WAN solutions since 2000, with roots serving U.S.–Mexico operations and deployments across the Americas, Europe, Asia, and Australia.</p></div><div class="card blue"><h3>Diverse revenue streams</h3><p>Voice and SIP trunks, managed WAN, internet, equipment rentals, installation, maintenance, cybersecurity, and camera solutions create invoices that mix recurring, usage-based, hardware, and service charges.</p></div><div class="card green"><h3>Relationship-led growth</h3><p>KassNet positions itself as the customer's domestic and international WAN department. Its website emphasizes long-term relationships, with many customers retained for more than five—and some more than seventeen—years.</p></div></div><div class="band">The operating platform should support the same flexibility and cross-border expertise KassNet delivers to customers.</div></div><div class="source"><span>Website: kassnet.net/about, /services</span><span>Evaluation notes: customer, invoice, and service mix</span></div></section>
+<section class="slide dark"><div class="topline"><div class="logo-lane"><img class="bsn-logo" src="assets/kassnet/logo.png" alt="KassNet logo"></div><img class="revio-logo" src="revio-logo-white.png" alt="Rev.io logo"></div><div class="wrap"><div class="kicker">2. Why change now?</div><h2>Growth is increasing invoice work while the custom platform demands continued investment.</h2><div class="grid-2"><div class="card"><h3>Billing work grows with every customer</h3><p>More smaller customers mean more carrier files, invoice preparation, tax review, and payment follow-up even when individual account value is lower.</p></div><div class="card blue"><h3>Carrier data still needs intervention</h3><p>Changing columns, number prefixes, malformed records, and inconsistent date ranges require normalization. AI has improved the process, but preparation still consumes roughly one day each month.</p></div><div class="card amber"><h3>Tax classification is difficult</h3><p>The current platform makes it hard to distinguish telecom, equipment, and service charges. KassNet catches errors internally, then corrects classifications and reviews invoices again before sending them.</p></div><div class="card green"><h3>The portal remains unfinished</h3><p>Customers want invoice history, balances, online payments, and autopay. KassNet must choose between continuing internal development, outsourcing enhancements, or adopting a proven platform.</p></div></div></div><div class="source"><span>Source: March, November, and December evaluation conversations</span><span>Decision frame: buy vs. build vs. outsource</span></div></section>
+<section class="slide light"><div class="topline light"><div class="logo-lane"><img class="bsn-logo" src="assets/kassnet/logo.png" alt="KassNet logo"></div><img class="revio-logo" src="revio-logo-white.png" alt="Rev.io logo"></div><div class="wrap"><div class="kicker">3. Connected future state</div><h2>One flow from carrier data and product rules to invoice, payment, and customer visibility.</h2><div class="grid-3"><div class="card"><h3>Usage and rating</h3><ul><li>Import VoIP Innovations, DIDWW, and other carrier files.</li><li>Normalize exceptions with visible errors and controlled reruns.</li><li>Support rate decks, flat-rate packages, allowances, and international rules.</li></ul></div><div class="card blue"><h3>Catalog, tax, and billing</h3><ul><li>Classify voice, internet, rentals, hardware, installation, and management services correctly.</li><li>Apply telecom, sales-tax, and non-taxable treatment.</li><li>Review final invoice and tax detail before release.</li></ul></div><div class="card teal"><h3>Customer experience</h3><ul><li>Give customers access to balances and invoice history.</li><li>Enable online payment and autopay.</li><li>Connect simple quoting and e-signature to billing without duplicate entry.</li></ul></div></div><div class="band">Supporting workflows—central account history, lightweight ticketing, and permissions—can be adopted without making PSA breadth the reason to buy.</div></div><div class="source"><span>Critical requirements from KassNet evaluation planner</span><span>International rating and tax remain technical validation items</span></div></section>
+<section class="slide dark"><div class="topline"><div class="logo-lane"><img class="bsn-logo" src="assets/kassnet/logo.png" alt="KassNet logo"></div><img class="revio-logo" src="revio-logo-white.png" alt="Rev.io logo"></div><div class="wrap"><div class="kicker">4. Quantified value hypothesis</div><h2>The business case starts with capacity—and becomes compelling when avoided development is measured.</h2><div class="impact-grid"><div class="impact"><strong>12 days</strong><span>Annual CDR-preparation baseline</span></div><div class="impact"><strong>48 hrs</strong><span>Illustrative annual capacity recovered at 50% improvement</span></div><div class="impact"><strong>$2,400</strong><span>Illustrative capacity value at $50/hour</span></div><div class="impact"><strong>$9.6K+</strong><span>Additional annual value needed to cover a $1K monthly subscription</span></div></div><div class="grid-2"><div class="card"><h3>Conservative measured baseline</h3><p>Using eight hours per monthly cycle, twelve cycles, a $50 loaded hourly rate, and a conservative 50% improvement produces 48 recovered hours and $2,400 of annual capacity value. This excludes tax rework, invoice review, collections, and sales-to-billing handoffs because those hours are not yet measured.</p></div><div class="card green"><h3>The decisive value pool</h3><p>At approximately $1,000–$1,200 per month discussed for Rev.io, CDR labor alone does not justify the investment. KassNet and Rev.io should quantify avoided portal/billing development, ongoing maintenance, tax rework, separate e-signature spend, SureTax overlap, and growth-related hiring before making the decision.</p></div></div></div><div class="source"><span>Illustrative assumptions: 8 hours/month, 50% improvement, $50 loaded hourly cost</span><span>No savings claim until KassNet validates inputs</span></div></section>
+<section class="slide light"><div class="topline light"><div class="logo-lane"><img class="bsn-logo" src="assets/kassnet/logo.png" alt="KassNet logo"></div><img class="revio-logo" src="revio-logo-white.png" alt="Rev.io logo"></div><div class="wrap"><div class="kicker">5. Joint proof plan</div><h2>Use KassNet's files, products, tax cases, and customer experience—not a generic demo.</h2><div class="grid-2"><div class="card"><h3>Carrier proof</h3><ul><li>Load representative VoIP Innovations and DIDWW files, including malformed and changing formats.</li><li>Show normalization, exceptions, reruns, and reconciliation to expected charges.</li><li>Validate international, flat-rate, and non-rated traffic rules.</li></ul></div><div class="card blue"><h3>Tax and invoice proof</h3><ul><li>Configure voice, managed WAN, internet, rentals, hardware, and installation.</li><li>Test domestic and international tax examples approved by KassNet and compliance stakeholders.</li><li>Correct a classification and reproduce the final customer invoice.</li></ul></div><div class="card teal"><h3>Portal and payment proof</h3><ul><li>Retrieve invoice history and open balances.</li><li>Complete payment and autopay scenarios.</li><li>Confirm ACH/card requirements, fees, token migration, and the requested PayPal option.</li></ul></div><div class="card amber"><h3>Commercial proof</h3><ul><li>Confirm users, applicable revenue, minimums, percentage fees, implementation, and residual costs.</li><li>Document what replaces existing SureTax, signature, and development spend.</li><li>Compare first-year and ongoing economics against build and outsource alternatives.</li></ul></div></div></div><div class="source"><span>Evidence required: carrier files, invoices, catalog/tax mappings, payment rules, exports</span><span>Document unsupported requirements and workarounds</span></div></section>
+<section class="slide dark"><div class="topline"><div class="logo-lane"><img class="bsn-logo" src="assets/kassnet/logo.png" alt="KassNet logo"></div><img class="revio-logo" src="revio-logo-white.png" alt="Rev.io logo"></div><div class="wrap"><div class="kicker">6. Mutual action plan</div><h2>Turn the evaluation into an evidence-based buy-versus-build decision.</h2><div class="timeline"><div class="step"><div class="date">Step 1</div><p>KassNet supplies full carrier list, representative raw/problem CDR files, current rate plans, invoices, product/tax mappings, payment requirements, and migration exports.</p></div><div class="step"><div class="date">Step 2</div><p>Rev.io completes the focused workflow proof and records confirmed fit, exceptions, international rules, compliance boundaries, and payment options.</p></div><div class="step"><div class="date">Step 3</div><p>Leonard, Adam, and the operating users baseline hours by task, loaded labor, software costs, portal build/maintenance estimates, processing fees, and expected customer growth.</p></div><div class="step"><div class="date">Step 4</div><p>Review one written total-cost proposal, first-year implementation impact, 90–120 day planning assumption, acceptance tests, approval authority, and decision date.</p></div></div><div class="band">Recommendation: do not ask KassNet to buy breadth. Prove the billing, tax, carrier-data, and portal outcomes—and show the lifecycle economics beside the alternatives.</div></div><div class="source"><span>Stakeholders named: Leonard, Adam, billing users, Rev.io technical/compliance team</span><span>No mutual close plan is confirmed yet</span></div></section>
+<section class="slide light"><div class="topline light"><div class="logo-lane"><img class="bsn-logo" src="assets/kassnet/logo.png" alt="KassNet logo"></div><img class="revio-logo" src="revio-logo-white.png" alt="Rev.io logo"></div><div class="wrap"><div class="kicker">Shared success criteria</div><h2>Five checkpoints for a confident decision.</h2><div class="grid-3"><div class="card"><h3>Carrier-data fit</h3><p>Representative files normalize cleanly, exceptions are visible, and rated results reconcile to expected domestic and international charges.</p></div><div class="card blue"><h3>Tax fit</h3><p>Telecom, hardware, service, and international scenarios match KassNet-approved examples and compliance guidance.</p></div><div class="card green"><h3>Customer fit</h3><p>Customers can retrieve invoices, see balances, pay, and use autopay with acceptable options and fees.</p></div></div><div class="grid-2" style="margin-top:18px"><div class="card amber"><h3>Economic fit</h3><p>Verified capacity, avoided development, software consolidation, and growth value support the subscription and implementation investment.</p></div><div class="card teal"><h3>Implementation fit</h3><p>Migration, comparative billing, ownership, timeline, and residual manual work are acceptable to KassNet.</p></div></div><div class="band">The winning outcome: KassNet keeps its differentiated cross-border service model—without owning every line of code needed to bill and serve it.</div></div><div class="source"><span>Prepared by Rev.io</span><span>KassNet Your Rev.io value plan</span></div></section>
+</main></body></html>
