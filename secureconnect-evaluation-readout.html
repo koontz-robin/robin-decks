@@ -1,0 +1,342 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SecureConnect × Rev.io Execute Evaluation Readout</title><meta name="description" content="Buyer-facing Rev.io value plan for SecureConnect."><style>
+    :root {
+      --bsn-red: #f15a2a;
+      --bsn-blue: #183d5d;
+      --bsn-dark: #081923;
+      --revio: #6cc04a;
+      --ink: #142033;
+      --muted: #607086;
+      --paper: #f5f7fa;
+      --line: #dce4ee;
+      --white: #ffffff;
+      --teal: #1b8a96;
+      --amber: #f2b84b;
+      --steel: #253142;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Aptos, Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      letter-spacing: 0;
+    }
+
+    .deck { min-height: 100vh; }
+    .slide {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(20,32,51,0.08);
+    }
+
+    .slide.dark {
+      color: var(--white);
+      background:
+        linear-gradient(118deg, rgba(16,24,39,0.98), rgba(22,63,127,0.90)),
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.035) 0 1px, transparent 1px 42px),
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 42px),
+        var(--bsn-dark);
+    }
+
+    .slide.light { background: var(--paper); }
+    .wrap {
+      width: min(1180px, calc(100vw - 48px));
+      margin: 0 auto;
+      padding: 78px 0 58px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .topline {
+      position: absolute;
+      top: 28px;
+      left: 32px;
+      right: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+      z-index: 5;
+    }
+
+    .logo-lane {
+      display: flex;
+      align-items: center;
+      min-width: 0;
+      gap: 14px;
+    }
+
+    .bsn-logo {
+      width: 128px;
+      height: 88px;
+      object-fit: contain;
+      background: #0b223b;
+      border-radius: 8px;
+      padding: 10px 16px;
+      border: 1px solid rgba(255,255,255,0.16);
+    }
+
+    .revio-logo {
+      width: 126px;
+      height: 38px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .light .revio-logo {
+      background: var(--steel);
+      border-radius: 7px;
+      padding: 8px 10px;
+    }
+
+    .kicker {
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: #ff8a50;
+      letter-spacing: 1.8px;
+      margin-bottom: 18px;
+    }
+
+    .light .kicker { color: var(--bsn-red); }
+    h1, h2, h3, p { margin: 0; }
+    h1 {
+      font-size: clamp(44px, 6.5vw, 84px);
+      line-height: 0.98;
+      max-width: 960px;
+      letter-spacing: 0;
+    }
+
+    h2 {
+      font-size: clamp(34px, 4.4vw, 58px);
+      line-height: 1;
+      max-width: 1000px;
+      margin-bottom: 24px;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      font-size: 18px;
+      line-height: 1.16;
+      margin-bottom: 10px;
+      color: inherit;
+    }
+
+    .lead {
+      max-width: 850px;
+      margin-top: 24px;
+      color: rgba(255,255,255,0.76);
+      font-size: clamp(17px, 2vw, 23px);
+      line-height: 1.37;
+    }
+
+    .light .lead { color: var(--muted); }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 340px;
+      gap: 48px;
+      align-items: end;
+    }
+
+    .metric-stack { display: grid; gap: 14px; }
+    .metric {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 8px;
+      padding: 18px;
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 34px;
+      line-height: 1;
+      color: #ff8a50;
+    }
+
+    .metric span {
+      display: block;
+      margin-top: 8px;
+      color: rgba(255,255,255,0.73);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      line-height: 1.35;
+    }
+
+    .image-panel {
+      height: 280px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.18);
+      box-shadow: 0 28px 65px rgba(0,0,0,0.22);
+    }
+
+    .image-panel img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 22px;
+      min-height: 158px;
+      box-shadow: 0 18px 45px rgba(20,32,51,0.06);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .dark .card { color: var(--ink); }
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: var(--bsn-red);
+    }
+
+    .card.blue::before { background: var(--bsn-blue); }
+    .card.green::before { background: var(--revio); }
+    .card.amber::before { background: var(--amber); }
+    .card.teal::before { background: var(--teal); }
+    .card p, .card li {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.44;
+    }
+
+    ul { margin: 0; padding-left: 18px; }
+    li + li { margin-top: 8px; }
+
+    .band {
+      background: var(--steel);
+      color: var(--white);
+      padding: 18px 22px;
+      border-radius: 8px;
+      border-left: 6px solid var(--bsn-red);
+      margin-top: 24px;
+      font-size: 18px;
+      line-height: 1.4;
+    }
+
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin: 24px 0;
+    }
+
+    .impact {
+      background: var(--steel);
+      color: var(--white);
+      border-radius: 8px;
+      padding: 18px;
+      border-top: 5px solid var(--bsn-red);
+    }
+
+    .impact strong {
+      display: block;
+      font-size: 31px;
+      line-height: 1;
+      color: #ff8a50;
+    }
+
+    .impact span {
+      display: block;
+      margin-top: 9px;
+      font-size: 12px;
+      line-height: 1.3;
+      color: rgba(255,255,255,0.74);
+      text-transform: uppercase;
+      font-weight: 800;
+    }
+
+    .timeline { display: grid; gap: 14px; }
+    .step {
+      display: grid;
+      grid-template-columns: 144px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+    }
+
+    .step .date {
+      color: var(--bsn-red);
+      font-size: 13px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .step p { color: var(--muted); line-height: 1.45; font-size: 15px; }
+    .source {
+      position: absolute;
+      bottom: 20px;
+      left: 32px;
+      right: 32px;
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      color: rgba(20,32,51,0.45);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+    }
+
+    .dark .source { color: rgba(255,255,255,0.42); }
+    .pill-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+    .pill {
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 999px;
+      padding: 8px 12px;
+      color: rgba(255,255,255,0.78);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .light .pill {
+      color: var(--bsn-blue);
+      border-color: rgba(22,63,127,0.18);
+      background: rgba(255,255,255,0.62);
+    }
+
+    @media (max-width: 900px) {
+      .slide { min-height: auto; display: block; }
+      .wrap { width: min(100% - 32px, 720px); padding: 112px 0 64px; }
+      .topline {
+        top: 18px;
+        left: 16px;
+        right: 16px;
+        align-items: flex-start;
+      }
+      .bsn-logo { width: 94px; height: 68px; padding: 8px 12px; }
+      .revio-logo { width: 108px; height: 34px; }
+      .hero-grid, .grid-2, .grid-3, .impact-grid { grid-template-columns: 1fr; }
+      .hero-grid { gap: 24px; }
+      .image-panel { height: 220px; }
+      .step { grid-template-columns: 1fr; gap: 8px; }
+      .source {
+        position: static;
+        width: min(100% - 32px, 720px);
+        margin: -34px auto 24px;
+        flex-direction: column;
+      }
+    }
+  </style></head><body><main class="deck"><section class="slide dark"><div class="topline"><div class="logo-lane"><img class="bsn-logo" src="assets/secureconnect/logo.png" alt="SecureConnect logo"></div><img class="revio-logo" src="revio-logo-white.png" alt="Rev.io logo"></div><div class="wrap hero-grid"><div><div class="kicker">Your Rev.io value plan</div><h1>Connect the entire job—from quote to cash.</h1><p class="lead">SecureConnect delivers nationwide security and network solutions. Rev.io can connect estimating, projects, subcontractors, inventory, time, change orders, billing, recurring service, and customer history—replacing the spreadsheet handoffs that make growth harder today.</p><div class="pill-row"><span class="pill">Nationwide security</span><span class="pill">Project + service</span><span class="pill">RMR growth</span></div></div><div class="metric-stack"><div class="metric"><strong>30 min → 2 days</strong><span>Reported quote turnaround expansion</span></div><div class="metric"><strong>7</strong><span>Direct SecureConnect team members</span></div><div class="metric"><strong>6 hrs–5 yrs</strong><span>Range of project duration</span></div></div></div><div class="source"><span>Source: SecureConnect website and Rev.io evaluation notes</span><span>Prepared for SecureConnect</span></div></section><section class="slide light"><div class="topline light"><div class="logo-lane"><img class="bsn-logo" src="assets/secureconnect/logo.png" alt="SecureConnect logo"></div><img class="revio-logo" src="revio-logo-white.png" alt="Rev.io logo"></div><div class="wrap"><div class="kicker">1. Business context</div><h2>A nationwide integrator building a broader recurring-service business.</h2><div class="grid-3"><div class="card"><h3>Turnkey security</h3><p>SecureConnect provides physical security assessments, technology installation, programming, integration, proactive monitoring support, preventive maintenance, and key-management solutions.</p></div><div class="card blue"><h3>Network and low voltage</h3><p>The company also delivers network installation and low-voltage cabling, positioning itself as one partner for security, connectivity, and long-term system performance.</p></div><div class="card green"><h3>Growth motion</h3><p>The team is expanding fire work, expects more inventory on hand, and wants to grow recurring revenue through service packages and preventive-maintenance schedules.</p></div></div><div class="band">SecureConnect's customer promise is dependable, lifecycle-long performance. Its operating system should provide the same continuity internally.</div></div><div class="source"><span>Website: secureconnectusa.com</span><span>Evaluation notes: team, service mix, and RMR objectives</span></div></section><section class="slide dark"><div class="topline"><div class="logo-lane"><img class="bsn-logo" src="assets/secureconnect/logo.png" alt="SecureConnect logo"></div><img class="revio-logo" src="revio-logo-white.png" alt="Rev.io logo"></div><div class="wrap"><div class="kicker">2. Why change now?</div><h2>Critical work is split across spreadsheets, Salesforce, field platforms, SharePoint, and memory.</h2><div class="grid-2"><div class="card"><h3>Estimating has slowed</h3><p>Staff log into vendor sites and copy pricing into Excel. A quote that once took about 30 minutes can now take up to two days, delaying response and consuming scarce team capacity.</p></div><div class="card blue"><h3>Project control is manual</h3><p>Projects are managed with “my brain and Excel spreadsheets.” Hours are not tracked against jobs, so accounting reconstructs job costing after the fact instead of protecting margin in real time.</p></div><div class="card amber"><h3>Service data is fragmented</h3><p>Salesforce, ServiceChannel, Field Nation, SharePoint, and verbal subcontractor coordination create duplicate entry and an incomplete operating record.</p></div><div class="card green"><h3>Current processes will not scale</h3><p>Invoices are created in Salesforce, emailed manually, and imported into QuickBooks. That is manageable today, but the team already recognizes it will not support expansion.</p></div></div></div><div class="source"><span>Source: Nov. 13, 18, and 23 evaluation conversations</span><span>Primary goal: one operating lifecycle for projects and service</span></div></section><section class="slide light"><div class="topline light"><div class="logo-lane"><img class="bsn-logo" src="assets/secureconnect/logo.png" alt="SecureConnect logo"></div><img class="revio-logo" src="revio-logo-white.png" alt="Rev.io logo"></div><div class="wrap"><div class="kicker">3. Connected future state</div><h2>One lifecycle for sales, delivery, margin, billing, and recurring service.</h2><div class="grid-3"><div class="card"><h3>Quote and procure</h3><ul><li>Reusable macros, products, labor, and proposal templates.</li><li>Distributor pricing, multiple providers, margin visibility, and e-signature.</li><li>Approved quote flows into tickets, projects, products, and recurring services.</li></ul></div><div class="card blue"><h3>Plan and execute</h3><ul><li>Small, medium, and large project templates with phases, milestones, dependencies, and budgets.</li><li>Mobile time, photos, signatures, barcode scanning, and truck stock.</li><li>Live labor, product, PO, cost, and margin visibility.</li></ul></div><div class="card teal"><h3>Bill and retain</h3><ul><li>Flexible progress billing independent of project structure.</li><li>QuickBooks synchronization, invoice review, and reversible invoices before close.</li><li>Recurring services, inspections, customer portal, and service history.</li></ul></div></div><div class="band">Salesforce can remain the front-end CRM while Rev.io runs the operational quote-to-cash and service lifecycle.</div></div><div class="source"><span>Source: Rev.io demos and SecureConnect requirements</span><span>Validate Salesforce boundaries before implementation</span></div></section><section class="slide dark"><div class="topline"><div class="logo-lane"><img class="bsn-logo" src="assets/secureconnect/logo.png" alt="SecureConnect logo"></div><img class="revio-logo" src="revio-logo-white.png" alt="Rev.io logo"></div><div class="wrap"><div class="kicker">4. Quantified value hypothesis</div><h2>Quoting capacity alone can fund a meaningful share of the investment.</h2><div class="impact-grid"><div class="impact"><strong>12 hrs</strong><span>Illustrative time saved per quote at 2 days → 4 hours</span></div><div class="impact"><strong>624 hrs</strong><span>Annual capacity at one quote per week</span></div><div class="impact"><strong>$31.2K</strong><span>Annual capacity value at $50/hour</span></div><div class="impact"><strong>$12K</strong><span>Annual base subscription discussed</span></div></div><div class="grid-2"><div class="card"><h3>Conservative quote model</h3><p>Assume one complex quote each week, current effort of 16 hours, future effort of four hours, 52 weeks, and a $50 loaded hourly cost. That produces 624 recovered hours and $31,200 in annual capacity value—before project, job-costing, invoicing, or service efficiencies.</p></div><div class="card green"><h3>Illustrative economic headroom</h3><p>Against the discussed $1,000 monthly base, quoting capacity creates roughly $19,200 of annual value above subscription before implementation. Validate real quote volume, median effort, and achievable reduction; treat this as a hypothesis, not a guaranteed savings claim.</p></div></div></div><div class="source"><span>Illustrative assumptions shown explicitly; confirm with SecureConnect</span><span>Excludes one-time fees and incremental users</span></div></section><section class="slide light"><div class="topline light"><div class="logo-lane"><img class="bsn-logo" src="assets/secureconnect/logo.png" alt="SecureConnect logo"></div><img class="revio-logo" src="revio-logo-white.png" alt="Rev.io logo"></div><div class="wrap"><div class="kicker">5. Joint proof plan</div><h2>Prove SecureConnect's real workflows—and be explicit about the gaps.</h2><div class="grid-2"><div class="card"><h3>Quote-to-project proof</h3><ul><li>Build a representative security/fire quote with vendor choices, labor, RMR, and e-signature.</li><li>Convert it into a templated project with tasks, budgets, and milestones.</li><li>Validate how quoted hours are allocated by the project manager.</li></ul></div><div class="card blue"><h3>Field and subcontractor proof</h3><ul><li>Run mobile time, photos, signatures, parts, and field notes.</li><li>Define the practical model and pricing for nationwide subcontractors.</li><li>Confirm Field Nation handoff and any remaining duplicate entry.</li></ul></div><div class="card teal"><h3>Financial proof</h3><ul><li>Track PO actual cost, job margin, progress billing, recurring activation, and QBO sync.</li><li>Validate change-order signature flow.</li><li>Confirm Salesforce invoice visibility and integration boundaries.</li></ul></div><div class="card amber"><h3>Known gaps</h3><ul><li>AIA forms and retainage are not natively complete; define the external workflow.</li><li>Warranty dates require manual fields or approved automation.</li><li>Supplier-level stock and inspection-system integration remain unconfirmed.</li></ul></div></div></div><div class="source"><span>Use representative SecureConnect quote, project, PO, and invoice data</span><span>Do not position roadmap ideas as committed functionality</span></div></section><section class="slide dark"><div class="topline"><div class="logo-lane"><img class="bsn-logo" src="assets/secureconnect/logo.png" alt="SecureConnect logo"></div><img class="revio-logo" src="revio-logo-white.png" alt="Rev.io logo"></div><div class="wrap"><div class="kicker">6. Mutual action plan</div><h2>Move from positive demos to a documented operating and economic decision.</h2><div class="timeline"><div class="step"><div class="date">Step 1</div><p>SecureConnect selects one representative project and provides the quote, products, labor assumptions, vendors, recurring service, change-order scenario, and subcontractor workflow.</p></div><div class="step"><div class="date">Step 2</div><p>Rev.io confirms change-order signature availability, Wesco and supplier capabilities, Salesforce boundaries, warranty automation, inspection/reporting options, and subcontractor licensing.</p></div><div class="step"><div class="date">Step 3</div><p>Run the proof from quote through project, mobile execution, PO receiving, real-time margin, billing, recurring activation, and QuickBooks posting; document every fit and gap.</p></div><div class="step"><div class="date">Step 4</div><p>Validate quote volume and labor savings, finalize users and one-time fees, agree migration scope, and establish implementation ownership, acceptance criteria, and target date.</p></div></div><div class="band">Recommendation: include Jason, Max, operational users, IT, finance/accounting, and the final software decision maker in the proof and commercial review.</div></div><div class="source"><span>Commercial baseline: $1,000/month; 8 standard + 4 field users</span><span>One-time fees discussed at $2,500 before any approved adjustment</span></div></section><section class="slide light"><div class="topline light"><div class="logo-lane"><img class="bsn-logo" src="assets/secureconnect/logo.png" alt="SecureConnect logo"></div><img class="revio-logo" src="revio-logo-white.png" alt="Rev.io logo"></div><div class="wrap"><div class="kicker">Shared success criteria</div><h2>Five checkpoints for a confident partnership.</h2><div class="grid-3"><div class="card"><h3>Workflow fit</h3><p>A real quote becomes a usable project, field work, change order, progress bill, recurring service, and customer record without duplicate reconstruction.</p></div><div class="card blue"><h3>Margin fit</h3><p>Time, products, PO actuals, job cost, billed amount, and remaining value are visible early enough to protect project profitability.</p></div><div class="card green"><h3>Field-model fit</h3><p>Internal technicians and nationwide subcontractors can participate with an acceptable process, access model, and cost.</p></div></div><div class="grid-2" style="margin-top:18px"><div class="card amber"><h3>Boundary fit</h3><p>AIA, warranty, supplier stock, Salesforce, inspection tools, and Field Nation gaps have documented owners and workable procedures.</p></div><div class="card teal"><h3>Economic fit</h3><p>Verified quote capacity, project control, reduced re-entry, and RMR growth support subscription, implementation, and user costs.</p></div></div><div class="band">The winning outcome: SecureConnect delivers nationwide projects with one operational truth—from the first estimate through service and renewal.</div></div><div class="source"><span>Prepared by Rev.io</span><span>SecureConnect Your Rev.io value plan</span></div></section></main></body></html>
