@@ -402,3 +402,5 @@ When Robin creates a new deck or dashboard:
 - **KassNet Execute Evaluation Readout** — `kassnet-evaluation-readout.html` — buyer-facing billing, portal, carrier-data, tax, ROI, and proof-plan readout.
 
 - **SecureConnect Execute Evaluation Readout** — `secureconnect-evaluation-readout.html` — buyer-facing quoting, projects, subcontractors, job costing, billing, RMR, ROI, and proof-plan readout.
+
+- **RenterNET USA Execute Evaluation Readout** — `renternet-evaluation-readout.html` — buyer-facing dispatch, field service, assets, recurring billing, prepaid tax, migration, ROI, and proof-plan readout.

@@ -1,0 +1,342 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RenterNET USA × Rev.io Execute Evaluation Readout</title><meta name="description" content="Buyer-facing Rev.io value plan for RenterNET USA."><style>
+    :root {
+      --bsn-red: #2f9bd3;
+      --bsn-blue: #174c72;
+      --bsn-dark: #071e2d;
+      --revio: #6cc04a;
+      --ink: #142033;
+      --muted: #607086;
+      --paper: #f5f7fa;
+      --line: #dce4ee;
+      --white: #ffffff;
+      --teal: #1b8a96;
+      --amber: #f2b84b;
+      --steel: #253142;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Aptos, Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      letter-spacing: 0;
+    }
+
+    .deck { min-height: 100vh; }
+    .slide {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(20,32,51,0.08);
+    }
+
+    .slide.dark {
+      color: var(--white);
+      background:
+        linear-gradient(118deg, rgba(16,24,39,0.98), rgba(22,63,127,0.90)),
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.035) 0 1px, transparent 1px 42px),
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 42px),
+        var(--bsn-dark);
+    }
+
+    .slide.light { background: var(--paper); }
+    .wrap {
+      width: min(1180px, calc(100vw - 48px));
+      margin: 0 auto;
+      padding: 78px 0 58px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .topline {
+      position: absolute;
+      top: 28px;
+      left: 32px;
+      right: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+      z-index: 5;
+    }
+
+    .logo-lane {
+      display: flex;
+      align-items: center;
+      min-width: 0;
+      gap: 14px;
+    }
+
+    .bsn-logo {
+      width: 128px;
+      height: 88px;
+      object-fit: contain;
+      background: #0b223b;
+      border-radius: 8px;
+      padding: 10px 16px;
+      border: 1px solid rgba(255,255,255,0.16);
+    }
+
+    .revio-logo {
+      width: 126px;
+      height: 38px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .light .revio-logo {
+      background: var(--steel);
+      border-radius: 7px;
+      padding: 8px 10px;
+    }
+
+    .kicker {
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: #71c9f2;
+      letter-spacing: 1.8px;
+      margin-bottom: 18px;
+    }
+
+    .light .kicker { color: var(--bsn-red); }
+    h1, h2, h3, p { margin: 0; }
+    h1 {
+      font-size: clamp(44px, 6.5vw, 84px);
+      line-height: 0.98;
+      max-width: 960px;
+      letter-spacing: 0;
+    }
+
+    h2 {
+      font-size: clamp(34px, 4.4vw, 58px);
+      line-height: 1;
+      max-width: 1000px;
+      margin-bottom: 24px;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      font-size: 18px;
+      line-height: 1.16;
+      margin-bottom: 10px;
+      color: inherit;
+    }
+
+    .lead {
+      max-width: 850px;
+      margin-top: 24px;
+      color: rgba(255,255,255,0.76);
+      font-size: clamp(17px, 2vw, 23px);
+      line-height: 1.37;
+    }
+
+    .light .lead { color: var(--muted); }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 340px;
+      gap: 48px;
+      align-items: end;
+    }
+
+    .metric-stack { display: grid; gap: 14px; }
+    .metric {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 8px;
+      padding: 18px;
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 34px;
+      line-height: 1;
+      color: #71c9f2;
+    }
+
+    .metric span {
+      display: block;
+      margin-top: 8px;
+      color: rgba(255,255,255,0.73);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      line-height: 1.35;
+    }
+
+    .image-panel {
+      height: 280px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.18);
+      box-shadow: 0 28px 65px rgba(0,0,0,0.22);
+    }
+
+    .image-panel img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 22px;
+      min-height: 158px;
+      box-shadow: 0 18px 45px rgba(20,32,51,0.06);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .dark .card { color: var(--ink); }
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: var(--bsn-red);
+    }
+
+    .card.blue::before { background: var(--bsn-blue); }
+    .card.green::before { background: var(--revio); }
+    .card.amber::before { background: var(--amber); }
+    .card.teal::before { background: var(--teal); }
+    .card p, .card li {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.44;
+    }
+
+    ul { margin: 0; padding-left: 18px; }
+    li + li { margin-top: 8px; }
+
+    .band {
+      background: var(--steel);
+      color: var(--white);
+      padding: 18px 22px;
+      border-radius: 8px;
+      border-left: 6px solid var(--bsn-red);
+      margin-top: 24px;
+      font-size: 18px;
+      line-height: 1.4;
+    }
+
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin: 24px 0;
+    }
+
+    .impact {
+      background: var(--steel);
+      color: var(--white);
+      border-radius: 8px;
+      padding: 18px;
+      border-top: 5px solid var(--bsn-red);
+    }
+
+    .impact strong {
+      display: block;
+      font-size: 31px;
+      line-height: 1;
+      color: #71c9f2;
+    }
+
+    .impact span {
+      display: block;
+      margin-top: 9px;
+      font-size: 12px;
+      line-height: 1.3;
+      color: rgba(255,255,255,0.74);
+      text-transform: uppercase;
+      font-weight: 800;
+    }
+
+    .timeline { display: grid; gap: 14px; }
+    .step {
+      display: grid;
+      grid-template-columns: 144px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+    }
+
+    .step .date {
+      color: var(--bsn-red);
+      font-size: 13px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .step p { color: var(--muted); line-height: 1.45; font-size: 15px; }
+    .source {
+      position: absolute;
+      bottom: 20px;
+      left: 32px;
+      right: 32px;
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      color: rgba(20,32,51,0.45);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+    }
+
+    .dark .source { color: rgba(255,255,255,0.42); }
+    .pill-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+    .pill {
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 999px;
+      padding: 8px 12px;
+      color: rgba(255,255,255,0.78);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .light .pill {
+      color: var(--bsn-blue);
+      border-color: rgba(22,63,127,0.18);
+      background: rgba(255,255,255,0.62);
+    }
+
+    @media (max-width: 900px) {
+      .slide { min-height: auto; display: block; }
+      .wrap { width: min(100% - 32px, 720px); padding: 112px 0 64px; }
+      .topline {
+        top: 18px;
+        left: 16px;
+        right: 16px;
+        align-items: flex-start;
+      }
+      .bsn-logo { width: 94px; height: 68px; padding: 8px 12px; }
+      .revio-logo { width: 108px; height: 34px; }
+      .hero-grid, .grid-2, .grid-3, .impact-grid { grid-template-columns: 1fr; }
+      .hero-grid { gap: 24px; }
+      .image-panel { height: 220px; }
+      .step { grid-template-columns: 1fr; gap: 8px; }
+      .source {
+        position: static;
+        width: min(100% - 32px, 720px);
+        margin: -34px auto 24px;
+        flex-direction: column;
+      }
+    }
+  </style></head><body><main class="deck"><section class="slide dark"><div class="topline"><div class="logo-lane"><img class="bsn-logo" src="assets/renternet/logo.gif" alt="RenterNET USA logo"></div><img class="revio-logo" src="revio-logo-white.png" alt="Rev.io logo"></div><div class="wrap hero-grid"><div><div class="kicker">Your Rev.io value plan</div><h1>Modernize operations without losing the simplicity customers value.</h1><p class="lead">RenterNET has built a specialized communications business for vacation rentals. Rev.io can replace aging operational technology, digitize dispatch and field work, organize assets, and automate recurring billing—while preserving RenterNET's transparent, flat-rate customer experience.</p><div class="pill-row"><span class="pill">Vacation rentals</span><span class="pill">1,500 clients</span><span class="pill">5-person team</span></div></div><div class="metric-stack"><div class="metric"><strong>9–10 hrs</strong><span>Typical quarterly billing run</span></div><div class="metric"><strong>400</strong><span>Estimated voice customers</span></div><div class="metric"><strong>20+ yrs</strong><span>QuickBooks history</span></div></div></div><div class="source"><span>Source: RenterNET website and Rev.io evaluation planner</span><span>Prepared for RenterNET USA</span></div></section><section class="slide light"><div class="topline light"><div class="logo-lane"><img class="bsn-logo" src="assets/renternet/logo.gif" alt="RenterNET USA logo"></div><img class="revio-logo" src="revio-logo-white.png" alt="Rev.io logo"></div><div class="wrap"><div class="kicker">1. Business context</div><h2>A purpose-built communications provider for vacation rental properties.</h2><div class="grid-3"><div class="card"><h3>Specialized market</h3><p>RenterNET serves roughly 1,500 clients in North Carolina's Outer Banks with internet, television, digital phone, wireless, and equipment services tailored to vacation properties.</p></div><div class="card blue"><h3>High-touch promise</h3><p>The company advertises transparent pricing, free 24-hour owner and guest support, and a next-day on-site service guarantee—important in a coastal market shaped by summer demand, storms, and lightning.</p></div><div class="card green"><h3>Lean operating team</h3><p>Two technicians, two dispatchers, and owner Sam support the business. ServerPlus handles initial 24/7 support, while RenterNET resolves escalations and manages field service.</p></div></div><div class="band">The platform must improve operational control without adding complexity that overwhelms a five-person team.</div></div><div class="source"><span>Website: renternetusa.com</span><span>Evaluation notes: operating model and service promise</span></div></section><section class="slide dark"><div class="topline"><div class="logo-lane"><img class="bsn-logo" src="assets/renternet/logo.gif" alt="RenterNET USA logo"></div><img class="revio-logo" src="revio-logo-white.png" alt="Rev.io logo"></div><div class="wrap"><div class="kicker">2. Why change now?</div><h2>Core service and billing depend on aging technology, paper, and supervised automation.</h2><div class="grid-2"><div class="card"><h3>Legacy continuity risk</h3><p>Sam's self-built application runs on Access 2010, older SQL Server, and Windows Server 2012 R2. It still manages dispatch, notes, and equipment—but the server and maintenance burden create operational risk.</p></div><div class="card blue"><h3>Field work is fragmented</h3><p>Technicians receive paper instructions or email. The distributed team needs visual assignment, repeatable job steps, mobile notes, and clear ownership across iPhone and Android.</p></div><div class="card amber"><h3>Billing is fragile</h3><p>Quarterly invoicing takes roughly 9–10 hours and relies on a macro keyboard that must be supervised for network interruptions and misdirected keystrokes.</p></div><div class="card green"><h3>Voice billing is unusual</h3><p>Fixed, tax-inclusive customer pricing, annual prepayment, quarterly allocation, and changing taxable components create a workflow that must be proven—not assumed—to fit.</p></div></div></div><div class="source"><span>Source: Dec. 9 discovery</span><span>Decision frame: Rev.io vs. maintain or rewrite the custom system</span></div></section><section class="slide light"><div class="topline light"><div class="logo-lane"><img class="bsn-logo" src="assets/renternet/logo.gif" alt="RenterNET USA logo"></div><img class="revio-logo" src="revio-logo-white.png" alt="Rev.io logo"></div><div class="wrap"><div class="kicker">3. Connected future state</div><h2>One operating record for dispatch, assets, service, billing, and accounting.</h2><div class="grid-3"><div class="card"><h3>Dispatch and mobile</h3><ul><li>Visual assignment and ticket ownership.</li><li>Reusable network-upgrade workflows.</li><li>Mobile notes, time, status, photos, and job completion.</li></ul></div><div class="card blue"><h3>Assets and numbers</h3><ul><li>Track modem, router, and phone-adapter serial/MAC data by site.</li><li>Preserve installation date and service history.</li><li>Organize available-number assignment and disconnection status.</li></ul></div><div class="card teal"><h3>Recurring billing</h3><ul><li>Quarterly and annual service schedules across nine billing patterns.</li><li>One-off parts and time-based support where appropriate.</li><li>QuickBooks Desktop synchronization and reconciled balances.</li></ul></div></div><div class="band">Spectrum, VoIP Innovations, Epiphany, and ServerPlus remain operational systems; define clean handoffs instead of assuming integrations.</div></div><div class="source"><span>Critical requirements from the evaluation planner</span><span>No provisioning or CDR automation is assumed</span></div></section><section class="slide dark"><div class="topline"><div class="logo-lane"><img class="bsn-logo" src="assets/renternet/logo.gif" alt="RenterNET USA logo"></div><img class="revio-logo" src="revio-logo-white.png" alt="Rev.io logo"></div><div class="wrap"><div class="kicker">4. Quantified value hypothesis</div><h2>The measured billing savings are modest—the real case includes avoided rewrite and operating continuity.</h2><div class="impact-grid"><div class="impact"><strong>38 hrs</strong><span>Illustrative annual quarterly-billing baseline</span></div><div class="impact"><strong>19 hrs</strong><span>Capacity recovered at 50% improvement</span></div><div class="impact"><strong>$950</strong><span>Capacity value at $50/hour</span></div><div class="impact"><strong>$12K</strong><span>Annual subscription baseline discussed</span></div></div><div class="grid-2"><div class="card"><h3>Be honest about the baseline</h3><p>Four typical runs at 9.5 hours each produce about 38 annual hours. Even a 50% improvement is only 19 hours, or $950 at a $50 loaded hourly rate. Annual-customer adjustment work may add value, but overlap must be measured first.</p></div><div class="card green"><h3>Build the complete case</h3><p>Rev.io must also quantify dispatcher and technician productivity, Sam's maintenance burden, avoided rewrite cost, continuity risk, cleaner asset records, and any verified contribution from time-based real-estate support. The billing labor alone does not justify the platform.</p></div></div></div><div class="source"><span>Illustrative assumptions shown explicitly; validate with Sam</span><span>No ROI or payback claim until broader value is measured</span></div></section><section class="slide light"><div class="topline light"><div class="logo-lane"><img class="bsn-logo" src="assets/renternet/logo.gif" alt="RenterNET USA logo"></div><img class="revio-logo" src="revio-logo-white.png" alt="Rev.io logo"></div><div class="wrap"><div class="kicker">5. Joint proof plan</div><h2>Use RenterNET's real billing, tax, migration, and service examples.</h2><div class="grid-2"><div class="card"><h3>Dispatch proof</h3><ul><li>Assign a network-upgrade ticket to a technician.</li><li>Run the checklist, mobile notes, time capture, and escalation.</li><li>Measure dispatcher visibility and technician administrative time.</li></ul></div><div class="card blue"><h3>Billing and tax proof</h3><ul><li>Configure representative quarterly and annual bundles.</li><li>Produce the concise customer statement while retaining tax detail.</li><li>Run prepaid annual voice through quarterly allocation as rates change.</li></ul></div><div class="card teal"><h3>Migration proof</h3><ul><li>Import clean customer and equipment samples from SQL exports.</li><li>Reconcile approximately 1,500 current customers against legacy records.</li><li>Validate QuickBooks Desktop Pro 2024 direction, errors, and history strategy.</li></ul></div><div class="card amber"><h3>Boundary proof</h3><ul><li>Document ServerPlus, Spectrum, VoIP Innovations, and Epiphany handoffs.</li><li>Confirm processor economics before changing payments.</li><li>Verify backup/export availability and remaining manual work.</li></ul></div></div></div><div class="source"><span>Product and compliance review required for tax-inclusive prepaid voice</span><span>Do not promise unsupported automation</span></div></section><section class="slide dark"><div class="topline"><div class="logo-lane"><img class="bsn-logo" src="assets/renternet/logo.gif" alt="RenterNET USA logo"></div><img class="revio-logo" src="revio-logo-white.png" alt="Rev.io logo"></div><div class="wrap"><div class="kicker">6. Mutual action plan</div><h2>Protect the January billing cycle while proving the future-state platform.</h2><div class="timeline"><div class="step"><div class="date">Step 1</div><p>Sam provides representative customers, assets, nine billing types, annual prepaid voice examples, tax records, payments, processor terms, and QuickBooks Desktop samples.</p></div><div class="step"><div class="date">Step 2</div><p>Rev.io and Product validate dispatch/mobile, statements, prepaid allocation, changing tax components, Desktop sync, number inventory, data exports, and five-user pricing.</p></div><div class="step"><div class="date">Step 3</div><p>Run comparative billing and migration tests; document balances, tax totals, payment allocations, customer output, exceptions, residual steps, and ownership.</p></div><div class="step"><div class="date">Step 4</div><p>Agree written total cost, realistic cutover timing, implementation ownership, acceptance thresholds, and a tested legacy fallback for the January 7–9 annual billing window.</p></div></div><div class="band">Recommendation: prioritize operational continuity over an arbitrary January 1 date. January–March is RenterNET's natural training and refinement window.</div></div><div class="source"><span>Economic buyer: Sam; operational validation: office manager, dispatchers, technicians</span><span>Demo scheduled Dec. 11 at 1:00 p.m. Eastern</span></div></section><section class="slide light"><div class="topline light"><div class="logo-lane"><img class="bsn-logo" src="assets/renternet/logo.gif" alt="RenterNET USA logo"></div><img class="revio-logo" src="revio-logo-white.png" alt="Rev.io logo"></div><div class="wrap"><div class="kicker">Shared success criteria</div><h2>Five checkpoints for a confident decision.</h2><div class="grid-3"><div class="card"><h3>Service fit</h3><p>Dispatchers and technicians can manage assignment, repeatable work, notes, time, assets, and escalation on both iOS and Android.</p></div><div class="card blue"><h3>Billing fit</h3><p>Quarterly, annual, one-off, prepaid, tax-inclusive, and multi-invoice scenarios reconcile to approved examples and customer statement expectations.</p></div><div class="card green"><h3>Accounting fit</h3><p>QuickBooks Desktop Pro 2024 synchronization, balances, payments, error handling, and historical continuity are proven.</p></div></div><div class="grid-2" style="margin-top:18px"><div class="card amber"><h3>Migration fit</h3><p>Current customers, equipment, numbers, opening balances, and required history can be cleaned, mapped, imported, backed up, and restored.</p></div><div class="card teal"><h3>Economic fit</h3><p>Verified operating capacity, avoided rewrite and maintenance, continuity value, and incremental service contribution support total cost.</p></div></div><div class="band">The winning outcome: RenterNET retires fragile technology without disrupting the simple, dependable experience its owners and guests expect.</div></div><div class="source"><span>Prepared by Rev.io</span><span>RenterNET USA Your Rev.io value plan</span></div></section></main></body></html>
