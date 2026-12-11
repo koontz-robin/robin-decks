@@ -406,3 +406,4 @@ When Robin creates a new deck or dashboard:
 - **RenterNET USA Execute Evaluation Readout** — `renternet-evaluation-readout.html` — buyer-facing dispatch, field service, assets, recurring billing, prepaid tax, migration, ROI, and proof-plan readout.
 
 - **All Action Alarm Execute Evaluation Readout** — `all-action-alarm-evaluation-readout.html` — buyer-facing sales, field service, RMR billing, inventory, accounting, migration, value, and proof-plan readout.
+| VoIPTel Evaluation Readout | voiptel-evaluation-readout.html | https://koontz-robin.github.io/robin-decks/voiptel-evaluation-readout.html | Buyer-facing Execute readout for VoIPTel: unified telecom billing and service operations, parent-child portal, Zoho/SkySwitch boundaries, migration, pricing, proof gates, ROI assumptions, and year-end decision plan. |
