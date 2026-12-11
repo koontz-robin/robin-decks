@@ -407,3 +407,5 @@ When Robin creates a new deck or dashboard:
 - **RenterNET USA Execute Evaluation Readout** — `renternet-evaluation-readout.html` — buyer-facing dispatch, field service, assets, recurring billing, prepaid tax, migration, ROI, and proof-plan readout.
 
 - **All Action Alarm Execute Evaluation Readout** — `all-action-alarm-evaluation-readout.html` — buyer-facing sales, field service, RMR billing, inventory, accounting, migration, value, and proof-plan readout.
+
+- **Condortech Execute Evaluation Readout** — `condortech-evaluation-readout.html` — buyer-facing ServiceNow replacement, projects, field time, job costing, recurring billing, blanket-PO control, migration, value hypothesis, and proof-plan readout.
