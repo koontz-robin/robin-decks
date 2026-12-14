@@ -38,15 +38,16 @@ MANUAL_STANDARD_USER_TOTALS = {
 # Contest-approved channel-sourced bookings total. Salesforce's Channel
 # Coverage field currently captures only part of Jake's eligible bookings.
 MANUAL_CHANNEL_MRR = 1250.0
-# Contest-approved Quota Pirates team bonus, authorized Dec. 7, 2026.
-# Persisted here so future Salesforce refreshes retain the award.
+# Contest-approved Quota Pirates team bonuses: +3 authorized Dec. 7, 2026,
+# plus another +3 authorized Dec. 14, 2026. Persist these so future
+# Salesforce refreshes retain both awards.
 MANUAL_BONUS_POINTS = {
-    "Andy Whisenant": 3,
-    "Joseph Abarno": 3,
-    "Jaylin Bender": 3,
-    "Blake Boatright": 3,
-    "Miguel Ocampo": 3,
-    "Petrit Xhigoli": 3,
+    "Andy Whisenant": 6,
+    "Joseph Abarno": 6,
+    "Jaylin Bender": 6,
+    "Blake Boatright": 6,
+    "Miguel Ocampo": 6,
+    "Petrit Xhigoli": 6,
 }
 
 
@@ -284,7 +285,7 @@ def build_payload():
             {"label": "Jake Mitchell: referral received", "points": "1 pt each"},
             {"label": "Competitor contract-end-date accounts updated in Q4", "points": "1 pt per 5 unique accounts"},
             {"label": "Jake Mitchell: Channel Influence MRR", "points": "1 pt per full $250"},
-            {"label": "Quota Pirates team bonus · awarded Dec. 7", "points": "+3 pts each"},
+            {"label": "Quota Pirates team bonuses · awarded Dec. 7 and Dec. 14", "points": "+6 pts each"},
         ],
     }
 
