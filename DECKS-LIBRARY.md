@@ -409,3 +409,9 @@ When Robin creates a new deck or dashboard:
 - **All Action Alarm Execute Evaluation Readout** — `all-action-alarm-evaluation-readout.html` — buyer-facing sales, field service, RMR billing, inventory, accounting, migration, value, and proof-plan readout.
 
 - **Condortech Execute Evaluation Readout** — `condortech-evaluation-readout.html` — buyer-facing ServiceNow replacement, projects, field time, job costing, recurring billing, blanket-PO control, migration, value hypothesis, and proof-plan readout.
+
+### Quality Voice & Data × Rev.io Execute Evaluation Readout
+- **File:** `quality-voice-evaluation-readout.html`
+- **URL:** https://koontz-robin.github.io/robin-decks/quality-voice-evaluation-readout.html
+- **Purpose:** Buyer-facing Execute readout covering BlueLogix and HubSpot consolidation, communications billing and custom rating logic, XDR ingestion, invoice controls, channel commissions, commercial boundaries, validation gates, and an evidence-led proof plan.
+- **Created:** 2026-12-14
