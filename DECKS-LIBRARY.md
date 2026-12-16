@@ -422,3 +422,9 @@ When Robin creates a new deck or dashboard:
 - **URL:** https://koontz-robin.github.io/robin-decks/quality-voice-business-planner.html
 - **Purpose:** Buyer-facing Execute business planner covering AI-native platform consolidation, complex communications billing, reporting and client portal, Service Operations maturity, the 2027 Agent Bundle/channel program, Salesforce-based cost and ROI baselines, and blue/red billing-RFP validation.
 - **Created:** 2026-12-16
+
+### PHDTech × Rev.io Evaluation Planner
+- **File:** `phdtech-evaluation-planner.html`
+- **URL:** https://koontz-robin.github.io/robin-decks/phdtech-evaluation-planner.html
+- **Purpose:** Buyer-facing Execute planner for PHDTech covering ConnectWise replacement, project and progress billing, field service, assets, inventory, procurement, existing Rev.io Billing boundaries, Salesforce-based economics, leadership proof plan, renewal timing, and migration decision gates.
+- **Created:** 2026-12-16
