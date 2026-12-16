@@ -27,7 +27,7 @@ ET = ZoneInfo("America/New_York")
 CONTEST_START = date(2026, 10, 1)
 CONTEST_END = date(2026, 12, 17)
 SOLUTION_ENGINEERS = {"Tony Mehner", "Michael Young"}
-EXCLUDED_PEOPLE = {"Abbey McIntosh", "Ptah Robinson", "Daniel Taiwo", "Justin Lee"}
+EXCLUDED_PEOPLE = {"Abbey McIntosh", "Ptah Robinson", "Daniel Taiwo", "Justin Lee", "Joseph Abarno"}
 # Contest-approved standard-user totals. These override Salesforce quantities
 # because renewals are not consistently represented by the new-deal field.
 MANUAL_STANDARD_USER_TOTALS = {
@@ -43,7 +43,6 @@ MANUAL_CHANNEL_MRR = 1250.0
 # Salesforce refreshes retain both awards.
 MANUAL_BONUS_POINTS = {
     "Andy Whisenant": 6,
-    "Joseph Abarno": 6,
     "Jaylin Bender": 6,
     "Blake Boatright": 6,
     "Miguel Ocampo": 6,
@@ -68,9 +67,6 @@ def build_payload():
     roster = {name: role for name, role in roster.items() if name not in EXCLUDED_PEOPLE}
     # Solutions Engineers are excluded from this contest dashboard.
     roster = {name: role for name, role in roster.items() if role != "SE" and name not in SOLUTION_ENGINEERS}
-    # Salesforce places Joseph under the generic "Bryan's Team" role, so
-    # explicitly classify him as an AE for contest eligibility.
-    roster["Joseph Abarno"] = "AE"
     roster["Petrit Xhigoli"] = "AE"
     roster["Jake Mitchell"] = "Channel"
     people = {
@@ -231,7 +227,7 @@ def build_payload():
         # Standard users remain visible as a tracked contest metric but no longer
         # contribute points.
         p["points_users"] = 0
-        if p["name"] in {"Jamie Butler", "Joseph Abarno"}:
+        if p["name"] == "Jamie Butler":
             mrr_point_rate = 200
         elif p["role"] in {"SE", "Channel"}:
             mrr_point_rate = 250
@@ -280,7 +276,7 @@ def build_payload():
         },
         "rules": [
             {"label": "AEs & CSAs: MRR sold", "points": "1 pt per full $100"},
-            {"label": "Strategic AEs Jamie Butler & Joseph Abarno: MRR sold", "points": "1 pt per full $200"},
+            {"label": "Strategic AE Jamie Butler: MRR sold", "points": "1 pt per full $200"},
             {"label": "SDR discovery calls influenced", "points": "1 pt per 3 calls"},
             {"label": "Jake Mitchell: referral received", "points": "1 pt each"},
             {"label": "Competitor contract-end-date accounts updated in Q4", "points": "1 pt per 5 unique accounts"},
