@@ -416,3 +416,9 @@ When Robin creates a new deck or dashboard:
 - **URL:** https://koontz-robin.github.io/robin-decks/quality-voice-evaluation-readout.html
 - **Purpose:** Buyer-facing Execute readout covering BlueLogix and HubSpot consolidation, communications billing and custom rating logic, XDR ingestion, invoice controls, channel commissions, commercial boundaries, validation gates, and an evidence-led proof plan.
 - **Created:** 2026-12-14
+
+### Quality Voice & Data × Rev.io Business Planner
+- **File:** `quality-voice-business-planner.html`
+- **URL:** https://koontz-robin.github.io/robin-decks/quality-voice-business-planner.html
+- **Purpose:** Buyer-facing Execute business planner covering AI-native platform consolidation, complex communications billing, reporting and client portal, Service Operations maturity, the 2027 Agent Bundle/channel program, Salesforce-based cost and ROI baselines, and blue/red billing-RFP validation.
+- **Created:** 2026-12-16
