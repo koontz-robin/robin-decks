@@ -65,6 +65,8 @@ Repo: `git@github.com:koontz-robin/robin-decks.git`
 
 ## 📈 Sales Decks & Presentations
 
+| Pliancy Evaluation Program | pliancy-evaluation-program.html | https://koontz-robin.github.io/robin-decks/pliancy-evaluation-program.html | 8-section joint evaluation program built from the read-only Salesforce Value Planner and discovery notes; no Salesforce changes |
+
 | Name | File | URL | Notes |
 |---|---|---|---|
 | Fuse.Cloud Viking 3 Requirements Update | fusecloud-viking3-update.html | https://koontz-robin.github.io/robin-decks/fusecloud-viking3-update.html | Interactive customer meeting page with Viking 3 overview plus searchable Must Have and Nice to Have requirement status, remaining gaps, and December 1 roadmap updates |
