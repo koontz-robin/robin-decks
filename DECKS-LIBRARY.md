@@ -424,3 +424,5 @@ When Robin creates a new deck or dashboard:
 - **URL:** https://koontz-robin.github.io/robin-decks/quality-voice-business-planner.html
 - **Purpose:** Buyer-facing Execute business planner covering AI-native platform consolidation, complex communications billing, reporting and client portal, Service Operations maturity, the 2027 Agent Bundle/channel program, Salesforce-based cost and ROI baselines, and blue/red billing-RFP validation.
 - **Created:** 2026-12-16
+
+| Primus Sales — November + December Progress Dashboard | primus-november-december-progress-dashboard.html | https://koontz-robin.github.io/robin-decks/primus-november-december-progress-dashboard.html | November final results plus December MTD results, remaining Q4 pipeline, and closed-lost analysis |

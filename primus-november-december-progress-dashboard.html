@@ -1,0 +1,211 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Primus Sales · November + December Progress</title><style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; overflow: hidden; background: #0a1628; font-family: 'Open Sans', Arial, sans-serif; color: #fff; }
+
+/* ── Particle Canvas ── */
+#particle-canvas { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+
+/* ── Slide Container ── */
+.deck { width: 100vw; height: 100vh; position: relative; }
+.slide {
+  position: absolute; inset: 0;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.35s ease;
+  display: flex; flex-direction: column;
+  z-index: 1;
+}
+.slide.active { opacity: 1; pointer-events: all; }
+
+/* ── Nav Bar ── */
+.nav-bar {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: rgba(8,18,36,0.95);
+  border-top: 1px solid rgba(0,212,240,0.15);
+  padding: 10px 32px;
+  display: flex; align-items: center; justify-content: space-between;
+  z-index: 9999;
+  backdrop-filter: blur(12px);
+}
+.nav-title { font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.3); letter-spacing: 2px; text-transform: uppercase; }
+.nav-controls { display: flex; align-items: center; gap: 12px; }
+.nav-btn {
+  background: rgba(0,212,240,0.08); border: 1px solid rgba(0,212,240,0.25);
+  color: #00d4f0; border-radius: 8px; padding: 6px 18px;
+  font-size: 13px; font-weight: 700; cursor: pointer;
+  transition: all 0.15s;
+}
+.nav-btn:hover { background: rgba(0,212,240,0.18); border-color: rgba(0,212,240,0.5); }
+.nav-btn:disabled { opacity: 0.2; cursor: default; }
+.nav-counter { font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 800; color: rgba(255,255,255,0.4); min-width: 48px; text-align: center; }
+.nav-dots { display: flex; gap: 6px; }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,0.15); cursor: pointer; transition: background 0.2s; }
+.dot.active { background: #00d4f0; box-shadow: 0 0 6px #00d4f0; }
+.nav-logo { height: 20px; opacity: 0.35; filter: brightness(0) invert(1); }
+
+/* ── Shared Slide Elements ── */
+.top-stripe { height: 3px; background: linear-gradient(90deg, #00d4f0, #3ddc97); flex-shrink: 0; }
+.slide-header {
+  background: rgba(10,22,40,0.92); padding: 14px 48px;
+  display: flex; align-items: center; justify-content: space-between; flex-shrink: 0;
+  border-bottom: 1px solid rgba(0,212,240,0.12);
+  backdrop-filter: blur(8px);
+}
+.slide-header-left .slide-tag { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #00d4f0; margin-bottom: 3px; }
+.slide-header-left h2 { font-family: 'Montserrat', sans-serif; font-size: 19px; font-weight: 800; color: #fff; }
+.slide-header img { height: 26px; filter: brightness(0) invert(1); opacity: 0.8; }
+.slide-body { flex: 1; padding: 22px 48px 60px; overflow-y: auto; background: transparent; }
+.section-hdr { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; margin-top: 20px; }
+.section-hdr:first-child { margin-top: 0; }
+.section-lbl { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #00d4f0; white-space: nowrap; }
+.section-rule { flex: 1; height: 1px; background: rgba(255,255,255,0.08); }
+
+/* ── Card base ── */
+.card-dark {
+  background: #0f2339;
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+/* ═══════════════════════════════════════════════
+   SLIDE 2 — COVER
+═══════════════════════════════════════════════ */
+#slide-2 { justify-content: center; align-items: center; position: relative; overflow: hidden; background: transparent; }
+.cover-inner { position: relative; z-index: 1; text-align: center; width: min(960px, 100%); padding: 0 48px; transform: translateY(14px); }
+.cover-top { width: 100%; margin: 0 auto 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
+.cover-tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #00d4f0; border: 1px solid rgba(0,212,240,0.3); padding: 6px 18px; border-radius: 20px; background: rgba(0,212,240,0.06); }
+.cover-logo { height: 42px; filter: brightness(0) invert(1); opacity: 0.9; }
+.cover-title { font-family: 'Montserrat', sans-serif; font-size: 64px; font-weight: 900; color: #fff; line-height: 1.05; letter-spacing: -2px; margin-bottom: 12px; }
+.cover-title span { color: #00d4f0; text-shadow: 0 0 40px rgba(0,212,240,0.5); }
+.cover-sub { font-size: 16px; color: rgba(255,255,255,0.4); margin-bottom: 38px; }
+.cover-chips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; justify-content: center; }
+.cover-chip { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 14px 18px; text-align: center; min-width: 0; min-height: 82px; backdrop-filter: blur(4px); display: flex; flex-direction: column; justify-content: center; }
+.chip-val { font-family: 'Montserrat', sans-serif; font-size: 28px; font-weight: 900; color: #fff; }
+.chip-val.green { color: #3ddc97; }
+.chip-val.teal { color: #00d4f0; }
+.chip-label { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-top: 4px; }
+.cover-date { position: static; margin-top: 18px; text-align: center; font-size: 11px; color: rgba(255,255,255,0.18); letter-spacing: 1px; }
+
+/* ═══════════════════════════════════════════════
+   SLIDE 2 — EFFICIENCY IFRAME
+═══════════════════════════════════════════════ */
+.iframe-wrap { flex: 1; overflow: hidden; padding-bottom: 48px; }
+.iframe-wrap iframe { width: 100%; height: 100%; border: none; }
+
+/* ═══════════════════════════════════════════════
+   SLIDES 3 & 4 — KPI / TREND CARDS
+═══════════════════════════════════════════════ */
+.kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
+.april-final-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-bottom: 26px; }
+.april-influence-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-bottom: 26px; }
+.kpi-card { background: #0f2339; border-radius: 10px; padding: 20px 18px; border: 1px solid rgba(255,255,255,0.07); box-shadow: 0 4px 20px rgba(0,0,0,0.25); position: relative; overflow: hidden; }
+.april-final-card { min-height: 150px; padding: 30px 28px; display: flex; flex-direction: column; justify-content: center; }
+.april-influence-card { min-height: 108px; padding: 22px 24px; display: flex; flex-direction: column; justify-content: center; }
+.kpi-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+.kpi-card.teal { --accent: #00d4f0; }
+.kpi-card.green { --accent: #3ddc97; }
+.kpi-card.navy { --accent: #4a9eff; }
+.kpi-card.orange { --accent: #f5a623; }
+.kpi-card.purple { --accent: #a78bfa; }
+.kpi-label { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 8px; }
+.kpi-val { font-family: 'Montserrat', sans-serif; font-size: 36px; font-weight: 900; color: #fff; line-height: 1; }
+.april-final-card .kpi-val { font-size: 64px; }
+.april-final-card .kpi-label { font-size: 12px; margin-bottom: 12px; }
+.april-final-card .kpi-sub { font-size: 13px; margin-top: 10px; }
+.april-influence-card .kpi-val { font-size: 42px; }
+.kpi-val.purple { color: #a78bfa; }
+.kpi-val.teal { color: #00d4f0; }
+.kpi-val.green { color: #3ddc97; }
+.kpi-sub { font-size: 11px; color: rgba(255,255,255,0.35); margin-top: 6px; }
+
+.product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.prod-card { background: #0f2339; border-radius: 10px; padding: 16px; border: 1px solid rgba(255,255,255,0.07); box-shadow: 0 4px 16px rgba(0,0,0,0.2); }
+.prod-name { font-size: 11px; font-weight: 700; color: #00d4f0; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px; }
+.prod-row { display: flex; justify-content: space-between; font-size: 11px; padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+.prod-row:last-child { border: none; }
+.prod-row-lbl { color: rgba(255,255,255,0.4); }
+.prod-row-val { font-weight: 700; color: #fff; }
+.prod-row-val.green { color: #3ddc97; }
+.prod-row-val.teal { color: #00d4f0; }
+.quota-bar-wrap { margin-top: 8px; }
+.quota-bar-bg { background: rgba(255,255,255,0.06); border-radius: 4px; height: 6px; overflow: hidden; }
+.quota-bar-fill { height: 100%; border-radius: 4px; background: #3ddc97; }
+.quota-bar-fill.low { background: #ff5c5c; }
+.quota-bar-fill.mid { background: #f5a623; }
+.quota-pct { font-size: 10px; color: rgba(255,255,255,0.35); margin-top: 3px; text-align: right; }
+
+.insight-banner { background: #132540; border-radius: 10px; padding: 16px 20px; display: flex; align-items: center; gap: 16px; margin-bottom: 20px; border: 1px solid rgba(0,212,240,0.15); }
+.insight-text { font-size: 13px; color: rgba(255,255,255,0.7); flex: 1; line-height: 1.5; }
+.insight-text strong { color: #3ddc97; }
+.insight-stats { display: flex; }
+.i-stat { text-align: center; padding: 0 20px; border-left: 1px solid rgba(255,255,255,0.08); }
+.i-stat-val { font-family: 'Montserrat', sans-serif; font-size: 20px; font-weight: 800; color: #fff; }
+.i-stat-val.green { color: #3ddc97; }
+.i-stat-val.teal { color: #00d4f0; }
+.i-stat-lbl { font-size: 9px; color: rgba(255,255,255,0.35); text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
+
+.trend-card { background: #0f2339; border-radius: 10px; border: 1px solid rgba(255,255,255,0.07); box-shadow: 0 4px 16px rgba(0,0,0,0.2); overflow: hidden; }
+.trend-card-head { background: var(--accent); padding: 8px 14px; display: flex; justify-content: space-between; align-items: center; }
+.trend-card.jan { --accent: #1a6b8a; }
+.trend-card.feb { --accent: #1a3a5c; }
+.trend-card.mar { --accent: #1f6644; }
+.trend-card.apr { --accent: #1a3a5c; }
+.trend-card.may { --accent: #005f72; }
+.trend-card-head-month { font-size: 13px; font-weight: 800; color: #fff; }
+.trend-card-head-status { font-size: 9px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; background: rgba(255,255,255,0.15); color: rgba(255,255,255,0.9); padding: 2px 8px; border-radius: 10px; }
+.trend-card-body { padding: 14px; }
+.tc-row { display: flex; justify-content: space-between; font-size: 11px; padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+.tc-row:last-child { border: none; }
+.tc-lbl { color: rgba(255,255,255,0.4); }
+.tc-val { font-weight: 700; color: #fff; }
+.tc-val.green { color: #3ddc97; }
+.tc-val.teal { color: #00d4f0; }
+.tc-val.orange { color: #f5a623; }
+.tc-footer { margin: 8px 14px 14px; background: rgba(255,255,255,0.04); border-radius: 8px; padding: 8px 12px; display: flex; justify-content: space-between; border: 1px solid rgba(255,255,255,0.06); }
+.tc-footer-lbl { font-size: 9px; color: rgba(255,255,255,0.35); text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
+.roi-val { font-family: 'Montserrat', sans-serif; font-size: 20px; font-weight: 800; }
+.roi-val.bad { color: #ff5c5c; }
+.roi-val.ok { color: #f5a623; }
+.roi-val.good { color: #3ddc97; }
+.roi-val.mtd { color: #00d4f0; }
+
+/* ═══════════════════════════════════════════════
+   SLIDE 5 — FORECAST
+═══════════════════════════════════════════════ */
+.fc-summary { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-bottom: 20px; }
+.fc-sum-box { background: #0f2339; border-radius: 10px; padding: 14px 12px; text-align: center; border: 1px solid rgba(255,255,255,0.07); box-shadow: 0 4px 16px rgba(0,0,0,0.2); }
+.fc-sum-lbl { font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 6px; }
+.fc-sum-val { font-family: 'Montserrat', sans-serif; font-size: 22px; font-weight: 900; color: #fff; }
+.fc-sum-val.red { color: #ff5c5c; }
+.fc-sum-val.yellow { color: #f5a623; }
+.fc-sum-val.green { color: #3ddc97; }
+.fc-sum-val.teal { color: #00d4f0; }
+
+.fc-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.fc-prod { background: #0f2339; border-radius: 10px; border: 1px solid rgba(255,255,255,0.07); box-shadow: 0 4px 16px rgba(0,0,0,0.2); overflow: hidden; }
+.fc-prod-head { padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.06); display: flex; align-items: center; justify-content: space-between; }
+.fc-prod-name { font-size: 12px; font-weight: 800; color: #fff; }
+.fc-prod-quota { font-size: 10px; color: rgba(255,255,255,0.35); font-weight: 600; }
+.fc-scenarios { display: grid; grid-template-columns: repeat(4,1fr); border-bottom: 1px solid rgba(255,255,255,0.06); }
+.fc-scen { padding: 8px 6px; text-align: center; border-right: 1px solid rgba(255,255,255,0.06); }
+.fc-scen:last-child { border-right: none; }
+.fc-scen-lbl { font-size: 8px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 3px; }
+.fc-scen.worst .fc-scen-lbl { color: #ff5c5c; }
+.fc-scen.likely .fc-scen-lbl { color: #f5a623; }
+.fc-scen.best .fc-scen-lbl { color: #3ddc97; }
+.fc-scen.closed .fc-scen-lbl { color: #00d4f0; }
+.fc-scen-val { font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 800; }
+.fc-scen.worst .fc-scen-val { color: #ff5c5c; }
+.fc-scen.likely .fc-scen-val { color: #f5a623; }
+.fc-scen.best .fc-scen-val { color: #3ddc97; }
+.fc-scen.closed .fc-scen-val { color: #00d4f0; }
+.fc-quota-bar { padding: 10px 14px; }
+.fc-bar-track { height: 6px; background: rgba(255,255,255,0.06); border-radius: 4px; position: relative; overflow: visible; margin-bottom: 5px; }
+.fc-bar-cw { position: absolute; left: 0; top: 0; height: 100%; border-radius: 4px; background: #00d4f0; }
+.fc-bar-likely { position: absolute; top: -3px; width: 2px; height: 12px; background: #f5a623; border-radius: 2px; }
+.fc-bar-labels { display: flex; justify-content: space-between; font-size: 9px; color: rgba(255,255,255,0.35); }
+.fc-bar-pct-cw { color: #00d4f0; font-weight: 700; }
+.fc-bar-pct-likely { color: #f5a623; font-weight: 700; }
+
+.expanded-snapshot .slide-body{padding:10px 34px 56px}.expanded-snapshot .product-grid{grid-template-columns:repeat(3,1fr);gap:18px}.expanded-snapshot .prod-card{padding:20px 22px}.expanded-snapshot .prod-name{font-size:13px;margin-bottom:12px}.expanded-snapshot .prod-row{font-size:13px;padding:6px 0}.expanded-snapshot .quota-bar-wrap{margin-top:11px}.expanded-snapshot .quota-bar-bg{height:8px}.expanded-snapshot .quota-pct{font-size:11px;margin-top:5px}.month-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:7px;margin-bottom:16px}.month-card{background:#0f2339;border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:10px 10px}.month-name{font:700 10px Montserrat;letter-spacing:1.2px;text-transform:uppercase;color:rgba(255,255,255,.42)}.month-name.current{color:#00d4f0}.month-pipe{font:900 18px Montserrat;color:#00d4f0;margin-top:5px}.month-sub{font-size:10px;color:rgba(255,255,255,.42)}.month-win{margin-top:7px;padding-top:7px;border-top:1px solid rgba(255,255,255,.06)}.month-win small,.month-win em{display:block;font-size:9px;color:rgba(255,255,255,.35);font-style:normal}.month-win strong{display:block;font:800 14px Montserrat;color:#3ddc97}.data-table{background:#0f2339;border:1px solid rgba(255,255,255,.07);border-radius:10px;overflow:hidden;margin-bottom:14px}.data-table table{width:100%;border-collapse:collapse;font-size:9px}.data-table th{padding:6px 5px;background:rgba(0,212,240,.08);color:#00d4f0;text-transform:uppercase;letter-spacing:.7px}.data-table td{padding:5px 5px;border-top:1px solid rgba(255,255,255,.05);text-align:center}.data-table td:first-child,.data-table th:first-child{text-align:left}.trend-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.loss-num{font:900 24px Montserrat;color:#f5a623}.summary-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.summary-strip>div{background:#0f2339;border:1px solid rgba(255,255,255,.07);border-radius:9px;padding:10px;text-align:center}.summary-strip strong{display:block;font:900 20px Montserrat;color:#00d4f0}.summary-strip span{font-size:9px;color:rgba(255,255,255,.42);text-transform:uppercase;letter-spacing:.7px}.eff-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.eff-card{background:#0f2339;border:1px solid rgba(255,255,255,.08);border-radius:11px;padding:14px 16px}.eff-month{font:800 11px Montserrat;color:#00d4f0;text-transform:uppercase;letter-spacing:1px}.eff-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}.eff-stat strong{display:block;font:900 20px Montserrat;color:#fff}.eff-stat:nth-child(3) strong{color:#3ddc97}.eff-stat span{font-size:8px;color:rgba(255,255,255,.4);text-transform:uppercase}.month-total-strip{display:flex;gap:18px;align-items:center;margin:-3px 0 7px;padding:6px 12px;background:rgba(0,212,240,.045);border:1px solid rgba(0,212,240,.12);border-radius:8px}.month-total-strip span{font-size:9px;color:rgba(255,255,255,.42);text-transform:uppercase;letter-spacing:.6px}.month-total-strip strong{margin-left:5px;font:800 14px Montserrat;color:#fff}.month-total-strip .green{color:#3ddc97}.zoomed-pipeline .slide-body{padding:8px 14px 56px!important}.zoomed-pipeline .month-grid{grid-template-columns:repeat(4,1fr)}.zoomed-pipeline .trend-grid{grid-template-columns:1fr;gap:4px}.zoomed-pipeline .data-table{margin-bottom:4px}.zoomed-pipeline .data-table table{font-size:11px}.zoomed-pipeline .data-table th{padding:8px 4px;font-size:10px}.zoomed-pipeline .data-table td{padding:7px 4px}.zoomed-pipeline .month-card{padding:13px 11px}.zoomed-pipeline .month-pipe{font-size:23px}.zoomed-pipeline .month-name{font-size:11px}.zoomed-pipeline .month-sub{font-size:11px}.zoomed-pipeline .month-win strong{font-size:16px}.zoomed-pipeline .section-lbl{font-size:12px}.migration-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.migration-card{background:#0f2339;border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:18px}.migration-month{font:800 13px Montserrat;color:#00d4f0;text-transform:uppercase}.migration-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:15px}.migration-stat strong{display:block;font:900 27px Montserrat}.migration-stat.won strong{color:#3ddc97}.migration-stat.lost strong{color:#ff7474}.migration-stat.rate strong{color:#eace9b}.migration-stat span{font-size:8px;color:rgba(255,255,255,.4);text-transform:uppercase}.stage-flow{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.stage-box{background:#0f2339;border:1px solid rgba(0,212,240,.12);border-radius:9px;padding:12px;text-align:center}.stage-box strong{display:block;font:900 25px Montserrat;color:#00d4f0}.stage-box span{font-size:8px;color:rgba(255,255,255,.45);text-transform:uppercase}.wins-columns{display:grid;grid-template-columns:1fr 1fr;gap:12px}.wins-table table{font-size:9px}.wins-table th{padding:7px 6px}.wins-table td{padding:5px 6px}.wins-table .client{font-weight:700;color:#fff;max-width:210px}.wins-table .money{font-family:Montserrat;font-weight:800;color:#eace9b}.combined-tigerpaw .slide-body{padding:7px 22px 54px}.combined-tigerpaw .section-lbl{margin:4px 0 3px}.combined-tigerpaw .migration-card{padding:8px 10px}.combined-tigerpaw .migration-stats{margin-top:5px}.combined-tigerpaw .migration-stat strong{font-size:19px}.combined-tigerpaw .stage-box{padding:6px}.combined-tigerpaw .stage-box strong{font-size:18px}.combined-tigerpaw .wins-table{margin-bottom:0}.combined-tigerpaw .wins-table th{padding:4px 5px}.combined-tigerpaw .wins-table td{padding:2px 5px;font-size:8px}.combined-billing .slide-body{padding:6px 18px 52px}.combined-billing .summary-strip{gap:6px}.combined-billing .summary-strip>div{padding:5px}.combined-billing .summary-strip strong{font-size:16px}.combined-billing .section-lbl{margin:4px 0 3px}.combined-billing .billing-interest-col{gap:2px}.combined-billing .billing-interest-row{padding:2px 5px;min-height:15px}.combined-billing .billing-client{font-size:7.5px}.combined-billing .billing-date,.combined-billing .billing-stage{font-size:7px}.billing-interest-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.billing-interest-col{display:flex;flex-direction:column;gap:4px}.billing-interest-row{display:grid;grid-template-columns:1fr 92px 72px 104px;gap:6px;align-items:center;background:#0f2339;border:1px solid rgba(255,255,255,.06);border-radius:6px;padding:5px 7px;min-height:23px}.billing-client{font-size:9px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.billing-date{font-size:8px;color:rgba(255,255,255,.4)}.billing-stage{font-size:8px;font-weight:800;text-align:center;padding:3px 4px;border-radius:4px;background:rgba(0,212,240,.1);color:#00d4f0}.billing-stage.lost{background:rgba(255,92,92,.1);color:#ff7474}.billing-stage.won{background:rgba(61,220,151,.12);color:#3ddc97}.q4-grid{display:grid;grid-template-columns:1fr;gap:10px}.q4-card{background:#0f2339;border:1px solid rgba(255,255,255,.08);border-radius:11px;padding:10px 12px}.q4-card-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:6px;padding-bottom:6px;border-bottom:1px solid rgba(255,255,255,.08)}.q4-card-head strong{font:800 12px Montserrat;color:#00d4f0}.q4-card-head span{font:900 18px Montserrat;color:#3ddc97}.q4-row{display:grid;grid-template-columns:22px minmax(220px,1fr) 126px 104px 88px 72px;gap:4px;align-items:center;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.045);font-size:8px}.q4-row:last-child{border-bottom:0}.q4-columns{color:rgba(255,255,255,.38);font-size:7px;font-weight:800;text-transform:uppercase;letter-spacing:.5px}.q4-rank{color:rgba(255,255,255,.35);font-weight:800}.q4-name{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.q4-owner{color:rgba(255,255,255,.42);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.q4-stage{color:#7dd3fc;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.q4-forecast{color:#c4b5fd;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.q4-close{color:rgba(255,255,255,.58);font-weight:700;white-space:nowrap}.q4-mrr{text-align:right;font:800 10px Montserrat;color:#eace9b}
+.month-grid{grid-template-columns:repeat(4,1fr)!important}.trend-grid{grid-template-columns:1fr 1fr}.data-table table{font-size:10px}.data-table td,.data-table th{padding:7px 6px}</style></head><body><div class="deck"><div class="slide active expanded-snapshot" id="slide-1"><div class="top-stripe"></div><div class="slide-header"><div class="slide-header-left"><div class="slide-tag">Prior Month + Current Month Snapshot</div><h2>November Final and December MTD</h2></div><img src="https://7091219.fs1.hubspotusercontent-na1.net/hubfs/7091219/email-assets/logo-revio-white.png" alt="Rev.io"></div><div class="slide-body"><div class="section-hdr"><div class="section-lbl">November Product Results — Quota Attainment</div><div class="section-rule"></div></div><div class="month-total-strip"><span>Total won MRR <strong class="green">$10,769</strong></span><span>Total opportunities won <strong>26</strong></span><span>Total open pipeline <strong>$0</strong></span><span>Total open opps <strong>0</strong></span></div><div class="product-grid"><div class="prod-card"><div class="prod-name">New Rev.io</div><div class="prod-row"><span class="prod-row-lbl">Won MRR</span><span class="prod-row-val green">$8,924</span></div><div class="prod-row"><span class="prod-row-lbl">Open Pipeline</span><span class="prod-row-val teal">$0</span></div><div class="prod-row"><span class="prod-row-lbl">Opportunities Won</span><span class="prod-row-val">12</span></div><div class="prod-row"><span class="prod-row-lbl">Monthly Quota</span><span class="prod-row-val">$50,000</span></div><div class="quota-bar-wrap"><div class="quota-bar-bg"><div class="quota-bar-fill low" style="width:18%"></div></div><div class="quota-pct">18% attained</div></div></div><div class="prod-card"><div class="prod-name">Billing / Odin</div><div class="prod-row"><span class="prod-row-lbl">Won MRR</span><span class="prod-row-val green">$300</span></div><div class="prod-row"><span class="prod-row-lbl">Open Pipeline</span><span class="prod-row-val teal">$0</span></div><div class="prod-row"><span class="prod-row-lbl">Opportunities Won</span><span class="prod-row-val">2</span></div><div class="prod-row"><span class="prod-row-lbl">Monthly Quota</span><span class="prod-row-val">$12,383</span></div><div class="quota-bar-wrap"><div class="quota-bar-bg"><div class="quota-bar-fill low" style="width:2%"></div></div><div class="quota-pct">2% attained</div></div></div><div class="prod-card"><div class="prod-name">Payments AR</div><div class="prod-row"><span class="prod-row-lbl">Won MRR</span><span class="prod-row-val green">$1,545</span></div><div class="prod-row"><span class="prod-row-lbl">Open Pipeline</span><span class="prod-row-val teal">$0</span></div><div class="prod-row"><span class="prod-row-lbl">Opportunities Won</span><span class="prod-row-val">4</span></div><div class="prod-row"><span class="prod-row-lbl">Monthly Quota</span><span class="prod-row-val">$10,540</span></div><div class="quota-bar-wrap"><div class="quota-bar-bg"><div class="quota-bar-fill low" style="width:15%"></div></div><div class="quota-pct">15% attained</div></div></div></div><div class="section-hdr"><div class="section-lbl">December Product Results — Quota Attainment</div><div class="section-rule"></div></div><div class="month-total-strip"><span>Total won MRR <strong class="green">$9,836</strong></span><span>Total opportunities won <strong>18</strong></span><span>Total open pipeline <strong>$88,275</strong></span><span>Total open opps <strong>19</strong></span></div><div class="product-grid"><div class="prod-card"><div class="prod-name">New Rev.io</div><div class="prod-row"><span class="prod-row-lbl">Won MRR</span><span class="prod-row-val green">$7,942</span></div><div class="prod-row"><span class="prod-row-lbl">Open Pipeline</span><span class="prod-row-val teal">$88,090</span></div><div class="prod-row"><span class="prod-row-lbl">Opportunities Won</span><span class="prod-row-val">9</span></div><div class="prod-row"><span class="prod-row-lbl">Monthly Quota</span><span class="prod-row-val">$50,000</span></div><div class="quota-bar-wrap"><div class="quota-bar-bg"><div class="quota-bar-fill low" style="width:16%"></div></div><div class="quota-pct">16% attained</div></div></div><div class="prod-card"><div class="prod-name">Billing / Odin</div><div class="prod-row"><span class="prod-row-lbl">Won MRR</span><span class="prod-row-val green">$0</span></div><div class="prod-row"><span class="prod-row-lbl">Open Pipeline</span><span class="prod-row-val teal">$0</span></div><div class="prod-row"><span class="prod-row-lbl">Opportunities Won</span><span class="prod-row-val">0</span></div><div class="prod-row"><span class="prod-row-lbl">Monthly Quota</span><span class="prod-row-val">$12,383</span></div><div class="quota-bar-wrap"><div class="quota-bar-bg"><div class="quota-bar-fill low" style="width:0%"></div></div><div class="quota-pct">0% attained</div></div></div><div class="prod-card"><div class="prod-name">Payments AR</div><div class="prod-row"><span class="prod-row-lbl">Won MRR</span><span class="prod-row-val green">$1,894</span></div><div class="prod-row"><span class="prod-row-lbl">Open Pipeline</span><span class="prod-row-val teal">$185</span></div><div class="prod-row"><span class="prod-row-lbl">Opportunities Won</span><span class="prod-row-val">4</span></div><div class="prod-row"><span class="prod-row-lbl">Monthly Quota</span><span class="prod-row-val">$10,540</span></div><div class="quota-bar-wrap"><div class="quota-bar-bg"><div class="quota-bar-fill low" style="width:18%"></div></div><div class="quota-pct">18% attained</div></div></div></div></div></div><div class="slide" id="slide-q4"><div class="top-stripe"></div><div class="slide-header"><div class="slide-header-left"><div class="slide-tag">Q4 Pipeline</div><h2>Remaining December Pipeline Ranked by MRR</h2></div><img src="https://7091219.fs1.hubspotusercontent-na1.net/hubfs/7091219/email-assets/logo-revio-white.png" alt="Rev.io"></div><div class="slide-body"><div class="month-total-strip"><span>Total open MRR <strong class="green">$83,750</strong></span><span>Total open opportunities <strong>9</strong></span><span>Snapshot <strong>December MTD</strong></span></div><div class="data-table"><table><thead><tr><th>#</th><th>Account</th><th>Stage</th><th>Forecast</th><th>Close Date</th><th>MRR</th></tr></thead><tbody><tr><td>1</td><td><strong>Spectrotel</strong></td><td>3 - Demo</td><td>Best Case</td><td>2026-12-31</td><td><strong>$60,000</strong></td></tr><tr><td>2</td><td><strong>Forward Edge</strong></td><td>4 - Proposal Sent</td><td>Worst Case</td><td>2026-12-31</td><td><strong>$11,250</strong></td></tr><tr><td>3</td><td><strong>Nucleus</strong></td><td>3 - Demo</td><td>Most Likely</td><td>2026-12-31</td><td><strong>$8,100</strong></td></tr><tr><td>4</td><td><strong>Grid4 Communications</strong></td><td>3 - Demo</td><td>Not Categorized</td><td>2026-12-31</td><td><strong>$3,000</strong></td></tr><tr><td>5</td><td><strong>Telimatic</strong></td><td>4 - Proposal Sent</td><td>Best Case</td><td>2026-12-31</td><td><strong>$1,000</strong></td></tr><tr><td>6</td><td><strong>Commlink Communications</strong></td><td>3 - Demo</td><td>Not Categorized</td><td>2026-12-31</td><td><strong>$220</strong></td></tr><tr><td>7</td><td><strong>Universal Systems</strong></td><td>6 - Verbal Commit</td><td>Worst Case</td><td>2026-12-31</td><td><strong>$122</strong></td></tr><tr><td>8</td><td><strong>Teleco Charleston</strong></td><td>4 - Proposal Sent</td><td>Best Case</td><td>2026-12-31</td><td><strong>$58</strong></td></tr><tr><td>9</td><td><strong>Techmode</strong></td><td>6 - Verbal Commit</td><td>Not Categorized</td><td>2026-12-31</td><td><strong>$0</strong></td></tr></tbody></table></div></div></div><div class="slide" id="slide-loss"><div class="top-stripe"></div><div class="slide-header"><div class="slide-header-left"><div class="slide-tag">Closed-Lost Analysis</div><h2>November Final vs December MTD</h2></div><img src="https://7091219.fs1.hubspotusercontent-na1.net/hubfs/7091219/email-assets/logo-revio-white.png" alt="Rev.io"></div><div class="slide-body"><div class="section-hdr"><div class="section-lbl">Closed Lost Volume</div><div class="section-rule"></div></div><div class="summary-strip"><div><strong>133</strong><span>November losses</span></div><div><strong>48</strong><span>December MTD losses</span></div><div><strong>Not the Right Time</strong><span>Top December reason</span></div></div><div class="section-hdr"><div class="section-lbl">Loss Reason Comparison</div><div class="section-rule"></div></div><div class="data-table"><table><thead><tr><th>Reason</th><th>November</th><th>December MTD</th><th>Change</th></tr></thead><tbody><tr><td><strong>Discovery No Show</strong></td><td>63</td><td>4</td><td>-59</td></tr><tr><td><strong>Unknown</strong></td><td>0</td><td>0</td><td>+0</td></tr><tr><td><strong>Not the Right Time</strong></td><td>19</td><td>18</td><td>-1</td></tr><tr><td><strong>Lack of Decision Maker Involvement</strong></td><td>27</td><td>8</td><td>-19</td></tr><tr><td><strong>No Business Issue</strong></td><td>6</td><td>5</td><td>-1</td></tr><tr><td><strong>Price</strong></td><td>9</td><td>0</td><td>-9</td></tr><tr><td><strong>Software Missing Capabilities</strong></td><td>1</td><td>7</td><td>+6</td></tr><tr><td><strong>Lost to Competitor</strong></td><td>4</td><td>2</td><td>-2</td></tr><tr><td><strong>In existing contract</strong></td><td>2</td><td>4</td><td>+2</td></tr></tbody></table></div></div></div></div><div class="nav-bar"><div class="nav-title">Primus Sales · November + December Progress</div><div class="nav-controls"><button class="nav-btn" id="btn-prev" onclick="goSlide(-1)">← Prev</button><div class="nav-dots" id="nav-dots"></div><span class="nav-counter" id="nav-counter">1 / 3</span><button class="nav-btn" id="btn-next" onclick="goSlide(1)">Next →</button></div><img src="https://7091219.fs1.hubspotusercontent-na1.net/hubfs/7091219/email-assets/logo-revio-white.png" class="nav-logo"></div><script>const IDS=["slide-1", "slide-q4", "slide-loss"],LABELS=["November + December", "Remaining Q4 Pipeline", "Closed Lost"];let cur=1;function buildDots(){let w=document.getElementById('nav-dots');IDS.forEach((_,i)=>{let d=document.createElement('div');d.className='nav-dot';d.title=LABELS[i];d.onclick=()=>showSlide(i+1);w.appendChild(d)})}function showSlide(n){cur=Math.max(1,Math.min(IDS.length,n));document.querySelectorAll('.slide').forEach(x=>x.classList.remove('active'));document.getElementById(IDS[cur-1]).classList.add('active');document.querySelectorAll('.nav-dot').forEach((x,i)=>x.classList.toggle('active',i===cur-1));document.getElementById('nav-counter').textContent=cur+' / '+IDS.length;document.getElementById('btn-prev').disabled=cur===1;document.getElementById('btn-next').disabled=cur===IDS.length}function goSlide(d){showSlide(cur+d)}buildDots();showSlide(1);addEventListener('keydown',e=>{if(e.key==='ArrowRight')goSlide(1);if(e.key==='ArrowLeft')goSlide(-1)});</script></body></html>
