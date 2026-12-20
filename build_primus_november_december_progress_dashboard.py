@@ -33,6 +33,15 @@ def cards(won,open_,quotas):
   w=[x for x in won if prod(x)==p]; o=[x for x in open_ if prod(x)==p]; q=quotas[p]; pct=round(amount(w)/q*100) if q else 0
   out.append(f'<div class="prod-card"><div class="prod-name">{p}</div><div class="prod-row"><span class="prod-row-lbl">Won MRR</span><span class="prod-row-val green">{money(amount(w))}</span></div><div class="prod-row"><span class="prod-row-lbl">Open Pipeline</span><span class="prod-row-val teal">{money(amount(o))}</span></div><div class="prod-row"><span class="prod-row-lbl">Opportunities Won</span><span class="prod-row-val">{len(w)}</span></div><div class="prod-row"><span class="prod-row-lbl">Monthly Quota</span><span class="prod-row-val">{money(q)}</span></div><div class="quota-bar-wrap"><div class="quota-bar-bg"><div class="quota-bar-fill low" style="width:{min(pct,100)}%"></div></div><div class="quota-pct">{pct}% attained</div></div></div>')
  return '<div class="product-grid">'+''.join(out)+'</div>'
+def extract_div(html, marker):
+ start=html.index(marker)
+ token=re.compile(r'<div\b|</div>')
+ depth=0
+ for m in token.finditer(html,start):
+  depth += 1 if m.group(0).startswith('<div') else -1
+  if depth==0: return html[start:m.end()]
+ raise ValueError(f"Unclosed div: {marker}")
+
 def main():
  nov=json.load(open(R/'sf_november_opps.json')); dec=json.load(open(R/'sf_december_opps.json'))
  pace=json.load(open(R/'sf_2026_pipeline_pace.json')); allc=pace['created_opportunities']
@@ -63,11 +72,13 @@ def main():
   nv=sum((x.get('Loss_Reason__c') or 'Unknown')==r for x in lost[11]); dv=sum((x.get('Loss_Reason__c') or 'Unknown')==r for x in lost[12]); rr.append([f'<strong>{escape(r)}</strong>',str(nv),str(dv),f'{dv-nv:+d}'])
  top=(Counter(x.get('Loss_Reason__c') or 'Unknown' for x in lost[12]).most_common(1) or [('None',0)])[0][0]
  slides.append(f'<div class="slide" id="slide-loss">{header("Closed-Lost Analysis","November Final vs December MTD")}<div class="slide-body">{section("Closed Lost Volume")}<div class="summary-strip"><div><strong>{len(lost[11])}</strong><span>November losses</span></div><div><strong>{len(lost[12])}</strong><span>December MTD losses</span></div><div><strong>{escape(top)}</strong><span>Top December reason</span></div></div>{section("Loss Reason Comparison")}{table(["Reason","November","December MTD","Change"],rr)}</div></div>')
- old=(R/'primus-october-progress-dashboard.html').read_text(); style=re.search(r'<style>(.*?)</style>',old,re.S).group(1)
+ old=(R/'primus-october-progress-dashboard.html').read_text()
+ slides.insert(2, extract_div(old, '<div class="slide zoomed-pipeline" id="slide-5">'))
+ style=re.search(r'<style>(.*?)</style>',old,re.S).group(1)
  style += '.month-grid{grid-template-columns:repeat(4,1fr)!important}.trend-grid{grid-template-columns:1fr 1fr}.data-table table{font-size:10px}.data-table td,.data-table th{padding:7px 6px}'
- ids=['slide-1','slide-q4','slide-loss']; labelsnav=['November + December','Remaining Q4 Pipeline','Closed Lost']
+ ids=['slide-1','slide-q4','slide-5','slide-loss']; labelsnav=['November + December','Remaining Q4 Pipeline','Pipeline Trends','Closed Lost']
  script=f'''const IDS={json.dumps(ids)},LABELS={json.dumps(labelsnav)};let cur=1;function buildDots(){{let w=document.getElementById('nav-dots');IDS.forEach((_,i)=>{{let d=document.createElement('div');d.className='nav-dot';d.title=LABELS[i];d.onclick=()=>showSlide(i+1);w.appendChild(d)}})}}function showSlide(n){{cur=Math.max(1,Math.min(IDS.length,n));document.querySelectorAll('.slide').forEach(x=>x.classList.remove('active'));document.getElementById(IDS[cur-1]).classList.add('active');document.querySelectorAll('.nav-dot').forEach((x,i)=>x.classList.toggle('active',i===cur-1));document.getElementById('nav-counter').textContent=cur+' / '+IDS.length;document.getElementById('btn-prev').disabled=cur===1;document.getElementById('btn-next').disabled=cur===IDS.length}}function goSlide(d){{showSlide(cur+d)}}buildDots();showSlide(1);addEventListener('keydown',e=>{{if(e.key==='ArrowRight')goSlide(1);if(e.key==='ArrowLeft')goSlide(-1)}});'''
- nav=f'<div class="nav-bar"><div class="nav-title">Primus Sales · November + December Progress</div><div class="nav-controls"><button class="nav-btn" id="btn-prev" onclick="goSlide(-1)">← Prev</button><div class="nav-dots" id="nav-dots"></div><span class="nav-counter" id="nav-counter">1 / 3</span><button class="nav-btn" id="btn-next" onclick="goSlide(1)">Next →</button></div><img src="{LOGO}" class="nav-logo"></div>'
+ nav=f'<div class="nav-bar"><div class="nav-title">Primus Sales · November + December Progress</div><div class="nav-controls"><button class="nav-btn" id="btn-prev" onclick="goSlide(-1)">← Prev</button><div class="nav-dots" id="nav-dots"></div><span class="nav-counter" id="nav-counter">1 / 4</span><button class="nav-btn" id="btn-next" onclick="goSlide(1)">Next →</button></div><img src="{LOGO}" class="nav-logo"></div>'
  html=f'<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Primus Sales · November + December Progress</title><style>{style}</style></head><body><div class="deck">{"".join(slides)}</div>{nav}<script>{script}</script></body></html>'
  (R/'primus-november-december-progress-dashboard.html').write_text(html)
  print(json.dumps({'november':{'won':len(nw),'won_mrr':amount(nw),'lost':len(lost[11])},'december_mtd':{'won':len(dw),'won_mrr':amount(dw),'open':len(do),'open_mrr':amount(do),'lost':len(lost[12])}},indent=2))
