@@ -56,7 +56,7 @@ def main():
  strip=lambda w,o: f'<div class="month-total-strip"><span>Total won MRR <strong class="green">{money(amount(w))}</strong></span><span>Total opportunities won <strong>{len(w)}</strong></span><span>Total open pipeline <strong>{money(amount(o))}</strong></span><span>Total open opps <strong>{len(o)}</strong></span></div>'
  slides.append(f'<div class="slide active expanded-snapshot" id="slide-1">{header("Prior Month + Current Month Snapshot","November Final and December MTD")}<div class="slide-body">{section("November Product Results — Quota Attainment")}{strip(nw,[])}{cards(nw,[],nov_quotas)}{section("December Product Results — Quota Attainment")}{strip(dw,do)}{cards(dw,do,dec_quotas)}</div></div>')
  stage3={'3 - Initial Product Demo','4 - Proposal Sent','5 - Product / Contract Validated','6 - Verbal Commit'}
- q4=sorted([x for x in dec if stage(x) in stage3 and prod(x) in {'New Rev.io','Billing / Odin'}],key=lambda x:float(x.get('Amount') or 0),reverse=True)
+ q4=sorted([x for x in dec if stage(x) in stage3 and prod(x) in {'New Rev.io','Billing / Odin'} and float(x.get('Amount') or 0)>=1000],key=lambda x:float(x.get('Amount') or 0),reverse=True)
  war=json.load(open(R/'weekly_pipeline_war_room_data.json'))
  q1=sorted([x for x in war.get('current',[]) if '2027-01-01' <= (x.get('CloseDate') or '') <= '2027-03-31' and float(x.get('Amount') or 0)>2000 and stage(x) not in ('Closed Won','Closed Lost')],key=lambda x:float(x.get('Amount') or 0),reverse=True)
  rows=[]
