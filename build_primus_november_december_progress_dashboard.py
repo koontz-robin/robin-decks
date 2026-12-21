@@ -31,7 +31,7 @@ def cards(won,open_,quotas):
  out=[]
  for p in ('New Rev.io','Billing / Odin','Payments AR'):
   w=[x for x in won if prod(x)==p]; o=[x for x in open_ if prod(x)==p]; q=quotas[p]; pct=round(amount(w)/q*100) if q else 0
-  out.append(f'<div class="prod-card"><div class="prod-name">{p}</div><div class="prod-row"><span class="prod-row-lbl">Won MRR</span><span class="prod-row-val green">{money(amount(w))}</span></div><div class="prod-row"><span class="prod-row-lbl">Open Pipeline</span><span class="prod-row-val teal">{money(amount(o))}</span></div><div class="prod-row"><span class="prod-row-lbl">Opportunities Won</span><span class="prod-row-val">{len(w)}</span></div><div class="prod-row"><span class="prod-row-lbl">Monthly Quota</span><span class="prod-row-val">{money(q)}</span></div><div class="quota-bar-wrap"><div class="quota-bar-bg"><div class="quota-bar-fill low" style="width:{min(pct,100)}%"></div></div><div class="quota-pct">{pct}% attained</div></div></div>')
+  out.append(f'<div class="prod-card"><div class="prod-name">{p}</div><div class="prod-row"><span class="prod-row-lbl">Won MRR</span><span class="prod-row-val green">{money(amount(w))}</span></div><div class="prod-row"><span class="prod-row-lbl">Open Pipeline</span><span class="prod-row-val teal">{money(amount(o))}</span></div><div class="prod-row"><span class="prod-row-lbl">Opportunities Won</span><span class="prod-row-val">{len(w)}</span></div><div class="prod-row"><span class="prod-row-lbl">Adjusted Quota</span><span class="prod-row-val">{money(q)}</span></div><div class="quota-bar-wrap"><div class="quota-bar-bg"><div class="quota-bar-fill low" style="width:{min(pct,100)}%"></div></div><div class="quota-pct">{pct}% attained</div></div></div>')
  return '<div class="product-grid">'+''.join(out)+'</div>'
 def extract_div(html, marker):
  start=html.index(marker)
@@ -50,10 +50,11 @@ def main():
  open_dec=[x for x in dec if stage(x) not in ('Closed Won','Closed Lost')]
  excluded={'Cyber + CommerceHub + Other'}
  nw=[x for x in won[11] if prod(x) not in excluded]; dw=[x for x in won[12] if prod(x) not in excluded]; do=[x for x in open_dec if prod(x) not in excluded]
- quotas={'New Rev.io':50000,'Billing / Odin':12383,'Payments AR':10540}
+ nov_quotas={'New Rev.io':17646,'Billing / Odin':0,'Payments AR':2472}
+ dec_quotas={'New Rev.io':24912,'Billing / Odin':13368,'Payments AR':2966}
  slides=[]
  strip=lambda w,o: f'<div class="month-total-strip"><span>Total won MRR <strong class="green">{money(amount(w))}</strong></span><span>Total opportunities won <strong>{len(w)}</strong></span><span>Total open pipeline <strong>{money(amount(o))}</strong></span><span>Total open opps <strong>{len(o)}</strong></span></div>'
- slides.append(f'<div class="slide active expanded-snapshot" id="slide-1">{header("Prior Month + Current Month Snapshot","November Final and December MTD")}<div class="slide-body">{section("November Product Results — Quota Attainment")}{strip(nw,[])}{cards(nw,[],quotas)}{section("December Product Results — Quota Attainment")}{strip(dw,do)}{cards(dw,do,quotas)}</div></div>')
+ slides.append(f'<div class="slide active expanded-snapshot" id="slide-1">{header("Prior Month + Current Month Snapshot","November Final and December MTD")}<div class="slide-body">{section("November Product Results — Quota Attainment")}{strip(nw,[])}{cards(nw,[],nov_quotas)}{section("December Product Results — Quota Attainment")}{strip(dw,do)}{cards(dw,do,dec_quotas)}</div></div>')
  stage3={'3 - Initial Product Demo','4 - Proposal Sent','5 - Product / Contract Validated','6 - Verbal Commit'}
  q4=sorted([x for x in dec if stage(x) in stage3 and prod(x) in {'New Rev.io','Billing / Odin'}],key=lambda x:float(x.get('Amount') or 0),reverse=True)
  war=json.load(open(R/'weekly_pipeline_war_room_data.json'))
