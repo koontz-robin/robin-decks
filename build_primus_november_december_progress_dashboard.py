@@ -29,8 +29,9 @@ def table(headers,rows):
  return '<div class="data-table"><table><thead><tr>'+''.join(f'<th>{escape(str(h))}</th>' for h in headers)+'</tr></thead><tbody>'+''.join('<tr>'+''.join(f'<td>{c}</td>' for c in r)+'</tr>' for r in rows)+'</tbody></table></div>'
 def cards(won,open_,quotas):
  out=[]
- for p in ('New Rev.io','Billing / Odin','Payments AR'):
-  w=[x for x in won if prod(x)==p]; o=[x for x in open_ if prod(x)==p]; q=quotas[p]; pct=round(amount(w)/q*100) if q else 0
+ for p in ('Rev.io','Payments AR'):
+  members={'New Rev.io','Billing / Odin'} if p=='Rev.io' else {p}
+  w=[x for x in won if prod(x) in members]; o=[x for x in open_ if prod(x) in members]; q=quotas[p]; pct=round(amount(w)/q*100) if q else 0
   out.append(f'<div class="prod-card"><div class="prod-name">{p}</div><div class="prod-row"><span class="prod-row-lbl">Won MRR</span><span class="prod-row-val green">{money(amount(w))}</span></div><div class="prod-row"><span class="prod-row-lbl">Open Pipeline</span><span class="prod-row-val teal">{money(amount(o))}</span></div><div class="prod-row"><span class="prod-row-lbl">Opportunities Won</span><span class="prod-row-val">{len(w)}</span></div><div class="prod-row"><span class="prod-row-lbl">Adjusted Quota</span><span class="prod-row-val">{money(q)}</span></div><div class="quota-bar-wrap"><div class="quota-bar-bg"><div class="quota-bar-fill low" style="width:{min(pct,100)}%"></div></div><div class="quota-pct">{pct}% attained</div></div></div>')
  return '<div class="product-grid">'+''.join(out)+'</div>'
 def extract_div(html, marker):
@@ -50,8 +51,8 @@ def main():
  open_dec=[x for x in dec if stage(x) not in ('Closed Won','Closed Lost')]
  excluded={'Cyber + CommerceHub + Other'}
  nw=[x for x in won[11] if prod(x) not in excluded]; dw=[x for x in won[12] if prod(x) not in excluded]; do=[x for x in open_dec if prod(x) not in excluded]
- nov_quotas={'New Rev.io':17646,'Billing / Odin':0,'Payments AR':2472}
- dec_quotas={'New Rev.io':24912,'Billing / Odin':13368,'Payments AR':2966}
+ nov_quotas={'Rev.io':17646,'Payments AR':2472}
+ dec_quotas={'Rev.io':38280,'Payments AR':2966}
  slides=[]
  strip=lambda w,o: f'<div class="month-total-strip"><span>Total won MRR <strong class="green">{money(amount(w))}</strong></span><span>Total opportunities won <strong>{len(w)}</strong></span><span>Total open pipeline <strong>{money(amount(o))}</strong></span><span>Total open opps <strong>{len(o)}</strong></span></div>'
  slides.append(f'<div class="slide active expanded-snapshot" id="slide-1">{header("Prior Month + Current Month Snapshot","November Final and December MTD")}<div class="slide-body">{section("November Product Results — Quota Attainment")}{strip(nw,[])}{cards(nw,[],nov_quotas)}{section("December Product Results — Quota Attainment")}{strip(dw,do)}{cards(dw,do,dec_quotas)}</div></div>')
@@ -81,7 +82,7 @@ def main():
  old=(R/'primus-october-progress-dashboard.html').read_text()
  slides.insert(2, extract_div(old, '<div class="slide zoomed-pipeline" id="slide-5">'))
  style=re.search(r'<style>(.*?)</style>',old,re.S).group(1)
- style += '.pipeline-combined .slide-body{padding:7px 30px 55px}.pipeline-combined .section-hdr{margin:2px 0 3px}.pipeline-combined .data-table{margin-bottom:6px}.pipeline-combined .data-table table{font-size:8px}.pipeline-combined .data-table td,.pipeline-combined .data-table th{padding:4px 5px}.pipeline-combined .q1-block{margin-top:7px;padding:7px 9px 2px;border:1px solid rgba(159,140,255,.45);border-radius:10px;background:rgba(159,140,255,.07)}.pipeline-combined .q1-block .section-lbl{color:#c4b5fd}.pipeline-combined .q1-table{border-color:rgba(159,140,255,.35)}.pipeline-combined .q1-table th{color:#c4b5fd;background:rgba(159,140,255,.12)}.month-grid{grid-template-columns:repeat(4,1fr)!important}.trend-grid{grid-template-columns:1fr 1fr}.data-table table{font-size:10px}.data-table td,.data-table th{padding:7px 6px}'
+ style += '.expanded-snapshot .product-grid{grid-template-columns:repeat(2,1fr)}.pipeline-combined .slide-body{padding:7px 30px 55px}.pipeline-combined .section-hdr{margin:2px 0 3px}.pipeline-combined .data-table{margin-bottom:6px}.pipeline-combined .data-table table{font-size:8px}.pipeline-combined .data-table td,.pipeline-combined .data-table th{padding:4px 5px}.pipeline-combined .q1-block{margin-top:7px;padding:7px 9px 2px;border:1px solid rgba(159,140,255,.45);border-radius:10px;background:rgba(159,140,255,.07)}.pipeline-combined .q1-block .section-lbl{color:#c4b5fd}.pipeline-combined .q1-table{border-color:rgba(159,140,255,.35)}.pipeline-combined .q1-table th{color:#c4b5fd;background:rgba(159,140,255,.12)}.month-grid{grid-template-columns:repeat(4,1fr)!important}.trend-grid{grid-template-columns:1fr 1fr}.data-table table{font-size:10px}.data-table td,.data-table th{padding:7px 6px}'
  ids=['slide-1','slide-q4','slide-5','slide-loss']; labelsnav=['November + December','Remaining Q4 Pipeline','Pipeline Trends','Closed Lost']
  script=f'''const IDS={json.dumps(ids)},LABELS={json.dumps(labelsnav)};let cur=1;function buildDots(){{let w=document.getElementById('nav-dots');IDS.forEach((_,i)=>{{let d=document.createElement('div');d.className='nav-dot';d.title=LABELS[i];d.onclick=()=>showSlide(i+1);w.appendChild(d)}})}}function showSlide(n){{cur=Math.max(1,Math.min(IDS.length,n));document.querySelectorAll('.slide').forEach(x=>x.classList.remove('active'));document.getElementById(IDS[cur-1]).classList.add('active');document.querySelectorAll('.nav-dot').forEach((x,i)=>x.classList.toggle('active',i===cur-1));document.getElementById('nav-counter').textContent=cur+' / '+IDS.length;document.getElementById('btn-prev').disabled=cur===1;document.getElementById('btn-next').disabled=cur===IDS.length}}function goSlide(d){{showSlide(cur+d)}}buildDots();showSlide(1);addEventListener('keydown',e=>{{if(e.key==='ArrowRight')goSlide(1);if(e.key==='ArrowLeft')goSlide(-1)}});'''
  nav=f'<div class="nav-bar"><div class="nav-title">Primus Sales · November + December Progress</div><div class="nav-controls"><button class="nav-btn" id="btn-prev" onclick="goSlide(-1)">← Prev</button><div class="nav-dots" id="nav-dots"></div><span class="nav-counter" id="nav-counter">1 / 4</span><button class="nav-btn" id="btn-next" onclick="goSlide(1)">Next →</button></div><img src="{LOGO}" class="nav-logo"></div>'
