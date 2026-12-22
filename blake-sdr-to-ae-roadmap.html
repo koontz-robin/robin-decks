@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blake — SDR to AE 4-Week Readiness Roadmap</title>
+<style>
+  :root {
+    --rev-blue: #0057FF;
+    --rev-dark: #0A0F1E;
+    --rev-navy: #101931;
+    --rev-panel: #ffffff;
+    --rev-light: #F4F7FF;
+    --rev-accent: #00C2FF;
+    --rev-green: #00D97E;
+    --rev-orange: #FF6B35;
+    --rev-purple: #745CFF;
+    --text-main: #182136;
+    --text-sub: #536078;
+    --border: #E0E7F2;
+    --shadow: 0 22px 60px rgba(10,15,30,0.12);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #F0F4FF;
+    color: var(--text-main);
+  }
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    height: 58px;
+    background: rgba(10,15,30,0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 28px;
+  }
+  .logo {
+    color: #fff;
+    font-weight: 800;
+    font-size: 15px;
+    letter-spacing: -0.2px;
+    white-space: nowrap;
+  }
+  .logo span { color: var(--rev-accent); }
+  .nav-pills {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+  }
+  .nav-pills a, .nav-pills button {
+    border: 0;
+    background: transparent;
+    color: rgba(255,255,255,0.58);
+    font-size: 12px;
+    font-weight: 650;
+    padding: 6px 11px;
+    border-radius: 20px;
+    cursor: pointer;
+    text-decoration: none;
+    font-family: inherit;
+  }
+  .nav-pills a:hover, .nav-pills button:hover, .nav-pills .active {
+    background: rgba(0,87,255,0.25);
+    color: #fff;
+  }
+  main { padding-top: 58px; }
+  .slide {
+    min-height: 100vh;
+    padding: 64px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .hero {
+    color: #fff;
+    background: linear-gradient(135deg, var(--rev-dark) 0%, #0B1B42 52%, #071023 100%);
+    overflow: hidden;
+  }
+  .hero:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 18% 46%, rgba(0,87,255,0.25) 0%, transparent 58%),
+      radial-gradient(ellipse at 84% 18%, rgba(0,194,255,0.14) 0%, transparent 52%);
+  }
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1080px;
+    text-align: center;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(0,87,255,0.26);
+    border: 1px solid rgba(0,194,255,0.42);
+    color: var(--rev-accent);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    padding: 6px 16px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+  }
+  h1 {
+    font-size: clamp(36px, 5.2vw, 64px);
+    line-height: 1.04;
+    letter-spacing: -1px;
+    margin-bottom: 16px;
+  }
+  .hero-sub {
+    max-width: 760px;
+    margin: 0 auto;
+    color: rgba(255,255,255,0.68);
+    font-size: 17px;
+    line-height: 1.62;
+  }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 34px;
+  }
+  .hero-stat {
+    background: rgba(255,255,255,0.065);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 14px;
+    padding: 20px 16px;
+  }
+  .hero-stat .num {
+    font-size: 34px;
+    line-height: 1;
+    font-weight: 900;
+    color: var(--rev-accent);
+  }
+  .hero-stat .label {
+    margin-top: 7px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.58);
+    line-height: 1.35;
+  }
+  .workspace {
+    width: 100%;
+    max-width: 1460px;
+    margin: 0 auto;
+  }
+  .section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 22px;
+  }
+  .tag {
+    display: inline-block;
+    background: rgba(0,87,255,0.1);
+    color: var(--rev-blue);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    padding: 5px 13px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  h2 {
+    font-size: clamp(27px, 3.3vw, 42px);
+    line-height: 1.12;
+    letter-spacing: -0.8px;
+  }
+  .section-sub {
+    color: var(--text-sub);
+    margin-top: 9px;
+    font-size: 15px;
+    line-height: 1.55;
+    max-width: 760px;
+  }
+  .controls {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr auto;
+    gap: 12px;
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+  }
+  .control-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .control-label {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--text-sub);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-right: 2px;
+  }
+  .segmented {
+    display: inline-flex;
+    background: var(--rev-light);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 3px;
+    gap: 3px;
+  }
+  .segmented button, .control-btn {
+    border: 0;
+    border-radius: 999px;
+    padding: 8px 13px;
+    font-size: 12px;
+    font-weight: 750;
+    cursor: pointer;
+    color: var(--text-sub);
+    background: transparent;
+    font-family: inherit;
+  }
+  .segmented button.active {
+    background: var(--rev-blue);
+    color: #fff;
+    box-shadow: 0 7px 18px rgba(0,87,255,0.22);
+  }
+  .control-btn {
+    background: var(--rev-dark);
+    color: #fff;
+    white-space: nowrap;
+  }
+  .control-btn.secondary {
+    background: #fff;
+    color: var(--rev-dark);
+    border: 1px solid var(--border);
+  }
+  .progress-grid {
+    display: grid;
+    grid-template-columns: 1.2fr repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .progress-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+    min-height: 130px;
+  }
+  .progress-card.primary {
+    background: linear-gradient(135deg, var(--rev-dark), #0B1B42);
+    color: #fff;
+    border-color: rgba(255,255,255,0.12);
+  }
+  .metric-label {
+    font-size: 11px;
+    color: var(--text-sub);
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .primary .metric-label { color: rgba(255,255,255,0.58); }
+  .metric-value {
+    font-size: 38px;
+    font-weight: 900;
+    line-height: 1;
+    margin-top: 11px;
+  }
+  .metric-note {
+    color: var(--text-sub);
+    font-size: 12px;
+    margin-top: 8px;
+    line-height: 1.45;
+  }
+  .primary .metric-note { color: rgba(255,255,255,0.62); }
+  .progress-track {
+    height: 10px;
+    border-radius: 999px;
+    overflow: hidden;
+    background: #E8EDF8;
+    margin-top: 14px;
+  }
+  .primary .progress-track { background: rgba(255,255,255,0.12); }
+  .progress-fill {
+    display: block;
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--rev-green), var(--rev-accent));
+    transition: width .2s ease;
+  }
+  .setup-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+  .panel {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 22px;
+    box-shadow: var(--shadow);
+  }
+  .panel.dark {
+    background: linear-gradient(135deg, var(--rev-dark), var(--rev-navy));
+    color: #fff;
+    border-color: rgba(255,255,255,0.1);
+  }
+  .panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .panel h3 {
+    font-size: 18px;
+    letter-spacing: -0.2px;
+  }
+  .count-pill {
+    background: rgba(0,87,255,0.1);
+    color: var(--rev-blue);
+    padding: 4px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .dark .count-pill {
+    background: rgba(0,194,255,0.14);
+    color: var(--rev-accent);
+  }
+  .task-list {
+    display: grid;
+    gap: 9px;
+  }
+  .task {
+    display: grid;
+    grid-template-columns: 26px 1fr;
+    gap: 10px;
+    align-items: start;
+    border: 1px solid var(--border);
+    background: #FAFBFF;
+    border-radius: 12px;
+    padding: 10px 11px;
+    min-height: 46px;
+    cursor: pointer;
+    transition: transform .14s ease, border-color .14s ease, background .14s ease;
+  }
+  .dark .task {
+    background: rgba(255,255,255,0.06);
+    border-color: rgba(255,255,255,0.11);
+  }
+  .task:hover {
+    transform: translateY(-1px);
+    border-color: rgba(0,87,255,0.35);
+  }
+  .task input {
+    width: 18px;
+    height: 18px;
+    margin-top: 1px;
+    accent-color: var(--rev-blue);
+    cursor: pointer;
+  }
+  .task-text {
+    font-size: 13px;
+    line-height: 1.45;
+    font-weight: 600;
+  }
+  .task.checked {
+    background: rgba(0,217,126,0.08);
+    border-color: rgba(0,217,126,0.3);
+  }
+  .task.checked .task-text {
+    color: #6C768D;
+    text-decoration: line-through;
+  }
+  .dark .task.checked .task-text { color: rgba(255,255,255,0.52); }
+  .resource-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .resource {
+    border: 1px solid var(--border);
+    background: #fff;
+    border-radius: 14px;
+    padding: 14px;
+    min-height: 78px;
+  }
+  .resource .kicker {
+    color: var(--rev-blue);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .resource .title {
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.35;
+  }
+  .roadmap-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .week-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .week-card.hidden { display: none; }
+  .week-top {
+    background: linear-gradient(135deg, var(--rev-dark), #0B1B42);
+    color: #fff;
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .week-title {
+    font-size: 20px;
+    font-weight: 900;
+  }
+  .week-focus {
+    color: rgba(255,255,255,0.62);
+    font-size: 12px;
+    margin-top: 4px;
+    line-height: 1.4;
+  }
+  .week-progress {
+    min-width: 110px;
+    text-align: right;
+  }
+  .week-progress strong {
+    display: block;
+    color: var(--rev-accent);
+    font-size: 25px;
+    line-height: 1;
+  }
+  .week-progress span {
+    display: block;
+    color: rgba(255,255,255,0.54);
+    font-size: 11px;
+    margin-top: 4px;
+  }
+  .week-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+  .week-column {
+    padding: 18px;
+  }
+  .week-column + .week-column {
+    border-left: 1px solid var(--border);
+  }
+  .column-title {
+    font-size: 11px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--text-sub);
+    margin-bottom: 12px;
+  }
+  .column-title.training { color: var(--rev-blue); }
+  .column-title.milestone { color: var(--rev-orange); }
+  .footer {
+    padding: 20px 28px;
+    background: var(--rev-dark);
+    color: rgba(255,255,255,0.45);
+    text-align: center;
+    font-size: 12px;
+  }
+  @media (max-width: 1180px) {
+    .controls { grid-template-columns: 1fr; }
+    .progress-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .roadmap-grid, .setup-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 760px) {
+    nav { padding: 0 16px; }
+    .nav-pills { display: none; }
+    .slide { padding: 46px 16px; }
+    .hero-stats, .progress-grid, .resource-grid, .week-body { grid-template-columns: 1fr; }
+    .week-column + .week-column { border-left: 0; border-top: 1px solid var(--border); }
+    .section-header { display: block; }
+  }
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">rev<span>.</span>io AE Readiness</div>
+  <div class="nav-pills">
+    <a href="#overview" class="active">Overview</a>
+    <a href="#setup">Setup</a>
+    <a href="#resources">Resources</a>
+    <a href="#roadmap">Roadmap</a>
+    <button type="button" id="saveNote">Saved Locally</button>
+  </div>
+</nav>
+<main>
+  <section class="slide hero" id="overview">
+    <div class="hero-content">
+      <div class="hero-badge">Blake Boatright • SDR → Account Executive Transition</div>
+      <h1>4-week AE readiness roadmap</h1>
+      <p class="hero-sub">A manager-led checklist to move Blake from SDR fundamentals to independently running PSA discovery, tailored demos, commercial conversations, forecasting, and clean post-sale handoffs.</p>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="num">4</div><div class="label">Weeks of structured transition</div></div>
+        <div class="hero-stat"><div class="num">1</div><div class="label">Promotion-ready AE scorecard</div></div>
+        <div class="hero-stat"><div class="num">4</div><div class="label">Live call and demo test-outs</div></div>
+        <div class="hero-stat"><div class="num">100%</div><div class="label">Manager sign-off required</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" id="setup">
+    <div class="workspace">
+      <div class="section-header">
+        <div>
+          <div class="tag">New Hire Checklist</div>
+          <h2>Confirm Blake has the AE tools, access, and core references.</h2>
+          <p class="section-sub">Each item is tracked per new hire in this browser. Progress saves automatically, so managers can walk through onboarding live without losing the checklist state.</p>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="control-group">
+          <span class="control-label">Transitioning rep</span>
+          <div class="segmented" id="hireButtons"></div>
+        </div>
+        <div class="control-group">
+          <span class="control-label">View</span>
+          <div class="segmented" id="viewButtons">
+            <button type="button" data-view="all" class="active">All Weeks</button>
+            <button type="button" data-view="early">Week 1</button>
+            <button type="button" data-view="middle">Week 2</button>
+            <button type="button" data-view="late">Weeks 3-4</button>
+          </div>
+        </div>
+        <div class="control-group">
+          <button class="control-btn secondary" type="button" id="expandAll">Show All</button>
+          <button class="control-btn" type="button" id="resetHire">Reset Blake</button>
+        </div>
+      </div>
+      <div class="progress-grid">
+        <div class="progress-card primary">
+          <div class="metric-label">Overall Completion</div>
+          <div class="metric-value" id="overallPct">0%</div>
+          <div class="metric-note" id="overallCount">0 of 0 tasks complete</div>
+          <div class="progress-track"><span class="progress-fill" id="overallFill"></span></div>
+        </div>
+        <div class="progress-card">
+          <div class="metric-label">Setup</div>
+          <div class="metric-value" id="setupPct">0%</div>
+          <div class="metric-note">AE access, credentials, and workflow readiness</div>
+          <div class="progress-track"><span class="progress-fill" id="setupFill"></span></div>
+        </div>
+        <div class="progress-card">
+          <div class="metric-label">Training</div>
+          <div class="metric-value" id="trainingPct">0%</div>
+          <div class="metric-note">Process, discovery, demo, commercial, and forecast skills</div>
+          <div class="progress-track"><span class="progress-fill" id="trainingFill"></span></div>
+        </div>
+        <div class="progress-card">
+          <div class="metric-label">Milestones</div>
+          <div class="metric-value" id="milestonePct">0%</div>
+          <div class="metric-note">Observed execution and manager-certified test-outs</div>
+          <div class="progress-track"><span class="progress-fill" id="milestoneFill"></span></div>
+        </div>
+      </div>
+      <div class="setup-grid">
+        <section class="panel">
+          <div class="panel-head"><h3>Software and access</h3><span class="count-pill">10 items</span></div>
+          <div class="task-list" id="softwareTasks"></div>
+        </section>
+        <section class="panel dark">
+          <div class="panel-head"><h3>AE workflow readiness</h3><span class="count-pill">7 items</span></div>
+          <div class="task-list" id="hardwareTasks"></div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" id="resources">
+    <div class="workspace">
+      <div class="section-header">
+        <div>
+          <div class="tag">Important Links / Documents</div>
+          <h2>Core references for the AE transition.</h2>
+          <p class="section-sub">Required references from the supplied roadmap, plus solution-selling, discovery, demo, pricing, forecasting, and handoff materials used by Rev.io AEs.</p>
+        </div>
+      </div>
+      <div class="resource-grid" id="resourceGrid"></div>
+    </div>
+  </section>
+
+  <section class="slide" id="roadmap">
+    <div class="workspace">
+      <div class="section-header">
+        <div>
+          <div class="tag">Weeks 1-4</div>
+          <h2>Four-week training, practice, and certification tracker.</h2>
+          <p class="section-sub">Training topics sit beside observable proof points. A box is checked only when Blake can demonstrate the skill—not just after he has seen the slide.</p>
+        </div>
+      </div>
+      <div class="roadmap-grid" id="roadmapGrid"></div>
+    </div>
+  </section>
+</main>
+<footer class="footer">Rev.io SDR-to-AE Readiness Roadmap for Blake — progress is stored locally in this browser.</footer>
+
+<script>
+const hires = ["Blake"];
+const setup = {
+  software: ["Salesforce AE permissions and dashboards", "Outreach meeting templates", "Zoom Room / demo environment", "PSA demo credentials", "DocuSign access", "Quoting / pricing tools", "Sales Beacon", "Call recording and coaching access"],
+  hardware: ["AE calendar blocks created", "Discovery and demo templates bookmarked", "Pricing and approval paths confirmed", "Coverage request process understood", "Manager 1:1 and deal-review cadence scheduled", "Test opportunity available in Salesforce"]
+};
+const resources = [
+  "Sales Beacon", "Rev.io company story", "PSA demo script", "Pricing script", "Onboarding script",
+  "Solution Selling training — diagnose before prescribing", "Discovery questionnaire and business-impact prompts", "Competitive positioning: ConnectWise, Autotask, HaloPSA and alternatives",
+  "Salesforce opportunity stage / next-step standards", "Forecast category definitions and inspection expectations", "Quote, DocuSign and concession approval process", "Post-sale project intake and handoff process"
+];
+const weeks = [
+  {
+    week: 1,
+    focus: "Own the AE operating system: opportunity hygiene, stage discipline, process, roles, and Salesforce execution.",
+    training: ["Opportunity stages and exit criteria", "Opportunity next-step standards: dated, buyer-owned, and specific", "Products, buyer personas, and contact roles", "Opportunity source and attribution", "Closed-lost reasons and required detail", "Inbound and tradeshow RAD handling", "Requesting deal or technical coverage", "Capture incumbent platform, contract end date, and notice deadline", "Forecast categories and inspection cadence", "Build a mutual action plan / reverse decision timeline", "Complete Salesforce AE workflow practice in a test opportunity"],
+    milestones: ["Create and advance a test opportunity with complete required fields", "Enter a strong next step, compelling event, amount, close date, contacts, source, incumbent, and contract timing", "Explain Pipeline → Best Case → Forecast progression and stage exit criteria without notes", "Identify economic buyer, champion, users, and blockers in a sample account", "Present one opportunity in manager deal review", "Manager sign-off: Salesforce AE test-out"]
+  },
+  {
+    week: 2,
+    focus: "Lead a consultative discovery that turns operational pain into measurable business impact and an agreed evaluation path.",
+    training: ["The Approach and Rev.io company story", "Sales questionnaire and call planning", "Business Issue vs. DBM / measurable impact", "Summarize, confirm, and make the problem urgent", "FAB: Features, Advantages, Benefits", "Solution selling: no prescription before diagnosis", "Layered discovery: symptoms, root cause, impact, urgency, desired future state, and decision process", "Qualification: authority, urgency, budget path, competition, compelling event, and decision criteria", "Complete the Salesforce Value Planner and Make Sick summary", "Set the next meeting and mutual action plan before ending the call", "Write a concise discovery recap with risks, impacts, and next steps"],
+    milestones: ["Shadow and score 2 strong AE discovery calls", "Run a discovery role-play using the PSA questionnaire", "Deliver the company story to the team", "Demonstrate BI vs. DBM using a real prospect scenario", "Send a manager-approved discovery recap", "Lead or co-lead one live discovery call", "Manager sign-off: Approach and company story test-out", "Manager sign-off: full discovery test-out"]
+  },
+  {
+    week: 3,
+    focus: "Translate discovery into a tailored demo and confidently manage pricing, proposals, negotiation, and commitment.",
+    training: ["Build a demo plan tied to discovered business outcomes", "PSA demo flow and role-based storytelling", "Use proof points; avoid feature dumping", "Contract options and pricing tiers", "Pricing script and onboarding script", "ACIAC objection-handling framework", "Negotiating concessions and approval boundaries", "Sending a quote accurately", "Sending DocuSign and confirming signature process", "Different types of closes and when to use them", "Buying signals, objections, redlines, and decision risk", "Build an ROI case and reverse timeline through evaluation, procurement, migration, and go-live", "Competitive positioning without negative selling"],
+    milestones: ["Shadow and score 2 PSA demos", "Create a tailored demo agenda mapped to confirmed DBMs and decision criteria", "Deliver a 30-minute PSA demo role-play and confirm each workflow solves the stated problem", "Handle 5 common objections using ACIAC", "Build and quality-check a sample quote", "Explain concession give/get rules", "Practice sending DocuSign and confirming the buying process", "Manager sign-off: pricing and negotiation test-out", "Manager sign-off: tailored PSA demo test-out"]
+  },
+  {
+    week: 4,
+    focus: "Run the full deal cycle: forecast accurately, close cleanly, and hand off an implementation-ready customer.",
+    training: ["Direct mail process", "CEO Assurance", "Forecasting: commit logic, evidence, risk, and close-date integrity", "Pipeline inspection and deal-risk identification", "Post-sale process and customer expectation setting", "Project intake form and handoff channel", "Road Warriors training", "Implementation, migration, integration, and onboarding expectation basics", "Internal coverage: Solutions, Product, Leadership, and implementation resources", "Closed-won / closed-lost documentation standards", "30/60/90-day AE production expectations"],
+    milestones: ["Forecast a sample pipeline and defend every category", "Identify risk and recovery plan for 3 sample deals", "Complete a mock project intake form from discovery notes", "Run a closed-won internal handoff role-play", "Lead one live discovery-to-demo sequence with manager support", "Send a complete buyer recap and next-step plan", "Manager sign-off: full PSA demo test-out", "Manager sign-off: forecast and post-sale handoff test-out", "Final readiness review: strengths, gaps, and first-30-day AE plan"]
+  }
+];
+
+let currentHire = localStorage.getItem("blakeAeRoadmapCurrentHire") || hires[0];
+if (!hires.includes(currentHire)) {
+  currentHire = hires[0];
+  localStorage.setItem("blakeAeRoadmapCurrentHire", currentHire);
+}
+let currentView = "all";
+
+function slug(value) {
+  return String(value).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+function keyFor(category, label, week) {
+  return `blakeAeRoadmap:${currentHire}:${category}:${week || "setup"}:${slug(label)}`;
+}
+function isChecked(category, label, week) {
+  return localStorage.getItem(keyFor(category, label, week)) === "1";
+}
+function setChecked(category, label, week, checked) {
+  const key = keyFor(category, label, week);
+  if (checked) localStorage.setItem(key, "1");
+  else localStorage.removeItem(key);
+}
+function task(category, label, week) {
+  const checked = isChecked(category, label, week);
+  return `<label class="task ${checked ? "checked" : ""}">
+    <input type="checkbox" data-category="${category}" data-week="${week || ""}" data-label="${encodeURIComponent(label)}" ${checked ? "checked" : ""}>
+    <span class="task-text">${label}</span>
+  </label>`;
+}
+function pct(done, total) {
+  return total ? Math.round((done / total) * 100) : 0;
+}
+function completion(items, category, week) {
+  const done = items.filter(item => isChecked(category, item, week)).length;
+  return { done, total: items.length, pct: pct(done, items.length) };
+}
+function allTaskRefs() {
+  const refs = [];
+  setup.software.forEach(label => refs.push({ category: "software", label, week: "" }));
+  setup.hardware.forEach(label => refs.push({ category: "hardware", label, week: "" }));
+  resources.forEach(label => refs.push({ category: "resource", label, week: "" }));
+  weeks.forEach(w => {
+    w.training.forEach(label => refs.push({ category: "training", label, week: w.week }));
+    w.milestones.forEach(label => refs.push({ category: "milestone", label, week: w.week }));
+  });
+  return refs;
+}
+function renderHireButtons() {
+  const holder = document.getElementById("hireButtons");
+  holder.innerHTML = hires.map(name => `<button type="button" data-hire="${name}" class="${name === currentHire ? "active" : ""}">${name}</button>`).join("");
+}
+function renderSetup() {
+  document.getElementById("softwareTasks").innerHTML = setup.software.map(label => task("software", label, "")).join("");
+  document.getElementById("hardwareTasks").innerHTML = setup.hardware.map(label => task("hardware", label, "")).join("");
+}
+function renderResources() {
+  document.getElementById("resourceGrid").innerHTML = resources.map((label, index) => {
+    const category = index < 3 ? "Core reference" : index < 6 ? "Training" : index < 11 ? "Dashboard" : "Script";
+    return `<div class="resource">
+      <div class="kicker">${category}</div>
+      ${task("resource", label, "")}
+    </div>`;
+  }).join("");
+}
+function weekVisible(week) {
+  if (currentView === "early") return week === 1;
+  if (currentView === "middle") return week === 2;
+  if (currentView === "late") return week >= 3;
+  return true;
+}
+function renderRoadmap() {
+  const grid = document.getElementById("roadmapGrid");
+  grid.innerHTML = weeks.map(w => {
+    const refs = [...w.training.map(label => ({ category: "training", label })), ...w.milestones.map(label => ({ category: "milestone", label }))];
+    const done = refs.filter(ref => isChecked(ref.category, ref.label, w.week)).length;
+    const total = refs.length;
+    return `<article class="week-card ${weekVisible(w.week) ? "" : "hidden"}" data-week="${w.week}">
+      <div class="week-top">
+        <div>
+          <div class="week-title">Week ${w.week}</div>
+          <div class="week-focus">${w.focus}</div>
+        </div>
+        <div class="week-progress"><strong>${pct(done, total)}%</strong><span>${done} of ${total}</span></div>
+      </div>
+      <div class="progress-track" style="margin:0;border-radius:0;height:5px"><span class="progress-fill" style="width:${pct(done, total)}%"></span></div>
+      <div class="week-body">
+        <div class="week-column">
+          <div class="column-title training">Training</div>
+          <div class="task-list">${w.training.map(label => task("training", label, w.week)).join("")}</div>
+        </div>
+        <div class="week-column">
+          <div class="column-title milestone">Milestones</div>
+          <div class="task-list">${w.milestones.map(label => task("milestone", label, w.week)).join("")}</div>
+        </div>
+      </div>
+    </article>`;
+  }).join("");
+}
+function updateProgress() {
+  const refs = allTaskRefs();
+  const done = refs.filter(ref => isChecked(ref.category, ref.label, ref.week)).length;
+  const setupRefs = refs.filter(ref => ["software", "hardware", "resource"].includes(ref.category));
+  const trainingRefs = refs.filter(ref => ref.category === "training");
+  const milestoneRefs = refs.filter(ref => ref.category === "milestone");
+  const setupDone = setupRefs.filter(ref => isChecked(ref.category, ref.label, ref.week)).length;
+  const trainingDone = trainingRefs.filter(ref => isChecked(ref.category, ref.label, ref.week)).length;
+  const milestoneDone = milestoneRefs.filter(ref => isChecked(ref.category, ref.label, ref.week)).length;
+  const overall = pct(done, refs.length);
+  const setupPct = pct(setupDone, setupRefs.length);
+  const trainingPct = pct(trainingDone, trainingRefs.length);
+  const milestonePct = pct(milestoneDone, milestoneRefs.length);
+  document.getElementById("overallPct").textContent = overall + "%";
+  document.getElementById("overallCount").textContent = `${done} of ${refs.length} tasks complete for ${currentHire}`;
+  document.getElementById("overallFill").style.width = overall + "%";
+  document.getElementById("setupPct").textContent = setupPct + "%";
+  document.getElementById("setupFill").style.width = setupPct + "%";
+  document.getElementById("trainingPct").textContent = trainingPct + "%";
+  document.getElementById("trainingFill").style.width = trainingPct + "%";
+  document.getElementById("milestonePct").textContent = milestonePct + "%";
+  document.getElementById("milestoneFill").style.width = milestonePct + "%";
+}
+function renderAll() {
+  renderHireButtons();
+  renderSetup();
+  renderResources();
+  renderRoadmap();
+  updateProgress();
+}
+document.addEventListener("change", event => {
+  const input = event.target.closest("input[type='checkbox']");
+  if (!input) return;
+  const label = decodeURIComponent(input.dataset.label || "");
+  setChecked(input.dataset.category, label, input.dataset.week || "", input.checked);
+  renderAll();
+});
+document.getElementById("hireButtons").addEventListener("click", event => {
+  const button = event.target.closest("button[data-hire]");
+  if (!button) return;
+  currentHire = button.dataset.hire;
+  localStorage.setItem("blakeAeRoadmapCurrentHire", currentHire);
+  renderAll();
+});
+document.getElementById("viewButtons").addEventListener("click", event => {
+  const button = event.target.closest("button[data-view]");
+  if (!button) return;
+  currentView = button.dataset.view;
+  document.querySelectorAll("#viewButtons button").forEach(btn => btn.classList.toggle("active", btn === button));
+  renderRoadmap();
+});
+document.getElementById("expandAll").addEventListener("click", () => {
+  currentView = "all";
+  document.querySelectorAll("#viewButtons button").forEach(btn => btn.classList.toggle("active", btn.dataset.view === "all"));
+  renderRoadmap();
+});
+document.getElementById("resetHire").addEventListener("click", () => {
+  if (!confirm(`Reset all saved checklist progress for ${currentHire}?`)) return;
+  allTaskRefs().forEach(ref => localStorage.removeItem(keyFor(ref.category, ref.label, ref.week)));
+  renderAll();
+});
+renderAll();
+</script>
+</body>
+</html>
